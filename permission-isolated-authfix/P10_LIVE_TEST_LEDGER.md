@@ -21,3 +21,14 @@
 - Management role restriction PASS (1000010849.png, 1000010850.png): batch HTTP 200; staff.manage and store.manage passed individual gates but rejected with super-admin role requirement (42501); upward delegation remained denied (42501). Independent delegation grant/revoke for store_admin to subordinate remains pending; management override cleanup pending. No production changes.
 
 - User-approved requirement revision: business and management feature permissions configurable for both store_admin and staff; general staff must never grant/revoke permissions for others, including indirect privilege escalation through staff management. Store_admin delegation remains explicitly permission-controlled, subordinate-only and bounded by own permissions. Existing super-admin-only gates for store/staff management are now revision targets, not acceptance passes for revised requirements. Preserve eight completed gate cycles; test changed paths only. Proposed assigned-store scope retained pending detailed implementation review. No production changes.
+
+
+## 2026-11-30 作業停止・未実行報告の再発防止（必須運用）
+- 観測された直接原因：継続指示後に必要なツール呼び出しを行わず回答を終了する事象が反復。DB/GitHub障害を示す証拠なし。システム内部の根本原因は未特定。
+- 継続指示時は台帳の最初の未完工程を選び、対象・隔離環境を確認して実行する。計画のみで終了しない。
+- 工程状態は未着手／実行済・未検証／検証済／阻害中に区別。ツール結果、対象、検証結果、必要ならコミットIDを記録する。実行証拠なしの完了禁止。
+- 失敗時はエラー原文を取得し、接続・取得・変更・保存・検証を分離。原因に対応する変更後に再試行。同一条件の無意味な反復禁止。必要なら別手段を選択する。
+- ツール未呼び出しはDB障害と扱わない。実行可能ならその場で呼び出す。真の阻害時のみ不足条件とユーザーに必要な操作を明記する。
+- 本番変更・追加課金・完了済み試験の反復は禁止。ユーザー操作不要の途中報告は省略する。
+- 次の再開点：複数店舗チェックボックスを隔離試験画面へ組み込む。部品 store-management-ui.js 保存済 (80947c20187cb3f376cfedcee4dbea49089fd162)、RPC許可リスト修正済 (5ab606cca1b530508452dd82d54fbe5d8fcb5de8)。画面組み込み・動作試験・管理系権限の残工程は未完了。
+- 本ルールは運用上の再発防止策であり、モデル内部の挙動を強制する技術的修正ではない。次回以降の実行証拠で有効性を評価する。
