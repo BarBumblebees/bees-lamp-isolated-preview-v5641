@@ -5,3 +5,5 @@
 - Pending: card.read allow and revoke after grant, other authenticated business checks, cleanup, release candidate. No production changes.
 
 - Authenticated card.read grant: PASS, HTTP 200 allowed (1000010831.png), DB override true. Revocation: PASS, HTTP 403/42501 card.read (1000010832.png), DB override false. Same browser login retained. Fixed nonexistent card token; not physical NFC or member retrieval validation. Card.read authorization cycle complete; do not repeat.
+
+- Batch page display verified (1000010833.png). Authenticated batch HTTP 200, nine actual RPC denials SQLSTATE 42501 verified (1000010834.png, 1000010835.png): visit, encounter, checkout, issue, manage, memo write, store manage, staff manage, upward delegation. Upward delegation denial is not independent proof of grant permission. Memo HTTP 403 because card.read prerequisite absent; memo-specific test pending. Grant/revoke tests pending. Synthetic memo fixture IDs a1000000-0000-4000-8000-000000000001 (member), a1000000-0000-4000-8000-000000000002 (card); cleanup pending. No production changes.
