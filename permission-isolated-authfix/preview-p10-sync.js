@@ -1,6 +1,6 @@
 'use strict';
 const origin='https://sjwitcwhjtznextxswbm.supabase.co';
-const names=new Set(['bees_permission_self_v1','bees_permission_staff_list_v1','bees_permission_list_v1','bees_permission_set_v1']);
+const names=new Set(['bees_permission_self_v1','bees_permission_staff_list_v1','bees_permission_list_v1','bees_permission_set_v1','bees_p10_trial_store_management_list_v1','bees_p10_trial_set_store_management_grant_v1']);
 let token=null,key=null,ui=null,authBusy=false;
 const el=id=>document.getElementById(id);
 async function request(path,body,auth){const r=await fetch(origin+path,{method:'POST',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json',apikey:key,...(auth?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
