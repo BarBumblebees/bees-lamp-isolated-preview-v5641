@@ -11,3 +11,5 @@
 - Memo-specific denial PASS (1000010838.png): authenticated HTTP 200, fixture_found=true, memo_present=false, memo_matches=false with card.read enabled. Memo grant and revoke pending.
 
 - Memo grant PASS (1000010842.png): HTTP 200, fixture_found=true, memo_present=true, memo_matches=true. UI label is カードメモ照会. Memo revocation pending.
+
+- Memo revoke PASS (1000010843.png): HTTP 200, fixture_found=true, memo_present=false, memo_matches=false. Memo permission denial/grant/revoke cycle complete; do not repeat. Other grant/revoke checks and fixture cleanup remain pending. No production changes.
