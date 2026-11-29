@@ -13,3 +13,5 @@
 - Memo grant PASS (1000010842.png): HTTP 200, fixture_found=true, memo_present=true, memo_matches=true. UI label is カードメモ照会. Memo revocation pending.
 
 - Memo revoke PASS (1000010843.png): HTTP 200, fixture_found=true, memo_present=false, memo_matches=false. Memo permission denial/grant/revoke cycle complete; do not repeat. Other grant/revoke checks and fixture cleanup remain pending. No production changes.
+
+- Six business permission grant gate checks PASS (1000010845.png, 1000010846.png), batch HTTP 200: issue P0001 invalid NFC; manage 42501 target missing; memo write 42501 target missing; checkout P0001 invalid data; visit P0001 invalid store point settings; encounter 22023 invalid card. These are authorization gate passes, not successful business mutations. Revocation pending. Management permissions remain denied. No production changes.
