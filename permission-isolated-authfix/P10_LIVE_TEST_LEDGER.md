@@ -9,3 +9,5 @@
 - Batch page display verified (1000010833.png). Authenticated batch HTTP 200, nine actual RPC denials SQLSTATE 42501 verified (1000010834.png, 1000010835.png): visit, encounter, checkout, issue, manage, memo write, store manage, staff manage, upward delegation. Upward delegation denial is not independent proof of grant permission. Memo HTTP 403 because card.read prerequisite absent; memo-specific test pending. Grant/revoke tests pending. Synthetic memo fixture IDs a1000000-0000-4000-8000-000000000001 (member), a1000000-0000-4000-8000-000000000002 (card); cleanup pending. No production changes.
 
 - Memo-specific denial PASS (1000010838.png): authenticated HTTP 200, fixture_found=true, memo_present=false, memo_matches=false with card.read enabled. Memo grant and revoke pending.
+
+- Memo grant PASS (1000010842.png): HTTP 200, fixture_found=true, memo_present=true, memo_matches=true. UI label is カードメモ照会. Memo revocation pending.
