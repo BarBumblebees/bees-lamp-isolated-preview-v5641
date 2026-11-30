@@ -620,3 +620,7 @@
 
 ## カード管理RPC移植草案
 - private.manage_registered_card_v1にcard.manage/発行店舗scope/完全削除super限定guard。会員先ロック、再発行token一致再応答、番号移管、明示削除確認維持。sql/production-port-card-management-DRAFT.sql (20207aa8a02027ec0b998e5800eb63e0bff41ae2)、rollback (aab313bb39d5e4588d22ae28b42e7290e7a9df85)。無効/NULL店舗除外、権限変更競合対策・実行検証未完。本番変更なし。
+
+
+## カード管理履歴移植草案
+- private.registered_card_activity_v2にcard.readと複数担当店舗scope。super全履歴（無効/NULL店舗含む）、他role担当有効店舗履歴のみ、遭遇集計super限定維持。sql/production-port-card-activity-DRAFT.sql (ce2dbe77f4f6fe0b680599e6b70c79f1fa657948)、rollback (65a3e8ee7beae2a2ba16715813423c4e0cbbe594)。一覧草案のsuper無効/NULL除外との差は整合要確認。未適用未検証。本番変更なし。
