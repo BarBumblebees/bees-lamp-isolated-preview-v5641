@@ -442,3 +442,8 @@
 
 ## PORT1130 店舗リンク保存RPC
 - 専用save_store_links(uuid,jsonb)実装。store.manage+店舗scope、配列最大5件、店舗行ロック後再認可、対象店舗のみ原子的置換、既存制約適用、ownerのみ。未認証置換拒否42501・書込0件PASS。実JWT正常保存・既存RPC仕様照合未完了。本番変更なし。
+
+
+## PORT1130 イベント保存RPC
+- 本番イベント保存定義照合、専用save_store_event(uuid,jsonb)実装。store.manage+店舗scope、公開日JST検証、対象店舗poster prefix、実storage.objects存在/非archive/非delete marker確認、既存制約維持、ownerのみ。
+- 実SQL未認証保存42501・書込0件PASS。Storage実アップロード、正常保存、公開入口未完了。ポスターアップロード権限は別ガードで管理。本番変更なし。
