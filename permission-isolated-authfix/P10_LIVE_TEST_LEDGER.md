@@ -410,3 +410,8 @@
 ## PORT1130 カード管理初期化
 - 本番registered_card_store_scopeとmanage_registered_card_v1照合。完全削除はsuper_admin限定維持。専用seed_card_management_permissions()実装、active所属店の有効store_adminにcard.memo.write/card.manageを初期付与、staff除外、既存override保持。
 - 初回試験seed mismatch（複合IF内の副作用関数評価順依存の可能性）。呼出を別文で順序固定した修正版rollback試験PASS：初回1件、再実行0件、staff除外、拒否保持。関数変更なし。残4キー、実JWT、業務入口接続未完了。本番変更なし。
+
+
+## PORT1130 残4キー初期化
+- 本番list_registered_cards_v2内部でcustomer_note返却と管理者scope確認。店舗profileは旧super_admin限定。専用seed_remaining_permissions()実装：有効所属店舗のstore_adminにcard.memo.read、store.manage/staff.manage/staff.permission.grantは非super_admin既定false、既存override維持。一般staffメモ閲覧の別入口は追加照合必要。
+- 合成2名rollback試験PASS：初回7件、再実行0件、既存store.manage=true維持、一般staff許可なし、管理者memo.read=true。11キー初期化関数の個別試験完了、統合初期化・旧別入口照合・実JWT未完了。本番変更なし。
