@@ -544,3 +544,7 @@
 
 ## 本番担当店舗付与RPC草案隔離実行
 - 本番managed-store-rpc草案を専用schema一時名へ変換、super guardは専用認証+role条件に対応。anon EXECUTEなし/authenticated EXECUTEあり、未認証42501、NULL入力22023 PASS。ROLLBACK済。実JWT付与取消・公開schema HTTP未検証。本番変更なし。
+
+
+## 本番個別権限付与RPC草案
+- 専用schemaのcan_delegate/set_permission/set_legacy_permissionを本番単一profile/既存card grant・denialへ移植。sql/production-port-individual-permission-rpc-DRAFT.sql (abe4284f2e0728441c589ed14a905a38c4afa8c4)。公開setterのみauthenticated、内部2関数owner限定。旧公開RPC接続、実行試験、旧grantの直接変更経路対策未完了。本番未適用。
