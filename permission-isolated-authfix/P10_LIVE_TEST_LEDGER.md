@@ -528,3 +528,7 @@
 
 ## 本番個別権限移行草案の隔離実行
 - 保存済み本番草案のDO本体を専用schemaへ名前置換して実行。合成admin/staff各1件、20 override生成、card.read削除後再実行で復活なしPASS。全体ROLLBACK。旧seed単体試験の再実行ではなく本番草案のmarker統合試験。本番未適用、実JWT未検証。
+
+
+## 本番担当店舗移行草案の隔離実行
+- 本番草案DO本体を専用schemaへ名前置換し実SQL実行。合成admin/staff各1、admin所属店舗のみ1 grant、削除後再実行で復活なしPASS。ROLLBACK済。marker統合試験、DDL自体と実JWTは未検証。本番変更なし。
