@@ -512,3 +512,7 @@
 
 ## 本番店舗管理共通guard草案
 - sql/production-port-store-management-guard-DRAFT.sql 保存 (9ec17029d8baed876c48a26b7096ea662560d28f)。11個別権限override table/RLS、現営業日認証、actor共有/店舗更新ロック、再認証、super全店舗・staff所属・admin明示grant+store.manage。superは既存管理互換のため無効店舗も編集可。未適用・未検証、初期権限移行と既存リンク内部guard確認必要。
+
+
+## PORT1130 既存リンク検証互換
+- 保存済み本番private.replace_store_links_v540は内部認可なし、入力検証と置換のみ。専用schemaへ同定義移植、owner限定。正常HTTPS登録、不正URL拒否、旧リンク保持のrollback実SQL PASS。専用save_store_linksへ接続、定義確認true。実JWT未検証。以前の26関数snapshot/rebuildはこの追加前の版、更新必要。本番変更なし。
