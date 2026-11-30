@@ -40,7 +40,7 @@ BEGIN
     )
   );
 END;
-$function$
+$function$;
 
 CREATE OR REPLACE FUNCTION public.staff_member_by_card(p_card_token text)
  RETURNS jsonb
@@ -85,6 +85,6 @@ BEGIN
     'balance', v_balance
   );
 END;
-$function$
+$function$;
 
 COMMIT;
