@@ -612,3 +612,7 @@
 
 ## カード一覧・メモ閲覧移植草案
 - private.list_registered_cards_v2にcard.read、発行店舗scope、card.memo.readなしならcustomer_note=nullを追加。sql/production-port-card-list-memo-read-DRAFT.sql (eb370330e7fec63511091e28c95dbd956be3ba2a)、rollback (914770fb8175115999681e103cd0172a1f32c824)。一般staffも担当店舗一覧許可、無効/発行店舗NULLカードはsuper含め除外となる仕様差は要確認。旧public list v1経路未対応、UI null処理未検証。本番変更なし。
+
+
+## 旧カード一覧v1移植草案
+- public.list_registered_cards_v1にもcard.read、発行店舗scope、memo.readなしnullを適用。v1固有検索・応答形維持。sql/production-port-card-list-v1-DRAFT.sql (fd6d3172e05643484f2d551549f7fd3a8ecaaa73)、rollback (a625c5e4aab83dd6c2c7fce7d21e3016173c5607)。v2同様無効/NULL店舗除外は要確認。未適用未検証。本番変更なし。
