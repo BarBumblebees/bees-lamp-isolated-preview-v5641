@@ -390,3 +390,8 @@
 ## PORT1130 残権限の既存入口調査
 - 本番RPC一覧を読取。staff_member_by_cardは当営業日staff認証、save_registered_card_note_v1はregistered_card_store_scopeによる店舗制限、来店・会計のカード版はprivate checked関数へ委譲することを定義で確認。
 - 残9キーの一律初期化は保留。次にprivate checked関数とregistered_card_store_scopeを照合し、既存許可範囲を維持する初期値を決定。営業ランプ変更対象外。本番変更なし。
+
+
+## PORT1130 店舗業務scope
+- 本番private checked v1/v2来店・会計、registered_card_store_scope定義読取。旧業務scopeはsuper_admin全店/他default_store、active店舗必須。会計再送は既存受付ID一致時にscope検査前に結果返却する仕様を確認。
+- 専用can_operate_store(uuid)実装：super_admin有効全店、staff有効所属店、store_admin有効明示管理店。ownerのみ。実SQL未認証false。業務RPC接続、実JWT正例、残権限初期化未完了。既存会計再送・二重付与処理は変更なし。
