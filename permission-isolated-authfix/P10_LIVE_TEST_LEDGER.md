@@ -456,3 +456,7 @@
 
 ## PORT1130 イベントとStorage整合
 - 専用save_store_eventの参照bucketをbees-port-1130-postersへ変更。関数定義・INSERT policy双方のbucket一致を実SQL true/true確認。既存demo、本番変更なし。専用bucket作成と実認証アップロード未完了。
+
+
+## PORT1130 店舗基本情報保存
+- 専用save_store_basics(uuid,text,text,integer)実装、store.manage+店舗scope、店舗行ロック後再認可、名前/Instagram/来店ptのみ更新、active変更不可。ownerのみ。未認証42501、合成店舗名/5pt/active維持PASS。来店ptの許容範囲・URLの旧仕様照合、実JWT正常保存未完了。本番変更なし。
