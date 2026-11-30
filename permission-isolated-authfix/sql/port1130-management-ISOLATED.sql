@@ -3,8 +3,8 @@ BEGIN;
 CREATE TABLE bees_port_trial_1130.staff_onboarding (staff_id uuid NOT NULL,approved_at timestamp with time zone,approved_by uuid,delivery_email text,mail_attempt_id uuid,mail_review_at timestamp with time zone,mail_started_at timestamp with time zone,mail_sent_at timestamp with time zone,mail_provider_id text,PRIMARY KEY(staff_id),FOREIGN KEY(staff_id) REFERENCES bees_port_trial_1130.staff_profiles(id) ON DELETE CASCADE);
 ALTER TABLE bees_port_trial_1130.staff_onboarding ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON bees_port_trial_1130.staff_onboarding FROM PUBLIC,anon,authenticated;
-DROP TRIGGER revoke_staff_grants ON bees_port_trial_1130.staff_profiles;
-DROP TRIGGER revoke_store_grants ON bees_port_trial_1130.stores;
+ALTER TABLE bees_port_trial_1130.staff_profiles DISABLE TRIGGER revoke_staff_grants;
+ALTER TABLE bees_port_trial_1130.stores DISABLE TRIGGER revoke_store_grants;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.check_staff_onboarding_activation()
  RETURNS trigger
  LANGUAGE plpgsql
