@@ -1,0 +1,677 @@
+{
+  "project": "sjwitcwhjtznextxswbm",
+  "run": "port1130wfcdcf681e1-business",
+  "results": [
+    {
+      "step": "started",
+      "result": {
+        "scope": "one-shot dedicated real-auth issuance test"
+      }
+    },
+    {
+      "step": "auth admin",
+      "result": {
+        "id": "409c01ce-5f32-4803-8cf6-147947063aa6",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth manager",
+      "result": {
+        "id": "065166a4-3f7c-4296-91cf-a59d01f759a2",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth staff_a",
+      "result": {
+        "id": "799dc50a-63c9-4499-9801-70a5f241bb39",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth staff_b",
+      "result": {
+        "id": "cd8ee65f-3415-4fd2-a814-8ffe0a6b433a",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth staff_c",
+      "result": {
+        "id": "f197ca73-b362-4b5b-b7b8-b2d9ea192fd2",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "001 prepare manager card.read true",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "002 prepare manager card.manage true",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "003 prepare manager point.visit.award true",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "004 prepare manager checkout.execute true",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "005 prepare manager point.encounter.award true",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "006 prepare manager explicit store 1",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_managed_store",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "007 prepare manager explicit store 2",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_managed_store",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "008 prepare staff_a point.visit.award true",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "009 prepare staff_a checkout.execute true",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "010 prepare staff_a point.encounter.award true",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "011 prepare staff_a card.memo.write true",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "012 prepare staff_c card.read true",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "013 prepare staff_c card.manage true",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "014 prepare staff_c card.memo.write true",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "015 recover fixture token through actual QR read",
+      "result": {
+        "rpc": "bees_port_1130_registered_card_qr_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "016 single-profile card detail and balance",
+      "result": {
+        "rpc": "bees_port_1130_staff_card_details_v3",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "017 single-profile member lookup",
+      "result": {
+        "rpc": "bees_port_1130_staff_member_by_card",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "018 actual visit via current card wrapper",
+      "result": {
+        "rpc": "bees_port_1130_award_visit_point_for_card_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "visit actual balance delta",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "019 visit duplicate refused by unchanged business day rule",
+      "result": {
+        "rpc": "bees_port_1130_award_visit_point_for_card_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "P0001",
+        "http_status": 400
+      }
+    },
+    {
+      "step": "020 legacy member-only visit cannot bypass reissued-card confirmation",
+      "result": {
+        "rpc": "bees_port_1130_award_visit_point",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "BC001",
+        "http_status": 400
+      }
+    },
+    {
+      "step": "021 member-only visit outside staff store denied",
+      "result": {
+        "rpc": "bees_port_1130_award_visit_point",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "022 manager assigned second-store directory visit actual update",
+      "result": {
+        "rpc": "bees_port_1130_manage_card_directory_points_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "023 actual encounter new permission route",
+      "result": {
+        "rpc": "bees_port_1130_award_encounter_point",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "024 encounter duplicate unchanged",
+      "result": {
+        "rpc": "bees_port_1130_award_encounter_point",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "23505",
+        "http_status": 409
+      }
+    },
+    {
+      "step": "025 directory select exposes explicit multiple operation stores",
+      "result": {
+        "rpc": "bees_port_1130_manage_card_directory_points_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "parallel same request one apply one replay",
+      "result": {
+        "detail": {
+          "replayed": [
+            false,
+            true
+          ],
+          "statuses": [
+            200,
+            200
+          ]
+        },
+        "passed": true
+      }
+    },
+    {
+      "step": "parallel checkout exact persistent delta",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "026 actual checkout redemption rate preserved",
+      "result": {
+        "rpc": "bees_port_1130_process_checkout_once_for_card_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "027 insufficient balance rolls back",
+      "result": {
+        "rpc": "bees_port_1130_process_checkout_once_for_card_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "P0001",
+        "http_status": 400
+      }
+    },
+    {
+      "step": "insufficient attempt leaves balance",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "028 prepare staff_a checkout.execute false",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "029 new checkout after permission removal denied",
+      "result": {
+        "rpc": "bees_port_1130_process_checkout_once_for_card_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "030 completed request replay after permission removal preserved",
+      "result": {
+        "rpc": "bees_port_1130_process_checkout_once_for_card_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "031 completed result recovery after permission removal preserved",
+      "result": {
+        "rpc": "bees_port_1130_staff_checkout_result_by_request_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "032 other staff cannot retrieve receipt",
+      "result": {
+        "rpc": "bees_port_1130_staff_checkout_result_by_request_v1",
+        "actor": "staff_b",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "033 request replay with changed amount rejected",
+      "result": {
+        "rpc": "bees_port_1130_process_checkout_once_for_card_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "P0001",
+        "http_status": 400
+      }
+    },
+    {
+      "step": "034 memo actual single-profile write",
+      "result": {
+        "rpc": "bees_port_1130_save_registered_card_note_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "035 v2 memo is null without read right",
+      "result": {
+        "rpc": "bees_port_1130_list_registered_cards_v2",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "036 prepare staff_a card.memo.read true",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "037 v1 memo allowed on granted route",
+      "result": {
+        "rpc": "bees_port_1130_list_registered_cards_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "038 manager list with nondefault assigned stores",
+      "result": {
+        "rpc": "bees_port_1130_list_registered_cards_v2",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "039 v2 card activity scoped route",
+      "result": {
+        "rpc": "bees_port_1130_registered_card_activity_v2",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "040 v1 activity outside store denied",
+      "result": {
+        "rpc": "bees_port_1130_registered_card_activity_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "041 prepare staff_a checkout.execute true",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "real HTTP revoke wins queued checkout",
+      "result": {
+        "detail": {
+          "observed": {
+            "holders": 1,
+            "revokes": 1,
+            "business": 1
+          },
+          "statuses": [
+            200,
+            200,
+            403
+          ]
+        },
+        "passed": true
+      }
+    },
+    {
+      "step": "revocation race created no receipt or extra points",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "042 super admin disables fixture store",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_store_editor_active_v1",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "043 super admin edits inactive historical card",
+      "result": {
+        "rpc": "bees_port_1130_manage_registered_card_v1",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "044 staff cannot edit inactive card",
+      "result": {
+        "rpc": "bees_port_1130_save_registered_card_note_v1",
+        "actor": "staff_c",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "045 super admin v2 sees unassigned historical card",
+      "result": {
+        "rpc": "bees_port_1130_list_registered_cards_v2",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "046 super admin v1 sees unassigned historical card",
+      "result": {
+        "rpc": "bees_port_1130_list_registered_cards_v1",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "047 super admin edits unassigned historical card",
+      "result": {
+        "rpc": "bees_port_1130_save_registered_card_note_v1",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "048 staff cannot delete historical card",
+      "result": {
+        "rpc": "bees_port_1130_manage_registered_card_v1",
+        "actor": "staff_c",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "049 super admin actual permanent deletion of own fixture",
+      "result": {
+        "rpc": "bees_port_1130_manage_registered_card_v1",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "permanent deletion removed only fixture member",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "completed",
+      "result": {
+        "checks": 49,
+        "limits": "UI, complete package recovery and Android acceptance still pending",
+        "method": "real Auth / real HTTP / actual point and checkout writes / observed concurrent lock queue",
+        "passed": true
+      }
+    }
+  ],
+  "notes": [
+    "49 numbered RPC assertions include setup and refetch; additional invariants and concurrent requests are recorded separately.",
+    "Actual balances, visit/encounter inserts, checkout redemption and duplicate handling were verified in production-shaped isolated tables.",
+    "Queued real HTTP checkout was denied after revocation won the observed lock queue: holder=1/revoke=1/business=1, responses200/200/403, no extra receipt/points.",
+    "Existing completed checkout replay/result lookup remains available to the same active authenticated staff after feature removal. New transactions are denied.",
+    "Super-admin historical card management preserves existing inactive/null-store ability; lower roles denied. Only a new dedicated fixture member was permanently deleted.",
+    "No production changes. Full package recovery, UI integration and Android acceptance remain pending."
+  ]
+}
