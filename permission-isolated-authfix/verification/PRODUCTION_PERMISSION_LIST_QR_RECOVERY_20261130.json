@@ -1,0 +1,58 @@
+[
+  {
+    "nspname": "public",
+    "proname": "list_card_activation_permissions_v3",
+    "identity": "",
+    "definition": "CREATE OR REPLACE FUNCTION public.list_card_activation_permissions_v3()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nBEGIN\n  IF NOT public.is_shop_staff() OR NOT EXISTS (\n    SELECT 1 FROM public.staff_profiles WHERE id = auth.uid() AND role IN ('super_admin', 'store_admin')\n  ) THEN\n    RAISE EXCEPTION '管理責任者のみ権限を確認できます' USING ERRCODE = '42501';\n  END IF;\n  RETURN (\n    SELECT coalesce(jsonb_agg(jsonb_build_object(\n      'staff_id', sp.id, 'staff_name', sp.display_name, 'store_id', s.id,\n      'store_name', s.name, 'allowed', g.staff_id IS NOT NULL\n    ) ORDER BY s.name, sp.display_name, sp.id), '[]'::jsonb)\n    FROM private.staff_for_card_activation_management() sp\n    JOIN public.stores s ON s.id = sp.default_store_id\n    LEFT JOIN private.card_activation_grants g ON g.staff_id = sp.id AND g.store_id = s.id\n  );\nEND;\n$function$\n",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "owner": "postgres"
+  },
+  {
+    "nspname": "public",
+    "proname": "list_staff_encounter_permissions",
+    "identity": "",
+    "definition": "CREATE OR REPLACE FUNCTION public.list_staff_encounter_permissions()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nDECLARE v_result jsonb;\nBEGIN\n  IF auth.uid() IS NULL\n     OR NOT EXISTS (\n       SELECT 1 FROM public.staff_profiles s\n       WHERE s.id = auth.uid() AND s.role = 'super_admin' AND s.active IS TRUE\n     )\n  THEN\n    RAISE EXCEPTION '最高管理責任者のみ参照できます'\n      USING ERRCODE = '42501';\n  END IF;\n\n  IF NOT private.is_staff_business_session_current() THEN\n    RAISE EXCEPTION '営業日が切り替わりました。再ログインしてください'\n      USING ERRCODE = '42501';\n  END IF;\n\n  SELECT COALESCE(\n    pg_catalog.jsonb_agg(\n      pg_catalog.jsonb_build_object(\n        'id',sp.id,\n        'display_name',sp.display_name,\n        'public_name',COALESCE(sp.encounter_public_name,sp.display_name),'public_name_customized',sp.encounter_public_name IS NOT NULL,'encounter_points_enabled',sp.encounter_points_enabled\n      )\n      ORDER BY sp.display_name, sp.id\n    ),\n    '[]'::jsonb\n  )\n  INTO v_result\n  FROM public.staff_profiles sp\n  WHERE sp.retired_at IS NULL;\n\n  RETURN v_result;\nEND;\n$function$\n",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "owner": "postgres"
+  },
+  {
+    "nspname": "public",
+    "proname": "list_staff_work_permissions_v1",
+    "identity": "",
+    "definition": "CREATE OR REPLACE FUNCTION public.list_staff_work_permissions_v1()\n RETURNS jsonb\n LANGUAGE sql\n STABLE\n SET search_path TO ''\nBEGIN ATOMIC\n SELECT private.list_staff_work_permissions_v1() AS list_staff_work_permissions_v1;\nEND\n",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "owner": "postgres"
+  },
+  {
+    "nspname": "private",
+    "proname": "list_staff_work_permissions_v1",
+    "identity": "",
+    "definition": "CREATE OR REPLACE FUNCTION private.list_staff_work_permissions_v1()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nDECLARE\n  v_scope_store uuid := private.staff_work_permission_scope();\nBEGIN\n  RETURN (\n    SELECT coalesce(jsonb_agg(jsonb_build_object(\n      'id', sp.id,\n      'display_name', sp.display_name,\n      'role', sp.role,\n      'active', sp.active,\n      'default_store_id', sp.default_store_id,\n      'default_store_name', s.name,\n      'directory_points_allowed', sp.role = 'store_admin' AND sp.active IS TRUE AND d.staff_id IS NOT NULL,\n      'card_registration_changeable', sp.active IS TRUE AND (sp.role = 'super_admin' OR s.active IS TRUE),\n      'card_registration_allowed', sp.active IS TRUE AND (sp.role = 'super_admin' OR s.active IS TRUE)\n        AND private.card_activation_is_allowed(sp.id, sp.role, sp.default_store_id),\n      'encounter_points_enabled', sp.encounter_points_enabled IS TRUE\n    ) ORDER BY sp.display_name, sp.id), '[]'::jsonb)\n    FROM public.staff_profiles sp\n    LEFT JOIN public.stores s ON s.id = sp.default_store_id\n    LEFT JOIN private.directory_point_grants d ON d.staff_id = sp.id AND d.store_id = sp.default_store_id\n    WHERE sp.retired_at IS NULL\n      AND (v_scope_store IS NULL OR (sp.role = 'staff' AND sp.default_store_id = v_scope_store))\n  );\nEND;\n$function$\n",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "owner": "postgres"
+  },
+  {
+    "nspname": "public",
+    "proname": "registered_card_qr_v1",
+    "identity": "p_card_id uuid, p_card_token text",
+    "definition": "CREATE OR REPLACE FUNCTION public.registered_card_qr_v1(p_card_id uuid, p_card_token text DEFAULT NULL::text)\n RETURNS jsonb\n LANGUAGE sql\n SET search_path TO ''\nBEGIN ATOMIC\n SELECT private.registered_card_qr_v1(p_card_id, p_card_token) AS registered_card_qr_v1;\nEND\n",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "owner": "postgres"
+  },
+  {
+    "nspname": "private",
+    "proname": "registered_card_qr_v1",
+    "identity": "p_card_id uuid, p_card_token text",
+    "definition": "CREATE OR REPLACE FUNCTION private.registered_card_qr_v1(p_card_id uuid, p_card_token text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nDECLARE\n  v_scope uuid := private.registered_card_store_scope();\n  v_hash bytea;\n  v_saved text;\nBEGIN\n  SELECT c.token_hash INTO v_hash FROM private.member_card_credentials c\n  WHERE c.id = p_card_id AND c.member_id IS NOT NULL AND c.revoked_at IS NULL\n    AND c.replaced_by IS NULL AND (v_scope IS NULL OR c.issued_store_id = v_scope)\n  FOR SHARE OF c;\n  IF NOT FOUND THEN\n    RAISE EXCEPTION '表示できる有効なカードが見つかりません' USING ERRCODE = '42501';\n  END IF;\n\n  IF p_card_token IS NOT NULL THEN\n    PERFORM private.store_card_qr_token_v1(p_card_id, p_card_token);\n    RETURN jsonb_build_object('status', 'ready', 'card_token', p_card_token);\n  END IF;\n\n  SELECT extensions.pgp_sym_decrypt(q.ciphertext, private.card_qr_key_v1()) INTO v_saved\n  FROM private.card_qr_tokens_v1 q WHERE q.card_id = p_card_id;\n  IF NOT FOUND THEN\n    RETURN jsonb_build_object('status', 'needs_url');\n  END IF;\n  IF v_saved IS NULL OR v_saved !~ '^[A-Za-z0-9_-]{43}$'\n     OR extensions.digest(v_saved, 'sha256') IS DISTINCT FROM v_hash THEN\n    RAISE EXCEPTION '保存されたQR情報を確認できません' USING ERRCODE = '22000';\n  END IF;\n  RETURN jsonb_build_object('status', 'ready', 'card_token', v_saved);\nEND;\n$function$\n",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "owner": "postgres"
+  },
+  {
+    "nspname": "private",
+    "proname": "staff_for_card_activation_management",
+    "identity": "",
+    "definition": "CREATE OR REPLACE FUNCTION private.staff_for_card_activation_management()\n RETURNS SETOF staff_profiles\n LANGUAGE sql\n STABLE\n SET search_path TO ''\nAS $function$\n  SELECT sp.* FROM public.staff_profiles sp\n  JOIN public.staff_profiles actor ON actor.id = auth.uid()\n  JOIN public.stores s ON s.id = sp.default_store_id\n  WHERE public.is_shop_staff() AND sp.active AND sp.role = 'staff' AND s.active\n    AND (actor.role = 'super_admin' OR (actor.role = 'store_admin' AND actor.default_store_id = s.id));\n$function$\n",
+    "acl": "{postgres=X/postgres}",
+    "owner": "postgres"
+  }
+]
