@@ -492,3 +492,7 @@
 
 ## PORT1130 隔離復旧SQL生成
 - 保全済み3資料から空schema再構築SQL生成、verification/PORT1130_ISOLATED_REBUILD_DRAFT_20261130.sql (38526文字、commit 8516cd9a72e84525d90b2e8dc64db77e12f796ec)。テーブル/制約/独立index/関数/ACL/trigger/Storage policyを含む。既存auth/session helper依存、データ・bucketなし。既存schemaへ適用不可、未実行・未検証、本番復旧SQLではない。
+
+
+## PORT1130 復旧SQL実行試験
+- 別名schema/public wrapper/policyへ置換し隔離DB内transactionで再構築実行。10 tables/26 functions生成確認、ROLLBACK実行。関数本体の実認証動作・データ復元・本番復旧は未検証。既存schema変更なし。
