@@ -484,3 +484,7 @@
 
 ## PORT1130 schemaメタデータ保全
 - 実カタログ取得: 10 tables/47 columns/42 constraints/2 triggers/29 function ACL/1 Storage policy。verification/PORT1130_ISOLATED_SCHEMA_METADATA_20261130.json 保存 commit dbd79bd2bb193a32237eb27ce66a71fdd187297e。復旧実行SQL・ZIPではない。public wrapper定義、schema ACL、独立index等は別途確認。本番変更なし。
+
+
+## PORT1130 schema補足保全
+- schema ACL/owner、index11件、public wrapper定義3件、専用schema policy0件を実取得。verification/PORT1130_ISOLATED_SCHEMA_SUPPLEMENT_20261130.json 保存 commit 2ed4dc25c8d5f7ad00c3981982cad23d9d7203a2。復旧SQL生成・実行検証は未完了。本番変更なし。
