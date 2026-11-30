@@ -429,3 +429,8 @@
 
 ## PORT1130 業務RPC共通拒否ガード
 - 専用require_store_permission(uuid,text)実装、店舗・個別権限の両方必須、拒否SQLSTATE 42501、ownerのみ。来店/会計/遭遇の未認証例外3件PASS。既存業務RPC本体未接続、実JWT未完了。本番変更なし。
+
+
+## PORT1130 カード操作ガード
+- 専用require_permission(text), require_card_management(uuid,text)実装。カード照会の個別権限、管理操作の店舗・個別権限、完全削除super_admin限定、操作名検証。ownerのみ。
+- 実SQL未認証照会42501、未認証削除42501、不正操作22023の3件PASS。既存RPC本体接続・実JWT正例未完了。本番変更なし。
