@@ -596,3 +596,7 @@
 
 ## 来店・会計RPC移植草案
 - private.award_visit_point_checked_v2 / process_checkout_once_checked_v2 の旧店舗guardのみ共通権限guardに置換。sql/production-port-visit-checkout-DRAFT.sql (5324ea2ae2368bc1b5d7669d115ac1d7ab26085c)、同rollback-DRAFT.sql (087ae44e1b7c1171683d3873a94e95e12e369d30)。既存受付ID一致時の再応答はguard前のまま維持、権限解除後の再応答扱い要確認。未適用未検証。本番変更なし。
+
+
+## 遭遇ポイントRPC移植草案
+- private.award_encounter_point_checked_v2の旧flag判定を共通point.encounter.awardに置換、actor FOR SHARE後再判定。店舗非依存、1pt、営業日8時、同一staff二重防止維持。sql/production-port-encounter-DRAFT.sql (ff19fa6c51542849b5a84be773d3e0bcfc0f9ef8)、rollback (c7abd6355acaf723b6a3c05470e845ddccbb6265)。super全権限により旧flag=falseでも許可する仕様差。未適用未検証。本番変更なし。
