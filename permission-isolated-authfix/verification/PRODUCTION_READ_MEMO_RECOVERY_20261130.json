@@ -1,0 +1,26 @@
+[
+  {
+    "nspname": "public",
+    "proname": "save_registered_card_note_v1",
+    "identity": "p_card_id uuid, p_note text",
+    "definition": "CREATE OR REPLACE FUNCTION public.save_registered_card_note_v1(p_card_id uuid, p_note text)\n RETURNS text\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nDECLARE\n  v_store uuid := private.registered_card_store_scope();\n  v_member uuid;\n  v_note text := btrim(coalesce(p_note, ''));\nBEGIN\n  SELECT c.member_id INTO v_member\n  FROM private.member_card_credentials c\n  WHERE c.id = p_card_id AND c.member_id IS NOT NULL AND c.revoked_at IS NULL\n    AND (v_store IS NULL OR c.issued_store_id = v_store)\n  FOR SHARE;\n  IF NOT FOUND THEN\n    RAISE EXCEPTION '編集できる登録済みカードが見つかりません' USING ERRCODE = '42501';\n  END IF;\n  IF char_length(v_note) > 60 OR v_note ~ '[[:cntrl:]]' THEN\n    RAISE EXCEPTION 'メモは改行なしの60文字以内で入力してください' USING ERRCODE = '22023';\n  END IF;\n  IF v_note = '' THEN\n    DELETE FROM private.member_customer_notes WHERE member_id = v_member;\n  ELSE\n    INSERT INTO private.member_customer_notes(member_id, note) VALUES (v_member, v_note)\n    ON CONFLICT (member_id) DO UPDATE SET note = EXCLUDED.note;\n  END IF;\n  RETURN v_note;\nEND;\n$function$\n",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "owner": "postgres"
+  },
+  {
+    "nspname": "public",
+    "proname": "staff_card_details_v3",
+    "identity": "p_card_token text",
+    "definition": "CREATE OR REPLACE FUNCTION public.staff_card_details_v3(p_card_token text)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nDECLARE\n  v_card record;\n  v_snapshot jsonb;\nBEGIN\n  IF NOT public.is_shop_staff() THEN\n    RAISE EXCEPTION 'スタッフとして当営業日にログインしてください' USING ERRCODE = '42501';\n  END IF;\n  IF p_card_token IS NULL OR p_card_token !~ '^[a-zA-Z0-9_-]{43}$' THEN RETURN NULL; END IF;\n  SELECT c.member_id, c.revoked_at, lpad(c.card_number::text, 6, '0') AS number,\n         c.issued_at, s.name AS store_name, sp.display_name AS staff_name\n  INTO v_card\n  FROM private.member_card_credentials c\n  LEFT JOIN public.stores s ON s.id = c.issued_store_id\n  LEFT JOIN public.staff_profiles sp ON sp.id = c.issued_by\n  WHERE c.token_hash = extensions.digest(p_card_token, 'sha256');\n  IF NOT FOUND THEN RETURN NULL; END IF;\n  IF v_card.revoked_at IS NOT NULL THEN RETURN jsonb_build_object('status', 'revoked'); END IF;\n  IF v_card.member_id IS NULL THEN\n    RETURN jsonb_build_object('status', 'prepared', 'card_number', v_card.number);\n  END IF;\n  v_snapshot := public.customer_card_snapshot(p_card_token);\n  IF v_snapshot IS NULL THEN RETURN NULL; END IF;\n  RETURN jsonb_build_object(\n    'status', 'active', 'member_id', v_card.member_id,\n    'display_name', v_snapshot -> 'display_name', 'balance', v_snapshot -> 'balance',\n    'card_number', v_card.number, 'issued_store_name', v_card.store_name,\n    'issued_staff_name', v_card.staff_name, 'issued_at', v_card.issued_at,\n    'history', (\n      SELECT coalesce(jsonb_agg(h.entry || jsonb_build_object('encounter_staff_name', h.entry -> 'staff_name') ORDER BY h.pos), '[]'::jsonb)\n      FROM jsonb_array_elements(v_snapshot -> 'history') WITH ORDINALITY h(entry, pos)\n    )\n  );\nEND;\n$function$\n",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "owner": "postgres"
+  },
+  {
+    "nspname": "public",
+    "proname": "staff_member_by_card",
+    "identity": "p_card_token text",
+    "definition": "CREATE OR REPLACE FUNCTION public.staff_member_by_card(p_card_token text)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nDECLARE\n  v_member_id uuid;\n  v_name text;\n  v_balance bigint;\nBEGIN\n  IF auth.uid() IS NULL\n    OR NOT public.is_shop_staff()\n    OR NOT private.is_staff_business_session_current()\n  THEN\n    RAISE EXCEPTION 'スタッフとして当営業日に再ログインしてください';\n  END IF;\n\n  IF p_card_token IS NULL OR p_card_token !~ '^[a-zA-Z0-9_-]{43}$'\n  THEN RETURN NULL;\n  END IF;\n\n  SELECT c.member_id, m.display_name\n  INTO v_member_id, v_name\n  FROM private.member_card_credentials AS c\n  JOIN public.members AS m ON m.id = c.member_id\n  WHERE c.token_hash = extensions.digest(p_card_token, 'sha256')\n    AND c.revoked_at IS NULL;\n\n  IF NOT FOUND THEN RETURN NULL; END IF;\n\n  SELECT COALESCE(pg_catalog.sum(t.delta), 0)\n  INTO v_balance\n  FROM public.point_transactions AS t\n  WHERE t.member_id = v_member_id;\n\n  RETURN pg_catalog.jsonb_build_object(\n    'member_id', v_member_id,\n    'display_name', v_name,\n    'balance', v_balance\n  );\nEND;\n$function$\n",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "owner": "postgres"
+  }
+]
