@@ -22,7 +22,7 @@ infoEl('info-login').addEventListener('submit',async event=>{
  try{
   const data=await infoRequest('/auth/v1/token?grant_type=password',{email,password},false);
   if(typeof data.access_token!=='string'||!data.access_token)throw Error('No token');
-  infoToken=data.access_token;infoEl('info-auth-status').textContent='隔離DBログイン成功';await staffInfoUI.load();
+  infoToken=data.access_token;const actor=await infoRequest('/rest/v1/rpc/'+Port1130RPC.name('bees_permission_self_v1'),{},true);infoEl('nav-poster').hidden=!['super_admin','store_admin'].includes(actor.role);infoEl('info-auth-status').textContent='隔離DBログイン成功';await staffInfoUI.load();
  }catch{infoToken=null;staffInfoUI.clear();infoEl('info-auth-status').textContent='ログイン失敗';}
  finally{infoAuthBusy=false;infoAuthControls();}
 });
