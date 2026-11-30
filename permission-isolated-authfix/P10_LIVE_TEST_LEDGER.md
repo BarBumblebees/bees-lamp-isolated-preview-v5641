@@ -369,3 +369,8 @@
 ## PORT1130 旧カード登録権限構造
 - 本番set_card_activation_permission_v3定義とprivate.card_activation_grants/card_activation_admin_denials列を読み取り。一般staffは店舗別grant、管理者はdenial方式。
 - 専用schemaに同名2テーブルを作成、RLS=true・ACL postgresのみ確認。FKは専用profile/storeへの参照として仮設定、完全な本番制約照合・同期RPC・実JWTは未完了。本番変更なし。
+
+
+## PORT1130 カード登録同期（新→旧）
+- 本番制約5件取得。専用2テーブルの余分なgranted_by FKを除去、admin denial FKをON DELETE CASCADEへ修正。5件の構造一致確認。
+- 専用set_permissionのcard.issue→staff店舗grant追加/削除、管理者denial削除/追加を同一トランザクションで実装。定義確認grant_sync=true/denial_sync=true。実行済み・未検証。card.issueとの意味対応は移植仮定、旧→新同期・既存データ初期化・実JWTは未完了。本番変更なし。
