@@ -576,3 +576,7 @@
 
 ## 個別権限ライフサイクル草案
 - role/active/retired/default_store変更時のoverride・旧card grant削除、store_admin旧card denial追加、encounter flag解除をtrigger草案化。sql/production-port-individual-lifecycle-DRAFT.sql (83eee5873d61bba6764846f2637236c11289e3f3)。所属変更も全個別権限再付与必要とする安全側の設計。既存管理RPC・退職履歴維持。未適用未検証、super対象と再有効化時の基本権限運用要確認。
+
+
+## 個別権限ライフサイクル隔離実行1
+- 本番草案triggerを専用schemaへ変換し合成staffの役職・所属同時変更。override削除、旧card grant削除、admin denial追加、encounter flag false PASS。ROLLBACK済。無効化・退職・再有効化の新trigger試験は別工程。本番変更なし。
