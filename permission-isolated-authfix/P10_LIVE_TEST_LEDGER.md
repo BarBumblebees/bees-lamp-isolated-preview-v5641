@@ -488,3 +488,7 @@
 
 ## PORT1130 schema補足保全
 - schema ACL/owner、index11件、public wrapper定義3件、専用schema policy0件を実取得。verification/PORT1130_ISOLATED_SCHEMA_SUPPLEMENT_20261130.json 保存 commit 2ed4dc25c8d5f7ad00c3981982cad23d9d7203a2。復旧SQL生成・実行検証は未完了。本番変更なし。
+
+
+## PORT1130 隔離復旧SQL生成
+- 保全済み3資料から空schema再構築SQL生成、verification/PORT1130_ISOLATED_REBUILD_DRAFT_20261130.sql (38526文字、commit 8516cd9a72e84525d90b2e8dc64db77e12f796ec)。テーブル/制約/独立index/関数/ACL/trigger/Storage policyを含む。既存auth/session helper依存、データ・bucketなし。既存schemaへ適用不可、未実行・未検証、本番復旧SQLではない。
