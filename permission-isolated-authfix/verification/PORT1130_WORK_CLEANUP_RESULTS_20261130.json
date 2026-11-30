@@ -1,0 +1,283 @@
+{
+  "project": "sjwitcwhjtznextxswbm",
+  "cleanup": [
+    {
+      "step": "started",
+      "result": {
+        "scope": "one-shot dedicated real-auth issuance test"
+      }
+    },
+    {
+      "step": "Storage exact 3 object paths removed",
+      "result": {
+        "paths": [
+          "d1130a00-0000-4000-8000-000000000001/9ea74fd6-05d5-491a-aadf-1f522ff89dc3.png",
+          "d1130a00-0000-4000-8000-000000000002/0a67c8ff-c5ae-4e5b-a373-db1023db6488.png",
+          "d1130a00-0000-4000-8000-000000000003/ae3218d6-4bdb-4f03-8e09-50e8ac81e9f7.png"
+        ],
+        "passed": true,
+        "http_status": 200,
+        "bucket_retained_for_android": true
+      }
+    },
+    {
+      "step": "fatal",
+      "result": {
+        "error": "Error: database fixture cleanup failed 400",
+        "passed": false
+      }
+    }
+  ],
+  "auth_remainder": [
+    {
+      "step": "started",
+      "result": {
+        "scope": "one-shot dedicated real-auth issuance test"
+      }
+    },
+    {
+      "step": "deleted admin",
+      "result": {
+        "id": "409c01ce-5f32-4803-8cf6-147947063aa6",
+        "passed": true,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "deleted manager",
+      "result": {
+        "id": "065166a4-3f7c-4296-91cf-a59d01f759a2",
+        "passed": true,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "deleted staff_a",
+      "result": {
+        "id": "799dc50a-63c9-4499-9801-70a5f241bb39",
+        "passed": true,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "deleted staff_b",
+      "result": {
+        "id": "cd8ee65f-3415-4fd2-a814-8ffe0a6b433a",
+        "passed": true,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "deleted staff_c",
+      "result": {
+        "id": "f197ca73-b362-4b5b-b7b8-b2d9ea192fd2",
+        "passed": true,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "completed",
+      "result": {
+        "scope": "Only exact newly-created run users; no older account deletion repeated",
+        "passed": true,
+        "deleted": 5
+      }
+    }
+  ],
+  "zero_state": {
+    "new_sessions": 0,
+    "new_auth_users": 0,
+    "onboarding_rows": 0,
+    "storage_objects": 0,
+    "fixture_key_rows": 0,
+    "new_public_profiles": 0
+  },
+  "before_android_fixtures": {
+    "compared_tables": 36,
+    "differences": [],
+    "tables": [
+      {
+        "relation": "bees_p10_business_trial.card_activation_admin_denials",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_p10_business_trial.card_activation_grants",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_p10_business_trial.card_qr_tokens_v1",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_p10_business_trial.checkout_requests",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_p10_business_trial.directory_point_grants",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_p10_business_trial.member_card_credentials",
+        "count": 1,
+        "fingerprint": "9c629c8f7cfe849e79e66d2949a6af39"
+      },
+      {
+        "relation": "bees_p10_business_trial.member_customer_notes",
+        "count": 1,
+        "fingerprint": "eb17100403dd99cc9970f68e4b65c7ba"
+      },
+      {
+        "relation": "bees_p10_business_trial.members",
+        "count": 1,
+        "fingerprint": "cf1ba9a725a3fa37868bacd08ee8bc78"
+      },
+      {
+        "relation": "bees_p10_business_trial.point_transactions",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_p10_business_trial.staff_profiles",
+        "count": 2,
+        "fingerprint": "cc4cb47db0064eb9500b1c0b8defd211"
+      },
+      {
+        "relation": "bees_p10_business_trial.storage_objects",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_p10_business_trial.store_links",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_p10_business_trial.store_management_grants",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_p10_business_trial.store_profiles",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_p10_business_trial.store_upcoming_events",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_p10_business_trial.stores",
+        "count": 1,
+        "fingerprint": "56ef8860c629be8741ba0ad68ecf050b"
+      },
+      {
+        "relation": "bees_port_trial_1130.bees_store_management_grants",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_port_trial_1130.card_activation_admin_denials",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_port_trial_1130.card_activation_grants",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_port_trial_1130.card_qr_tokens_v1",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_port_trial_1130.checkout_requests",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_port_trial_1130.directory_point_grants",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_port_trial_1130.member_card_credentials",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_port_trial_1130.member_customer_notes",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_port_trial_1130.members",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_port_trial_1130.migration_markers",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_port_trial_1130.point_transactions",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_port_trial_1130.staff_permission_overrides",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_port_trial_1130.staff_profiles",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_port_trial_1130.store_links",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_port_trial_1130.store_profiles",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_port_trial_1130.store_upcoming_events",
+        "count": 0,
+        "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "relation": "bees_port_trial_1130.stores",
+        "count": 2,
+        "fingerprint": "637b09437f209125556df661c0c7b694"
+      },
+      {
+        "relation": "private.bees_staff_permission_overrides",
+        "count": 11,
+        "fingerprint": "66baf901fb91c074c6497907a2dd2619"
+      },
+      {
+        "relation": "public.staff_profiles",
+        "count": 3,
+        "fingerprint": "7a3dca90489e43332415e5195a9bfcd8"
+      },
+      {
+        "relation": "public.stores",
+        "count": 3,
+        "fingerprint": "cc62ee20d231b59567aa31221e6a99cd"
+      }
+    ]
+  },
+  "correction": "PL/pgSQL variable members conflicted with the table row name. Failed function calls rolled back. Renamed arrays and executed database cleanup successfully. Storage deletion was not repeated; resumed only Auth deletion. Previously removed Android account was not queried or deleted.",
+  "retained": "Own private bucket retained empty for Android testing. Dedicated Edge replaced with 410 and verify_jwt=true. Schema functions remain in isolated project only."
+}
