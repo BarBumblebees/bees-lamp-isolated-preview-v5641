@@ -500,3 +500,7 @@
 
 ## 本番移植対象の復旧定義保全
 - 本番読取のみ、店舗管理・旧権限関連11関数の定義/ACL/ownerを取得し verification/PRODUCTION_PORT_TARGET_RECOVERY_20261130.json 保存 (cccb185f9207693a03343b9005d56004c1e8da7e)。対象限定の復旧資料であり全DB復旧ではない。移植SQL・復旧実行試験未完了。
+
+
+## 本番店舗RPC限定rollback草案
+- 保存済み本番定義から profile/event/details 3関数のCREATE OR REPLACE復旧SQL生成。sql/production-port-store-rpcs-rollback-DRAFT.sql (fedcf47f852a3d0ed74401822a5e2b88ec0343b7)。3関数ともpostgres owner/authenticated execute。既存ACL維持前提、依存・データ・新規権限構造の復旧は別工程。未適用未実行検証。
