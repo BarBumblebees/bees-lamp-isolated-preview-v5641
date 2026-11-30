@@ -16,7 +16,7 @@ AS $function$
     )
     ELSE false
   END;
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.activate_card_with_qr_v1(p_card_token text, p_display_name text, p_store_id uuid)
  RETURNS jsonb
@@ -33,7 +33,7 @@ BEGIN
   END IF;
   RETURN v_activation;
 END;
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.allowed_card_activation_stores()
  RETURNS SETOF bees_port_trial_1130.stores
@@ -47,7 +47,7 @@ AS $function$
     AND bees_port_trial_1130.is_current_staff() IS TRUE
     AND (sp.role = 'super_admin' OR s.id = sp.default_store_id)
     AND bees_port_trial_1130.card_activation_is_allowed(sp.id, sp.role, s.id);
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.registered_card_store_scope()
  RETURNS uuid
@@ -70,7 +70,7 @@ BEGIN
   ) THEN RETURN v_store; END IF;
   RAISE EXCEPTION '登録済みカード一覧を閲覧する権限がありません' USING ERRCODE = '42501';
 END;
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.reissue_card_with_qr_v1(p_card_id uuid, p_card_token text)
  RETURNS jsonb
@@ -90,7 +90,7 @@ BEGIN
   END IF;
   RETURN v_reissue;
 END;
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.store_card_qr_token_v1(p_card_id uuid, p_card_token text)
  RETURNS void
@@ -109,7 +109,7 @@ BEGIN
   VALUES (p_card_id, extensions.pgp_sym_encrypt(p_card_token, bees_port_trial_1130.card_qr_key_v1(), 'cipher-algo=aes256,compress-algo=0'))
   ON CONFLICT (card_id) DO NOTHING;
 END;
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.api_activate_card_with_qr_v1(p_card_token text, p_display_name text, p_store_id uuid)
  RETURNS jsonb
@@ -127,7 +127,7 @@ AS $function$
 BEGIN
   RAISE EXCEPTION 'v5.6.9のスタッフ画面で発行店舗を指定してください' USING ERRCODE = '42501';
 END;
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.api_activate_prepared_card_v3(p_card_token text, p_display_name text, p_store_id uuid)
  RETURNS jsonb
@@ -177,7 +177,7 @@ BEGIN
     'issued_store_name', v_store_name, 'issued_at', now()
   );
 END;
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.api_issue_member_card(p_member_id uuid)
  RETURNS jsonb
@@ -187,7 +187,7 @@ AS $function$
 BEGIN
   RAISE EXCEPTION '従来の直接発行は終了しました。事前準備済みカードの登録画面を使用してください' USING ERRCODE = '42501';
 END;
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.api_prepare_member_cards(p_count integer, p_store_id uuid)
  RETURNS jsonb
@@ -197,7 +197,7 @@ AS $function$
 BEGIN
   RAISE EXCEPTION 'v5.6.9のスタッフ画面でカードを事前準備してください' USING ERRCODE = '42501';
 END;
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.api_prepare_member_cards_v3(p_count integer, p_reserved_number integer DEFAULT NULL::integer)
  RETURNS jsonb
@@ -239,7 +239,7 @@ BEGIN
   END LOOP;
   RETURN jsonb_build_object('count', p_count, 'cards', v_cards);
 END;
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.api_reissue_card_with_qr_v1(p_card_id uuid, p_card_token text)
  RETURNS jsonb
@@ -264,7 +264,7 @@ BEGIN
     FROM bees_port_trial_1130.allowed_card_activation_stores() s
   );
 END;
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.api_staff_card_stock_stores()
  RETURNS jsonb
@@ -293,7 +293,7 @@ BEGIN
 
   RETURN v_stores;
 END;
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.api_staff_prepared_card_status(p_card_token text)
  RETURNS text
@@ -325,7 +325,7 @@ BEGIN
 
   RETURN COALESCE(v_status, 'unknown');
 END;
-$function$
+$function$;
 ;
 -- UNAPPLIED production draft. Requires operation guards; isolated port validation pending.
 
@@ -396,7 +396,7 @@ BEGIN
     'issued_store_name', v_store_name, 'issued_at', now()
   );
 END;
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.activate_card_with_qr_v1(p_card_token text, p_display_name text, p_store_id uuid)
  RETURNS jsonb
@@ -414,7 +414,7 @@ BEGIN
   END IF;
   RETURN v_activation;
 END;
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.reissue_card_with_qr_v1(p_card_id uuid, p_card_token text)
  RETURNS jsonb
@@ -435,7 +435,7 @@ BEGIN
   END IF;
   RETURN v_reissue;
 END;
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.api_prepare_member_cards_v3(p_count integer, p_reserved_number integer DEFAULT NULL::integer)
  RETURNS jsonb
@@ -479,7 +479,7 @@ BEGIN
   END LOOP;
   RETURN jsonb_build_object('count', p_count, 'cards', v_cards);
 END;
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.api_staff_card_stock_stores()
  RETURNS jsonb
@@ -509,7 +509,7 @@ BEGIN
 
   RETURN v_stores;
 END;
-$function$
+$function$;
 ;
 CREATE OR REPLACE FUNCTION bees_port_trial_1130.api_staff_prepared_card_status(p_card_token text)
  RETURNS text
@@ -652,7 +652,7 @@ BEGIN
   UPDATE bees_port_trial_1130.member_card_credentials SET replaced_by = v_new WHERE id = v_card.id;
   RETURN jsonb_build_object('status','reissued','replayed',false);
 END;
-$function$
+$function$;
 
 
 REVOKE ALL ON ALL FUNCTIONS IN SCHEMA bees_port_trial_1130 FROM PUBLIC,anon,authenticated;
