@@ -1,0 +1,283 @@
+{
+  "project": "sjwitcwhjtznextxswbm",
+  "run": "port1130wfcdcf681e1-ui-contract",
+  "results": [
+    {
+      "step": "started",
+      "result": {
+        "scope": "one-shot dedicated real-auth issuance test"
+      }
+    },
+    {
+      "step": "16 transport mappings pinned to isolated APIs",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "unknown transport RPC refused",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "new scope response matches original checkbox UI contract",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "invalid scope response stops UI editing",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "staff grant checkbox disabled for super_admin",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "staff grant checkbox disabled for store_admin",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "new script syntax and isolated origin preview-port1130.js",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "new script syntax and isolated origin staff-information-port1130.js",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "new script syntax and isolated origin store-editor-port1130.js",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "new script syntax and isolated origin staff-access-port1130.js",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "new script syntax and isolated origin staff-information-ui-port1130.js",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "new script syntax and isolated origin poster-port1130.js",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "auth admin",
+      "result": {
+        "id": "409c01ce-5f32-4803-8cf6-147947063aa6",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth manager",
+      "result": {
+        "id": "065166a4-3f7c-4296-91cf-a59d01f759a2",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth staff_a",
+      "result": {
+        "id": "799dc50a-63c9-4499-9801-70a5f241bb39",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth staff_b",
+      "result": {
+        "id": "cd8ee65f-3415-4fd2-a814-8ffe0a6b433a",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth staff_c",
+      "result": {
+        "id": "f197ca73-b362-4b5b-b7b8-b2d9ea192fd2",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "001 poster manager has no broad store management right",
+      "result": {
+        "rpc": "bees_port_1130_bees_permission_self_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "002 poster list uses explicit two stores despite different home",
+      "result": {
+        "rpc": "bees_port_1130_bees_poster_store_list_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "003 general staff poster list refused",
+      "result": {
+        "rpc": "bees_port_1130_bees_poster_store_list_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "004 poster-only pre snapshot",
+      "result": {
+        "rpc": "bees_port_1130_bees_store_editor_snapshot_v1",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "005 manager attaches existing real image without store manage",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_store_poster_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "006 poster-only saved refetch",
+      "result": {
+        "rpc": "bees_port_1130_bees_store_editor_snapshot_v1",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "poster-only edit preserved every other store and event field",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "007 poster optimistic conflict HTTP409",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_store_poster_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": "PT409",
+        "http_status": 409
+      }
+    },
+    {
+      "step": "008 poster nonexistent actual object refused",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_store_poster_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": "22023",
+        "http_status": 400
+      }
+    },
+    {
+      "step": "009 staff with store management still cannot attach poster",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_store_poster_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "010 manager cannot attach out-of-scope inactive-store poster",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_store_poster_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "011 super attaches poster to inactive store",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_store_poster_v1",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "Android bucket limits match client JPEG PNG WebP 5MB",
+      "result": {
+        "detail": {},
+        "passed": true
+      }
+    },
+    {
+      "step": "completed",
+      "result": {
+        "scope": "New transport contract and poster-only real HTTP operations; no Android rendering acceptance claimed",
+        "checks": 11,
+        "passed": true
+      }
+    }
+  ],
+  "limits": [
+    "JavaScript syntax and RPC contract tests are not DOM or Android rendering acceptance.",
+    "Poster-only API was tested with real Auth and actual Storage objects, including a manager with store.manage=false."
+  ]
+}
