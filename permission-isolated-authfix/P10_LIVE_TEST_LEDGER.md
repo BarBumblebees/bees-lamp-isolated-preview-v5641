@@ -288,3 +288,9 @@
 ## 管理対象店舗grant失効処理初稿
 - 実行済み・未検証：sql/production-port-grant-lifecycle-DRAFT.sql (bd7f925b919801e2a88062ac488a7cf054c1409b)。役職変更・非有効化・退職時のstaff grant削除、店舗非有効化時のstore grant削除。再有効化時の自動復活なし（安全側の設計判断）。既存データ未変更、未適用。
 - 未着手：既存triggerとの整合、競合試験、隔離適用、復旧断片。 本番変更なし。
+
+
+## 本番形状専用隔離スキーマ作成
+- 検証済み：隔離DB sjwitcwhjtznextxswbm に bees_port_trial_1130 を新設。stores、staff_profiles、bees_store_management_grants の3テーブルを作成し、pg_classで全3件RLS=trueを取得。既存テーブルを上書きせず、データ投入なし。
+- 本番既存trigger関数2件の定義保存済み：verification/PRODUCTION_TRIGGER_FUNCTIONS_20261130.json (7ed1e0ec3dfc6ac90f749000b69128575c5adec4)。
+- 未着手：残り店舗詳細構造、試験用RPC、実認証、Storage試験。現構造は本番完全複製ではない。本番変更なし。
