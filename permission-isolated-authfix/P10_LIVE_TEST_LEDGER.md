@@ -643,3 +643,13 @@
 - **実行済み・未検証（本物のAuth）**: 新規専用Auth5件の作成成功。run=port1130wfcdcf681e1、UUID=409c01ce-5f32-4803-8cf6-147947063aa6 / 065166a4-3f7c-4296-91cf-a59d01f759a2 / 799dc50a-63c9-4499-9801-70a5f241bb39 / cd8ee65f-3415-4fd2-a814-8ffe0a6b433a / f197ca73-b362-4b5b-b7b8-b2d9ea192fd2。旧表示fixtureとは別。password grant実行結果は未取得、HTTP検証合格ではない。
 - 一時Edge Function port-fixture-e35895e1e9は専用runの作成/削除のみ、SHA256 bearer認証を内部実施。秘密はローカル一時領域のみ。環境喪失後は同じ秘密に依存せず、専用fixtureの再確保または限定後処理が必要。最終無効化・新規fixture後処理は未完了。
 - PORT_WORK_BASELINE_20261130.jsonに業務試験開始前の件数/全行fingerprintをGitHub保存。秘密鍵テーブルは対象外。本番変更・営業ランプ変更・追加課金なし。正式ZIP未作成。
+
+
+## 2026-11-30 Work 工程A — 本番構造版の実認証実行
+- **検証済み（範囲限定）**: 隔離schema bees_port_trial_1130へ本番発行/QR再発行経路を適用し、本物のAuth password grant5件、実HTTP RPC26判定とQR/再発行永続不変条件をすべて取得合格。既済155件/8サイクルの反復ではない。
+- 実保存: superのカード6枚事前準備、一般staff所属店舗での有効化、managerの担当2店舗目のQR有効化。担当外/未保有権限/解除後の同一JWTを42501拒否。旧直接発行・旧activation・旧prepareは3役職全て42501。既存の拒否専用仕様を保持。
+- 再発行: card.issue解除後も別権限card.manageで許可。番号/会員UUID/7pt/取引1件を保持、旧QR削除・新QR暗号行作成、同じURL再送でreplayed=true、担当外QR再発行拒否を実取得。拒否試行による余分な会員作成なし。
+- 接続障害対処: シェル不在時も実HTTP実行を継続。隔離DBにhttp拡張を同一トランザクション内で一時作成→専用Edge runner起動HTTP202→拡張削除。後続SELECTでhttp拡張0件。架空JWT/セッション未使用。
+- 草案構文の不足を実SQLで検出し修正。発行草案最終17f66124182dd42713ae71a65549afa958d246ed、既存card-management草案末尾修正b32df1660a15d76fa289e9105b9a33e974f8d702、隔離適用SQL 3b25d7d5269769c4afb83421d3d747ba3d020737。apply_migrationの確認期限切れ後、execute_sqlで実行成功を取得。構文失敗時は全体未適用、修正後の実行成功と区別。
+- 保存: PORT1130_REAL_AUTH_ISSUANCE_RUNNER.ts (秘密なし・control hash placeholder)、PORT1130_REAL_AUTH_ISSUANCE_RESULTS_20261130.json、PORT1130_WORK_FIXTURE_SETUP.sql。専用EdgeをHTTP410だけへ置換しverify_jwt=trueへ戻した。リソース自体は未削除。
+- **未着手/未検証**: QR照会の旧single-store経路、staff管理移植、全SQL整合・競合実試験、Storage実upload、UI、正式候補/復旧ZIP。新規専用5アカウント/3店舗/発行カードは後続試験に限定して保持、最終cleanup未実行。旧アカウント削除は再実施していない。本番変更・営業ランプ変更・追加課金なし。
