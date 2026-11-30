@@ -299,3 +299,8 @@
 ## 専用隔離店舗詳細構造追加
 - 検証済み（DDLとカタログ確認）：bees_port_trial_1130 に store_profiles、store_links、store_upcoming_events を追加。全6テーブルRLS=true、制約数はgrant 3、staff 5、links 7、profiles 7、events 9、stores 1。既存テーブル・データ変更なし。
 - 未検証：本番完全同等性（staff公開名制約等）、RPC、実認証、Storage。 本番変更なし。
+
+
+## 専用隔離RPC適用
+- 実行済み・未検証：bees_port_trial_1130.set_managed_store(uuid,uuid,boolean) 作成。カタログで SECURITY DEFINER=true、ACL postgresのみを確認。既存is_shop_staff()と専用profileのsuper_admin判定を併用。外部公開なし。
+- staff公開名CHECK追加済み。未検証：RPC実行結果、実認証接続、失効trigger、Storage。 本番変更なし。
