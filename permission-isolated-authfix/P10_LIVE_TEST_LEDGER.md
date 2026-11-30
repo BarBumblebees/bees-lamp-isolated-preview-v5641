@@ -592,3 +592,7 @@
 
 ## 本番向け操作権限共通ガード草案
 - 隔離検証済み関数6定義を本番単一profile/private表へ変換。sql/production-port-operation-guards-DRAFT.sql (cb201a65942a4d6bd6ebf6c982fa4cd8e73a1794)。個別権限、店舗範囲、操作拒否、カード完全削除super限定。全owner限定。未適用、既存業務RPC接続・実認証・競合時再確認未完。本番変更なし。
+
+
+## 来店・会計RPC移植草案
+- private.award_visit_point_checked_v2 / process_checkout_once_checked_v2 の旧店舗guardのみ共通権限guardに置換。sql/production-port-visit-checkout-DRAFT.sql (5324ea2ae2368bc1b5d7669d115ac1d7ab26085c)、同rollback-DRAFT.sql (087ae44e1b7c1171683d3873a94e95e12e369d30)。既存受付ID一致時の再応答はguard前のまま維持、権限解除後の再応答扱い要確認。未適用未検証。本番変更なし。
