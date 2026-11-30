@@ -379,3 +379,9 @@
 ## PORT1130 旧権限入口統合
 - 既存trial set_permission_and_legacy_v1定義でcard.issue→card_registration、point.encounter.award→encounter_pointsの対応確認（暫定対応の根拠確定）。専用set_legacy_permission(uuid,text,boolean)を実装し共通setterに委譲、旧入口も新委譲制御を通す。直接外部実行禁止。
 - SQL拒否3件PASS（未認証の旧2キー、無効キー）。既存本番入口への接続・既存データ初期化・実JWT正例未完了。本番変更なし。
+
+
+## PORT1130 旧権限初期移行
+- 本番card_activation_is_allowed定義を読取。専用seed_legacy_permissions()実装、active/nonretired staff/store_adminの遭遇flag・カードgrant/denialを新2キーへ初期化、既存override上書き禁止、ownerのみ。
+- 専用合成3名で実SQL rollback試験PASS：初回5件、再実行0件、既存false維持、管理者許可/拒否、enabled総数3。合成データはrollback。本番変更なし。
+- super_adminの旧個別拒否と新全権限の整合、他9キー初期化、既存公開RPC接続、実JWT未完了。
