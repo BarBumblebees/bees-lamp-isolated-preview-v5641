@@ -374,3 +374,8 @@
 ## PORT1130 カード登録同期（新→旧）
 - 本番制約5件取得。専用2テーブルの余分なgranted_by FKを除去、admin denial FKをON DELETE CASCADEへ修正。5件の構造一致確認。
 - 専用set_permissionのcard.issue→staff店舗grant追加/削除、管理者denial削除/追加を同一トランザクションで実装。定義確認grant_sync=true/denial_sync=true。実行済み・未検証。card.issueとの意味対応は移植仮定、旧→新同期・既存データ初期化・実JWTは未完了。本番変更なし。
+
+
+## PORT1130 旧権限入口統合
+- 既存trial set_permission_and_legacy_v1定義でcard.issue→card_registration、point.encounter.award→encounter_pointsの対応確認（暫定対応の根拠確定）。専用set_legacy_permission(uuid,text,boolean)を実装し共通setterに委譲、旧入口も新委譲制御を通す。直接外部実行禁止。
+- SQL拒否3件PASS（未認証の旧2キー、無効キー）。既存本番入口への接続・既存データ初期化・実JWT正例未完了。本番変更なし。
