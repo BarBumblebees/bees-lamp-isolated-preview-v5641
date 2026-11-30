@@ -616,3 +616,7 @@
 
 ## 旧カード一覧v1移植草案
 - public.list_registered_cards_v1にもcard.read、発行店舗scope、memo.readなしnullを適用。v1固有検索・応答形維持。sql/production-port-card-list-v1-DRAFT.sql (fd6d3172e05643484f2d551549f7fd3a8ecaaa73)、rollback (a625c5e4aab83dd6c2c7fce7d21e3016173c5607)。v2同様無効/NULL店舗除外は要確認。未適用未検証。本番変更なし。
+
+
+## カード管理RPC移植草案
+- private.manage_registered_card_v1にcard.manage/発行店舗scope/完全削除super限定guard。会員先ロック、再発行token一致再応答、番号移管、明示削除確認維持。sql/production-port-card-management-DRAFT.sql (20207aa8a02027ec0b998e5800eb63e0bff41ae2)、rollback (aab313bb39d5e4588d22ae28b42e7290e7a9df85)。無効/NULL店舗除外、権限変更競合対策・実行検証未完。本番変更なし。
