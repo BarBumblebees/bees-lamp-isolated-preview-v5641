@@ -1,0 +1,720 @@
+{
+  "project": "sjwitcwhjtznextxswbm",
+  "management": [
+    {
+      "step": "started",
+      "result": {
+        "scope": "one-shot dedicated real-auth issuance test"
+      }
+    },
+    {
+      "step": "auth admin",
+      "result": {
+        "id": "409c01ce-5f32-4803-8cf6-147947063aa6",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth manager",
+      "result": {
+        "id": "065166a4-3f7c-4296-91cf-a59d01f759a2",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth staff_a",
+      "result": {
+        "id": "799dc50a-63c9-4499-9801-70a5f241bb39",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth staff_b",
+      "result": {
+        "id": "cd8ee65f-3415-4fd2-a814-8ffe0a6b433a",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth staff_c",
+      "result": {
+        "id": "f197ca73-b362-4b5b-b7b8-b2d9ea192fd2",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "001 prepare permission manager staff.manage",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "002 prepare permission manager store.manage",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "003 prepare permission manager point.encounter.award",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "004 prepare permission staff_a staff.manage",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "005 prepare permission staff_a store.manage",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "006 prepare manager scope 2",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_managed_store",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "007 manager names list both assigned stores",
+      "result": {
+        "rpc": "bees_port_1130_bees_staff_information_list_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "008 single profile actual name edit at production limit",
+      "result": {
+        "rpc": "bees_port_1130_bees_update_staff_information_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "009 saved names refetch",
+      "result": {
+        "rpc": "bees_port_1130_bees_staff_information_list_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "010 staff name stale value HTTP409",
+      "result": {
+        "rpc": "bees_port_1130_bees_update_staff_information_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": "PT409",
+        "http_status": 409
+      }
+    },
+    {
+      "step": "011 public name 25 characters denied",
+      "result": {
+        "rpc": "bees_port_1130_bees_update_staff_information_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": "22023",
+        "http_status": 400
+      }
+    },
+    {
+      "step": "012 information role injection denied",
+      "result": {
+        "rpc": "bees_port_1130_bees_update_staff_information_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": "22023",
+        "http_status": 400
+      }
+    },
+    {
+      "step": "013 staff information outside own store denied",
+      "result": {
+        "rpc": "bees_port_1130_bees_update_staff_information_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "014 staff names list own store only",
+      "result": {
+        "rpc": "bees_port_1130_bees_staff_information_list_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "015 staff name edit without delegation",
+      "result": {
+        "rpc": "bees_port_1130_bees_update_staff_information_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "016 manager permission list spans two stores",
+      "result": {
+        "rpc": "bees_port_1130_bees_permission_staff_list_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "017 manager can inspect subordinate permissions without delegating grant permission",
+      "result": {
+        "rpc": "bees_port_1130_bees_permission_list_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "018 staff information rights do not grant delegation",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_permission",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "019 old work encounter setter allowed within assigned second store",
+      "result": {
+        "rpc": "bees_port_1130_set_staff_work_permission_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "legacy encounter set single profile evidence",
+      "result": {
+        "passed": true
+      }
+    },
+    {
+      "step": "020 old direct encounter setter revokes within scope",
+      "result": {
+        "rpc": "bees_port_1130_set_staff_encounter_permission",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "021 old direct card setter synchronizes new override",
+      "result": {
+        "rpc": "bees_port_1130_set_card_activation_permission_v3",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "022 legacy work permission list includes assigned second store",
+      "result": {
+        "rpc": "bees_port_1130_list_staff_work_permissions_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "023 legacy card permission list includes assigned second store",
+      "result": {
+        "rpc": "bees_port_1130_list_card_activation_permissions_v3",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "024 old access role escalation denied manager",
+      "result": {
+        "rpc": "bees_port_1130_admin_update_staff_access",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "025 old access v2 escalation denied manager",
+      "result": {
+        "rpc": "bees_port_1130_admin_update_staff_access_v2",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "026 old retirement denied manager",
+      "result": {
+        "rpc": "bees_port_1130_retire_staff_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "027 old access role escalation denied staff_a",
+      "result": {
+        "rpc": "bees_port_1130_admin_update_staff_access",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "028 old access v2 escalation denied staff_a",
+      "result": {
+        "rpc": "bees_port_1130_admin_update_staff_access_v2",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "029 old retirement denied staff_a",
+      "result": {
+        "rpc": "bees_port_1130_retire_staff_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "030 store snapshot manager 2",
+      "result": {
+        "rpc": "bees_port_1130_bees_store_editor_snapshot_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "031 all store fields actual atomic save",
+      "result": {
+        "rpc": "bees_port_1130_bees_save_store_editor_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "032 store snapshot manager 2",
+      "result": {
+        "rpc": "bees_port_1130_bees_store_editor_snapshot_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "all store fields exact refetch",
+      "result": {
+        "passed": true
+      }
+    },
+    {
+      "step": "033 store stale value HTTP409",
+      "result": {
+        "rpc": "bees_port_1130_bees_save_store_editor_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": "PT409",
+        "http_status": 409
+      }
+    },
+    {
+      "step": "034 late event failure rejects whole store save",
+      "result": {
+        "rpc": "bees_port_1130_bees_save_store_editor_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": "22023",
+        "http_status": 400
+      }
+    },
+    {
+      "step": "035 store snapshot manager 2",
+      "result": {
+        "rpc": "bees_port_1130_bees_store_editor_snapshot_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "late event error restored all fields",
+      "result": {
+        "passed": true
+      }
+    },
+    {
+      "step": "036 staff cannot edit second store",
+      "result": {
+        "rpc": "bees_port_1130_bees_store_editor_snapshot_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "037 store snapshot staff_a 1",
+      "result": {
+        "rpc": "bees_port_1130_bees_store_editor_snapshot_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "038 staff own store management actual save",
+      "result": {
+        "rpc": "bees_port_1130_bees_save_store_editor_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "039 staff cannot disable own store through legacy settings",
+      "result": {
+        "rpc": "bees_port_1130_manage_store_settings",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "040 manager cannot disable store through new editor",
+      "result": {
+        "rpc": "bees_port_1130_bees_set_store_editor_active_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "fatal",
+      "result": {
+        "error": "Error: dedicated bucket unexpectedly existed",
+        "passed": false,
+        "completed_checks": 40
+      }
+    }
+  ],
+  "storage_remainder": [
+    {
+      "step": "started",
+      "result": {
+        "scope": "one-shot dedicated real-auth issuance test"
+      }
+    },
+    {
+      "step": "auth admin",
+      "result": {
+        "id": "409c01ce-5f32-4803-8cf6-147947063aa6",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth manager",
+      "result": {
+        "id": "065166a4-3f7c-4296-91cf-a59d01f759a2",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth staff_a",
+      "result": {
+        "id": "799dc50a-63c9-4499-9801-70a5f241bb39",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth staff_b",
+      "result": {
+        "id": "cd8ee65f-3415-4fd2-a814-8ffe0a6b433a",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth staff_c",
+      "result": {
+        "id": "f197ca73-b362-4b5b-b7b8-b2d9ea192fd2",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "001 store snapshot manager 2",
+      "result": {
+        "rpc": "bees_port_1130_bees_store_editor_snapshot_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "Storage dedicated bucket created",
+      "result": {
+        "passed": true,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "Storage manager 1",
+      "result": {
+        "path": "d1130a00-0000-4000-8000-000000000001/9ea74fd6-05d5-491a-aadf-1f522ff89dc3.png",
+        "passed": true,
+        "http_status": 200,
+        "storage_status": null,
+        "expected_allowed": true
+      }
+    },
+    {
+      "step": "Storage manager 2",
+      "result": {
+        "path": "d1130a00-0000-4000-8000-000000000002/0a67c8ff-c5ae-4e5b-a373-db1023db6488.png",
+        "passed": true,
+        "http_status": 200,
+        "storage_status": null,
+        "expected_allowed": true
+      }
+    },
+    {
+      "step": "Storage admin 3",
+      "result": {
+        "path": "d1130a00-0000-4000-8000-000000000003/ae3218d6-4bdb-4f03-8e09-50e8ac81e9f7.png",
+        "passed": true,
+        "http_status": 200,
+        "storage_status": null,
+        "expected_allowed": true
+      }
+    },
+    {
+      "step": "Storage staff_a 1",
+      "result": {
+        "path": "d1130a00-0000-4000-8000-000000000001/5d874290-a1e9-4fa2-b13b-c51592ff41ea.png",
+        "passed": true,
+        "http_status": 400,
+        "storage_status": "403",
+        "expected_allowed": false
+      }
+    },
+    {
+      "step": "Storage manager 3",
+      "result": {
+        "path": "d1130a00-0000-4000-8000-000000000003/51c79ac6-9b9b-4d93-8b33-81a31c5843cd.png",
+        "passed": true,
+        "http_status": 400,
+        "storage_status": "403",
+        "expected_allowed": false
+      }
+    },
+    {
+      "step": "002 store snapshot manager 2",
+      "result": {
+        "rpc": "bees_port_1130_bees_store_editor_snapshot_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "003 event save verifies actual Storage object",
+      "result": {
+        "rpc": "bees_port_1130_bees_save_store_editor_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "004 QR read assigned second store",
+      "result": {
+        "rpc": "bees_port_1130_registered_card_qr_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "005 QR read outside store denied",
+      "result": {
+        "rpc": "bees_port_1130_registered_card_qr_v1",
+        "actor": "staff_a",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "006 admin reassign manager home store",
+      "result": {
+        "rpc": "bees_port_1130_admin_update_staff_access",
+        "actor": "admin",
+        "error": null,
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "single-profile reassignment revoked feature and multi-store grants",
+      "result": {
+        "passed": true
+      }
+    },
+    {
+      "step": "007 old manager JWT loses store editing immediately",
+      "result": {
+        "rpc": "bees_port_1130_bees_store_editor_snapshot_v1",
+        "actor": "manager",
+        "error": null,
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "completed",
+      "result": {
+        "checks": 7,
+        "limits": "Pre-existing port revocation triggers still enabled; role/disable cases not independent new-trigger proof",
+        "passed": true,
+        "storage": "actual private bucket and user-JWT uploads",
+        "authentic_accounts": 5
+      }
+    }
+  ],
+  "harness_correction": "Missing bucket can return HTTP400 rather than404. Confirmed bucket_count=0 by SELECT, then resumed only Storage and remaining tests. First40 RPC assertions were not rerun.",
+  "limits": [
+    "Old port lifecycle triggers retained; home-store reassignment branch was independently exercised because old trigger does not include default_store_id.",
+    "These results are for production-shaped isolated code, not production deployment or Android acceptance."
+  ]
+}
