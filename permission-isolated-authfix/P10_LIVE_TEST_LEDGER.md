@@ -580,3 +580,7 @@
 
 ## 個別権限ライフサイクル隔離実行1
 - 本番草案triggerを専用schemaへ変換し合成staffの役職・所属同時変更。override削除、旧card grant削除、admin denial追加、encounter flag false PASS。ROLLBACK済。無効化・退職・再有効化の新trigger試験は別工程。本番変更なし。
+
+
+## 個別権限ライフサイクル隔離実行2
+- 本番草案triggerを専用schemaへ変換。合成admin無効化でoverride削除/旧card denial/encounter false、再有効化で権限復活なし、退職で再付与済みoverride削除 PASS。ROLLBACK済。実認証および既存本番triggerとの結合未検証。再有効化時は明示再付与必要。本番変更なし。
