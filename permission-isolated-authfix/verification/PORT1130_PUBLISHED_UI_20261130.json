@@ -1,0 +1,98 @@
+{
+  "project": "isolated Android pages only",
+  "base": "https://barbumblebees.github.io/bees-lamp-isolated-preview-v5641/permission-isolated-authfix/",
+  "checks": [
+    {
+      "file": "permission-port1130.html",
+      "status": 200,
+      "characters": 3026,
+      "sha256": "b3ebf603ddccb278349a5a010ae35d296fe87a059ab14446827f66bf64b84118",
+      "matches_saved": true
+    },
+    {
+      "file": "staff-information-port1130.html",
+      "status": 200,
+      "characters": 2464,
+      "sha256": "de0c4d84d9a0bd2efab19117c2f378af60e8b74c8af57afcf989909d2da5dea1",
+      "matches_saved": true
+    },
+    {
+      "file": "store-editor-port1130.html",
+      "status": 200,
+      "characters": 4079,
+      "sha256": "632dbe6437576be34b678b476e3e6bfa2278e2463fbbabf23c6d6829e708a100",
+      "matches_saved": true
+    },
+    {
+      "file": "poster-port1130.html",
+      "status": 200,
+      "characters": 2406,
+      "sha256": "8793ca118fbd3d5a98406409ce0f158f808a24cb894308097e2af954e44a3421",
+      "matches_saved": true
+    },
+    {
+      "file": "staff-access-port1130.html",
+      "status": 200,
+      "utf8_bytes": 3436,
+      "sha256": "084c2d2ab1d0039b290f9fe120da0e96edab240d5ee665e5736a6a6f63f03be9",
+      "matches_saved": true
+    },
+    {
+      "file": "port1130-rpc-map.js",
+      "status": 200,
+      "utf8_bytes": 2937,
+      "sha256": "e4e5b59f5ecbb6186b330e8fca54c1e99e117c7281a5b1fcaf8d91f194059d1d",
+      "matches_saved": true
+    },
+    {
+      "file": "permission-client-port1130.js",
+      "status": 200,
+      "utf8_bytes": 2139,
+      "sha256": "a561d52101a1da39d67fa96bffe6356b6307b7c7dce0c172114729764c9f3c82",
+      "matches_saved": true
+    },
+    {
+      "file": "preview-port1130.js",
+      "status": 200,
+      "utf8_bytes": 3037,
+      "sha256": "f6e9d3014a0e7c4260dc64a5ad1a20cbb888de6b96fb9c5ce61142f55a8c4e4d",
+      "matches_saved": true
+    },
+    {
+      "file": "staff-information-port1130.js",
+      "status": 200,
+      "utf8_bytes": 2711,
+      "sha256": "f03c99e1f7e6b1ba24080f7734fa06c848a967d1133a5ca3236bd488417bf668",
+      "matches_saved": true
+    },
+    {
+      "file": "store-editor-port1130.js",
+      "status": 200,
+      "utf8_bytes": 2838,
+      "sha256": "6c3beb1e1b5fae959bac3c06f04a7b44d21419f3cb770d1fc58636107cc3359c",
+      "matches_saved": true
+    },
+    {
+      "file": "staff-access-port1130.js",
+      "status": 200,
+      "utf8_bytes": 2835,
+      "sha256": "7fd54004789f029073cb40df38c98d8abde14c74994faa7930c3c91c0442ea82",
+      "matches_saved": true
+    },
+    {
+      "file": "staff-information-ui-port1130.js",
+      "status": 200,
+      "utf8_bytes": 3808,
+      "sha256": "73de644ce94b59ec474c7707efc9597815a0277f63e520588e76cd6c04f2c0dd",
+      "matches_saved": true
+    },
+    {
+      "file": "poster-port1130.js",
+      "status": 200,
+      "utf8_bytes": 5957,
+      "sha256": "dca671280c5cdb3b30267c49c763a9c5a46ad0ab9e026e88056eb0b756d50325",
+      "matches_saved": true
+    }
+  ],
+  "limits": "HTTP200 and exact saved text/SHA256 equality; no DOM or Android visual acceptance claimed."
+}
