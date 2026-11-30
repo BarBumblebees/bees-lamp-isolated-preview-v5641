@@ -653,3 +653,16 @@
 - 草案構文の不足を実SQLで検出し修正。発行草案最終17f66124182dd42713ae71a65549afa958d246ed、既存card-management草案末尾修正b32df1660a15d76fa289e9105b9a33e974f8d702、隔離適用SQL 3b25d7d5269769c4afb83421d3d747ba3d020737。apply_migrationの確認期限切れ後、execute_sqlで実行成功を取得。構文失敗時は全体未適用、修正後の実行成功と区別。
 - 保存: PORT1130_REAL_AUTH_ISSUANCE_RUNNER.ts (秘密なし・control hash placeholder)、PORT1130_REAL_AUTH_ISSUANCE_RESULTS_20261130.json、PORT1130_WORK_FIXTURE_SETUP.sql。専用EdgeをHTTP410だけへ置換しverify_jwt=trueへ戻した。リソース自体は未削除。
 - **未着手/未検証**: QR照会の旧single-store経路、staff管理移植、全SQL整合・競合実試験、Storage実upload、UI、正式候補/復旧ZIP。新規専用5アカウント/3店舗/発行カードは後続試験に限定して保持、最終cleanup未実行。旧アカウント削除は再実施していない。本番変更・営業ランプ変更・追加課金なし。
+
+
+## 2026-11-30 Work 工程B — 単一profile管理・実Storage
+- **実行済み・検証済み（範囲限定）**: staff-editors / store-editor / legacy permission-lists / QR-readの本番向け草案と個別復旧を保存。staff-editors c83f55d98e769089787bb3b72f796b92be2c2728、store-editor 5e9fc5cdb76521c20cf021a0519a25f17baf6b76。旧staff access v2のdirectory許可を明示grantへ制限。public_nameは本番制約24文字へ適合、二重profile writer不使用。
+- 隔離適用済み正本はsql/port1130-management-functions-ISOLATED.sql (f14c4161759b1f25bb8b7963a90abf04fea9cf90)。公開wrapperのmanage_store_settings戻り型jsonb誤りを実SQLで検出しbooleanへ修正、修正後全体成功。
+- sql/port1130-management-ISOLATED.sqlは旧案（未適用、旧trigger無効化を含み確認期限切れ）。現在の正本として再実行しない。独立した関数導入へ分離して続行した。既存隔離trigger2件は有効のまま、新たな本番triggerも追加済み。役職/無効化の旧triggerに重なる枝は新trigger単独合格としない。
+- **検証済み（実認証）**: 管理RPC40判定成功。単一profileでの名前保存・再取得、24文字許可/25文字拒否、role混入拒否、範囲外情報編集拒否、委譲権限なしのスタッフ自己名変更、複数店舗の権限一覧、旧work/encounter/card setter同期、下位2役職の旧access/access_v2/retire計6経路拒否。スタッフと店舗情報の409/PT409競合、店舗全項目保存と後段イベント失敗時の全体取消、スタッフ店舗管理可/店舗無効化不可を確認。
+- 試験側が存在しないStorage bucketのHTTP404だけを想定して停止。SELECTでbucket0件を確認し、済み40判定は反復せず、Storage以降だけ別runで続行した（製品不具合とは区別）。
+- **検証済み（実Storage API）**: private専用bucket bees-port-1130-postersをAPI作成。実PNGをmanager担当A/Bとsuper担当外Cへuser JWTでupload成功。一般staff所属Aとmanager範囲外CはHTTP400/storage_status403拒否。実storage.objectsを確認するイベント保存成功（代替表ではない）。fixture bucket/3成功objectsは後処理未完了。
+- **検証済み（残り実HTTP7判定等）**: 2店舗目のQR照会許可・staff範囲外拒否。managerの所属店舗変更により個別override/全管理grant/encounter flagが消え、既存JWTも店舗編集拒否。これは旧triggerが反応しないdefault_store_id枝なので、新しい本番向けtriggerの実動作確認。grant-lifecycle草案49fdb71131d7d6ef464f2adae04b2335112e5983で所属変更時も失効するよう補完。
+- 保存: PORT1130_REAL_AUTH_MANAGEMENT_RESULTS_20261130.json (ee89e19fb9139bf2ebf1e865be231ef13e3bca9e)、MANAGEMENT_RUNNER.ts / STORAGE_REMAINDER_RUNNER.ts、取得した本番staff/store/permission-list/QR復旧JSON。検証件数に準備・再取得を含む。5アカウントのAuth password grantは本物、既存利用者のパスワード変更なし。
+- 専用EdgeをHTTP410だけ・verify_jwt=trueへ戻した。http拡張は後続試験用に隔離のみ一時存在（最終削除未完）。本番変更、営業ランプ/8時制御変更、追加課金なし。
+- **未着手/未検証**: 残り業務RPC実更新、競合時の権限解除と会計再送、全草案の適用順/復旧整合、Android画面移植、fixture完全後処理、正式候補/復旧ZIP。シェルunavailableは継続中だがGitHub/Supabaseコネクターから実行を継続できた。
