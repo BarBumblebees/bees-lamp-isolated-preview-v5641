@@ -468,3 +468,7 @@
 
 ## PORT1130 Instagram同期
 - 専用save_store_links内で対象店舗の先頭Instagramリンクをstores.instagram_urlへ同期、該当なしはNULL。同一トランザクション・店舗ロック内。定義確認true。実認証による保存/削除同期未検証。本番変更なし。
+
+
+## PORT1130 店舗有効無効切替
+- 専用set_store_active(uuid,boolean)実装。現営業日認証・active非退職super_admin限定、スタッフ共有ロック・店舗排他ロック・再認証、既存専用失効trigger連動。ownerのみ。未認証無効化42501・合成店舗active維持PASS。実JWT役職別正例/拒否未完了。本番変更なし。
