@@ -1,0 +1,24 @@
+{
+  "project": "sjwitcwhjtznextxswbm",
+  "scope": "Android display only, no production data copied",
+  "existing_admin_auth_id": "69fa6111-a079-456b-8e99-0bbf146610c6",
+  "existing_admin_email": "permission-admin-test@example.com",
+  "existing_auth_unchanged": true,
+  "new_auth_users": 0,
+  "synthetic_profiles": [
+    {
+      "id": "ed113000-0000-4000-8000-000000000001",
+      "role": "staff"
+    },
+    {
+      "id": "ed113000-0000-4000-8000-000000000002",
+      "role": "store_admin"
+    }
+  ],
+  "stores": [
+    "ed113000-0000-4000-8000-000000000011",
+    "ed113000-0000-4000-8000-000000000012"
+  ],
+  "url": "https://barbumblebees.github.io/bees-lamp-isolated-preview-v5641/permission-isolated-authfix/permission-port1130.html",
+  "cleanup": "After Android acceptance remove only these new port-schema profiles/store fixtures and the port-schema copy of the existing admin. Never delete or modify the existing Auth user/public.staff_profiles row."
+}
