@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"test:p10":"node p10-store-scope.cjs"},"devDependencies":{"jsdom":"26.1.0"}}
