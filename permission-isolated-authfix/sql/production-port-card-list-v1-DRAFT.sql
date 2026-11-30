@@ -52,6 +52,6 @@ BEGIN
   LEFT JOIN private.member_customer_notes note ON note.member_id = c.member_id;
   RETURN v_result;
 END;
-$function$
+$function$;
 
 COMMIT;
