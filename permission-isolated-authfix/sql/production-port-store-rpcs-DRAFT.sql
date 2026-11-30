@@ -34,6 +34,9 @@ BEGIN
   IF v_published AND (v_date IS NULL OR v_date < (now() AT TIME ZONE 'Asia/Tokyo')::date) THEN
     RAISE EXCEPTION '公開するイベントの開催日を確認してください' USING ERRCODE = '22023';
   END IF;
+  IF v_poster IS NOT NULL AND split_part(v_poster,'/',1) IS DISTINCT FROM p_store_id::text THEN
+    RAISE EXCEPTION 'poster must belong to this store' USING ERRCODE='22023';
+  END IF;
   IF v_poster IS NOT NULL AND NOT EXISTS (
     SELECT 1 FROM storage.objects WHERE bucket_id = 'store-event-posters' AND name = v_poster
     AND archived_at IS NULL AND is_delete_marker IS NOT TRUE
