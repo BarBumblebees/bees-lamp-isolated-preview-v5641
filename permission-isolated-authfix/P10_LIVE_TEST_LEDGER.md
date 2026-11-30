@@ -321,3 +321,8 @@
 ## 専用隔離RPCの単一profile認証統一
 - set_managed_store の旧public.is_shop_staff参照を専用is_current_staffへ変更。カタログで新guard=true、ACL postgresのみを確認。
 - SQL未認証付与拒否試験を実行。実JWT・Storageは未検証。本番変更なし。
+
+
+## 実JWT試験用一時RPC
+- 実行済み・未検証：隔離public.bees_port_1130_test_grant(uuid,uuid,boolean), bees_port_1130_test_poster(text) 作成。ACL postgres/authenticatedのみ確認。専用schemaのprofileと実営業日セッションに限定。
+- 試験終了時に両RPCを削除する。実JWT取得・HTTP試験未完了。本番変更なし。
