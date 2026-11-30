@@ -508,3 +508,7 @@
 
 ## 本番店舗RPC移植草案
 - profile/event/details 3既存RPCの旧super専用guardをprivate.bees_require_store_management(uuid)呼出へ置換した草案 sql/production-port-store-rpcs-DRAFT.sql 保存 (75a30dc51dcc65e5f5b9c4361e2cbf564bb2c539)。保存本体・既存制約維持。新guard未作成、ロック順・再認可・replace_store_links内部guard確認未完了。未適用・未検証。
+
+
+## 本番店舗管理共通guard草案
+- sql/production-port-store-management-guard-DRAFT.sql 保存 (9ec17029d8baed876c48a26b7096ea662560d28f)。11個別権限override table/RLS、現営業日認証、actor共有/店舗更新ロック、再認証、super全店舗・staff所属・admin明示grant+store.manage。superは既存管理互換のため無効店舗も編集可。未適用・未検証、初期権限移行と既存リンク内部guard確認必要。
