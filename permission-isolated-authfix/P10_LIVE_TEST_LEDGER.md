@@ -278,3 +278,8 @@
 ## 2026-11-30 本番形状の列照合・grant構造初稿
 - 本番列メタデータ36列取得済み（5テーブル）。staff_profiles: id, display_name, default_store_id, role, encounter_points_enabled, encounter_public_name, active, retired_at。stores: id,name,instagram_url,active,visit_points。前回JSON抽出失敗のため、この要点を台帳保存。完全JSON未保存。
 - 実行済み・未検証：sql/production-port-management-grants-DRAFT.sql（9225704473b27df03c06c48388584e284b5e58e3）。private grant table、複合PK、FK、RLS、直接クライアント権限拒否。付与解除RPC・ライフサイクル失効処理は未実装。未適用。本番変更なし。
+
+
+## 管理対象店舗付与解除RPC初稿
+- 実行済み・未検証：sql/production-port-managed-store-rpc-DRAFT.sql (560a09c24498f35164f077d9143ef1f6e3177fe3)。最高管理責任者限定、行ロック後再認可、有効店舗・有効店舗管理者への付与、解除、重複防止。未適用。
+- 未着手：役職変更・退職・店舗無効化時のgrant失効、既存権限との統合、隔離実認証試験。 本番変更なし。
