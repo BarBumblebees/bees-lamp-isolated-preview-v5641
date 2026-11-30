@@ -144,3 +144,30 @@
 - 適用/検証/復旧を `sql/p10-store-editor.sql` / `sql/p10-store-editor-test.sql` / `sql/p10-store-editor-rollback.sql` に保存。復旧SQLは追加API/内部関数を削除し、明示保存済みの店舗データと従前APIを保持。復旧実行試験は未実施。
 - **未着手/未確認**: スタッフ役職/所属変更時のpublic/trial同期運用、実認証結合、実復旧、最終候補ZIP。本画面の実装/モック合格だけで本番候補の合格とはしない。
 - コード/SQL/台帳を同一git commitで対象ブランチへ保存。既済8認可サイクルや前工程のDOM/SQL単体試験は再実施していない。本番・営業ランプ・課金設定は変更していない。今回のユーザー側ファイル保存操作は不要。
+
+## 2026-11-30 Work 続行 — スタッフ役職/所属/有効状態/退職の同期
+### 実行した変更
+- 基準commit `b891fa6e1745ecc28cfbed54d68798261200cf4f` の最新台帳、スタッフ更新3関数、profile制約・トリガー、public/trial店舗登録状態を照合。既存対象は一致1件/不一致0件、trialだけの店舗ID0件。既存アカウントの役職等は変更していない。
+- **実行済み・未検証（実認証結合）**: 隔離migration `20261130010130_p10_synchronize_staff_security_profiles_atomically` 適用成功。admin_update_staff_access/v2とretire_staff_v1から、両profileを同一トランザクションで更新するprivate writerへ接続。
+- 操作主はロック前後の最高管理責任者セッションを要求。actor/targetの両profileをID順でロックし、自己対象を拒否。対象の両profileが一致するstaff/store_adminだけを更新し、片側がsuper_admin/不存在/不一致の場合は拒否。最高管理責任者への昇格はAPI/画面とも開放しない。
+- 同期対象はrole/default_store_id/active/retired_at。スタッフ名/公開用表示名/会員/ポイント履歴等は上書きしない。片側のUPDATEまたは失効トリガー失敗時は全体ロールバック。既存不一致の自動修復や既存行の一括同期は行わない。
+- 有効なstaffは有効な所属店舗を要求し、所属の変更/再有効化時は両店舗登録が有効であることを確認。無効店舗所属のスタッフの無効化は許可する。store_adminは所属店舗なしでも役職として登録できるが、管理対象店舗grantは別途明示付与が必要。
+- 退職は両profileに同じ時刻とactive=falseを保存し、履歴のため行を保持。退職者の再有効化/役職/所属変更は拒否し、同じ退職操作の再実行は時刻を保持する。役職/所属/有効状態の変更では従前の失効トリガーで個別/旧権限を解除。
+- 旧admin_update_staff_access_v2のdirectory_point付与は、明示指定されたstore_management_grantsを持つ有効store_adminだけに限定。役職変更でgrantが失効する場合は、先に役職保存→管理対象店舗指定→必要な個別許可、の順が必要。v2の失敗も役職同期を含め全体ロールバックする実装。
+- **実行済み・未検証（実認証結合）**: `20261130010331_p10_super_admin_staff_access_editor` 適用成功。最高管理責任者向け一覧/保存の公開RPC2件を追加。取得時snapshot比較で同時変更を40001拒否し、同じguard済み同期APIを呼ぶ。
+- Android向け `staff-access-p10.html` / `staff-access-ui.js` / `staff-access-preview.js` を作成し、権限設定画面からリンク。既存スタッフの役職（staff/store_admin）・所属・有効状態を変更できる。保存前に変更に伴う既存権限/管理対象店舗設定解除を案内。一般スタッフの名前編集画面とは分離。退職登録の新規UIやアカウント新設機能は追加していない。
+### 取得した検証結果
+- **検証済み（独立PostgreSQL・データwriter）**: tests/p10-profile-security-sync.cjs、PGlite0.3.14で11ケース成功。同じwriter本文と失効トリガーを使用。無変更時保持、役職変更/転属/無効化/再有効化の両側一致と旧権限失効、名前保持、不一致拒否、staff所属必須、管理者所属なし、退職/再有効化拒否、super_admin昇格拒否を確認。
+- **検証済み（独立PostgreSQL・故障注入）**: 上記11ケース内でtrial側UPDATEにCHECK制約違反を発生させ、先行したpublic側UPDATEと権限失効まで取り消され、実行前の両行/override/フラグへ戻ることを確認。認証・JWT・セッションの偽装は行っていない。所有者が内部データwriterを検証したもので、実認証の許可試験ではない。
+- **検証済み（独立PostgreSQL・定義復旧）**: tests/p10-profile-sync-rollback.cjs成功。新規同期/管理画面APIの定義を適用し、保存済みrollback SQLで新規API/private writerを削除、元の3関数定義を復元。fixtureの両profile行が不変であることを確認。稼働中の実隔離DBで復旧を実施した結果ではない。
+- **検証済み（実DB・未ログイン）**: 変更した3管理入口と新公開2入口が42501拒否。private writerのanon/authenticated EXECUTE=falseを確認。実認証による役職別成功/拒否は未検証。
+- **検証済み（DOM/RPCモック）**: tests/p10-staff-access-editor.cjs 16件成功。初期非表示/最高管理責任者以外・不正応答時の非表示、初期値/変更判定、役職と所属の入力条件、無効/欠落店舗の既存選択維持、対象切替、保存中ロック/二重送信防止、取得時snapshot送信、保存後再取得、通信/競合/結果不明/取得失敗、HTML文字列非実行を確認。
+- **検証済み（HTTPモック）**: tests/p10-staff-access-auth.cjs 4件成功。隔離URL固定・許可RPC限定、password消去/Bearer設定、ログイン成功/失敗とログアウト正常/通信失敗。実認証の合格ではない。
+- **検証済み（実データ保護）**: migration前後と未ログイン試験後のpublic.staff_profiles全行、trial.staff_profiles全行、private override全行の各fingerprintが一致。既存対象不一致0件を再確認。実隔離DBに新しいユーザー/スタッフfixtureを作成せず、既存アカウント/店舗/会員/ポイントを変更していない。
+- **検証済み（ACL/定義）**: private writerとsnapshotはSECURITY INVOKER、anon/authenticated EXECUTE=false。新trial2関数は直接EXECUTE=false。新公開2RPCはanon=false/authenticated=true。空search_path、既存RLS・認証・営業日制御・練習用アカウント分離トリガーを維持。
+- security advisors再取得。公開2RPCの意図したauthenticated SECURITY DEFINER警告を確認。その他の従前警告は残り、包括的安全性/実認証合格とはしない。
+### 保存・未完了
+- 適用/検証/復旧SQLは `p10-profile-security-sync-*` と `p10-staff-access-editor-*` に保存。新管理UIを戻す場合はeditor rollback→profile sync rollbackの順。既に明示保存されたアカウント状態や解除された権限を勝手に再変更/復元しない。
+- **阻害中**: 最高管理責任者での役職/所属/無効化保存と両側再取得、店舗管理者/一般スタッフの直接RPC拒否、旧v2/退職入口の実認証結合、実並行セッションの動作、Android実機確認。利用可能な実認証セッション/パスワードが未提供のため、ここは完了扱いにしない。
+- **未完了**: 前工程の複数店舗付与/解除、各画面の実認証保存、実運用経路の復旧確認、最終結合、本番候補ZIP。本工程のコード/単体検証で代用しない。
+- コード/SQL/台帳を同一git commitで対象ブランチに保存。既済8認可サイクル・前工程の完了済み試験は再実行していない。本番・営業ランプ・課金設定の変更なし。現時点でユーザー側のZIP保存操作は不要。

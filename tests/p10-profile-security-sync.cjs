@@ -1,0 +1,38 @@
+// Data-only private writer in disposable PostgreSQL; no JWT/session or auth-role simulation.
+const {PGlite}=require('@electric-sql/pglite');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const dir=path.resolve(__dirname,'../permission-isolated-authfix/sql');
+(async()=>{
+ const db=new PGlite();
+ await db.exec(`CREATE ROLE anon;CREATE ROLE authenticated;CREATE SCHEMA private;CREATE SCHEMA bees_p10_business_trial;
+ CREATE TABLE public.stores(id uuid PRIMARY KEY,name text NOT NULL,active boolean NOT NULL);
+ CREATE TABLE bees_p10_business_trial.stores(LIKE public.stores INCLUDING ALL);
+ CREATE TABLE public.staff_profiles(id uuid PRIMARY KEY,role text,default_store_id uuid REFERENCES public.stores(id),active boolean NOT NULL,retired_at timestamptz);
+ CREATE TABLE bees_p10_business_trial.staff_profiles(LIKE public.staff_profiles INCLUDING ALL,display_name text,encounter_public_name text,encounter_points_enabled boolean);
+ CREATE TABLE private.bees_staff_permission_overrides(staff_id uuid REFERENCES public.staff_profiles(id),permission text,enabled boolean,PRIMARY KEY(staff_id,permission));
+ CREATE TABLE bees_p10_business_trial.store_management_grants(staff_id uuid,store_id uuid);
+ CREATE TABLE bees_p10_business_trial.card_activation_grants(staff_id uuid,store_id uuid,granted_by uuid);
+ CREATE TABLE bees_p10_business_trial.directory_point_grants(staff_id uuid,store_id uuid);
+ CREATE TABLE bees_p10_business_trial.card_activation_admin_denials(staff_id uuid PRIMARY KEY);`);
+ const source=fs.readFileSync(path.join(dir,'p10-profile-security-sync.sql'),'utf8');await db.exec(source.slice(0,source.indexOf('CREATE OR REPLACE FUNCTION bees_p10_business_trial.admin_update_staff_access(')));
+ await db.exec(fs.readFileSync(path.join(dir,'p10-staff-permission-lifecycle.sql'),'utf8'));
+ const triggers=fs.readFileSync(path.join(dir,'p10-scope-revocation.sql'),'utf8');await db.exec(triggers.slice(triggers.indexOf('CREATE TRIGGER')));
+ const target='f2000000-0000-4000-8000-000000000001',home='f2000000-0000-4000-8000-000000000002',other='f2000000-0000-4000-8000-000000000003';
+ await db.exec(`INSERT INTO public.stores VALUES('${home}','Home',true),('${other}','Other',true);INSERT INTO bees_p10_business_trial.stores SELECT * FROM public.stores;INSERT INTO public.staff_profiles VALUES('${target}','staff','${home}',true,NULL);INSERT INTO bees_p10_business_trial.staff_profiles VALUES('${target}','staff','${home}',true,NULL,'Keep name','Keep public name',true);`);
+ const write=(active,role,store,retired=null)=>db.query('SELECT private.p10_write_matching_staff_security_v1($1,$2,$3,$4,$5) AS saved',[target,active,role,store,retired]);
+ const state=async()=>{const {rows}=await db.query(`SELECT a.role,a.active,a.default_store_id,a.retired_at,t.display_name,t.encounter_public_name,t.encounter_points_enabled,(a.role=t.role AND a.active=t.active AND a.default_store_id IS NOT DISTINCT FROM t.default_store_id AND a.retired_at IS NOT DISTINCT FROM t.retired_at) AS matching,(SELECT count(*)::int FROM private.bees_staff_permission_overrides) overrides FROM public.staff_profiles a JOIN bees_p10_business_trial.staff_profiles t ON t.id=a.id WHERE a.id='${target}'`);return rows[0];};
+ const seed=()=>db.exec(`INSERT INTO private.bees_staff_permission_overrides VALUES('${target}','card.read',true),('${target}','store.manage',false);UPDATE bees_p10_business_trial.staff_profiles SET encounter_points_enabled=true WHERE id='${target}';`);
+ let passed=0;
+ await seed();await write(true,'staff',home);assert.equal((await state()).overrides,2);assert.equal((await state()).encounter_points_enabled,true);passed++;
+ await write(true,'store_admin',home);let s=await state();assert.equal(s.matching,true);assert.equal(s.role,'store_admin');assert.equal(s.overrides,0);assert.equal(s.encounter_points_enabled,false);assert.equal(s.display_name,'Keep name');assert.equal(s.encounter_public_name,'Keep public name');passed++;
+ await seed();await write(true,'staff',other);s=await state();assert.equal(s.matching,true);assert.equal(s.default_store_id,other);assert.equal(s.overrides,0);passed++;
+ await db.exec(`UPDATE public.stores SET active=false WHERE id='${other}';UPDATE bees_p10_business_trial.stores SET active=false WHERE id='${other}'`);await write(false,'staff',other);s=await state();assert.equal(s.matching,true);assert.equal(s.active,false);passed++;
+ await assert.rejects(write(true,'staff',other),e=>e.code==='22023');assert.equal((await state()).active,false);passed++;
+ await db.exec(`UPDATE public.stores SET active=true WHERE id='${other}';UPDATE bees_p10_business_trial.stores SET active=true WHERE id='${other}'`);await write(true,'staff',other);s=await state();assert.equal(s.matching,true);assert.equal(s.active,true);assert.equal(s.overrides,0);passed++;
+ await seed();await db.exec(`ALTER TABLE bees_p10_business_trial.staff_profiles ADD CONSTRAINT fixture_fail CHECK(role<>'store_admin')`);const before=await state();await assert.rejects(write(true,'store_admin',home),e=>e.code==='23514');assert.deepEqual(await state(),before);await db.exec('ALTER TABLE bees_p10_business_trial.staff_profiles DROP CONSTRAINT fixture_fail');passed++;
+ await db.exec(`UPDATE bees_p10_business_trial.staff_profiles SET role='store_admin' WHERE id='${target}'`);const mismatched=await state();assert.equal(mismatched.matching,false);await assert.rejects(write(true,'staff',home),e=>e.code==='42501');assert.deepEqual(await state(),mismatched);await db.exec(`UPDATE bees_p10_business_trial.staff_profiles SET role='staff' WHERE id='${target}'`);passed++;
+ await write(true,'store_admin',null);s=await state();assert.equal(s.matching,true);assert.equal(s.default_store_id,null);await assert.rejects(write(true,'staff',null),e=>e.code==='22023');passed++;
+ await write(true,'staff',home);const retired='2026-11-30T00:00:00.000Z';await write(false,'staff',home,retired);s=await state();assert.equal(s.matching,true);assert.equal(s.active,false);assert.equal(new Date(s.retired_at).toISOString(),retired);await assert.rejects(write(true,'staff',home),e=>e.code==='42501');await write(false,'staff',home,retired);assert.equal((await state()).matching,true);passed++;
+ await assert.rejects(write(false,'super_admin',home,retired),e=>e.code==='22023');passed++;
+ await db.close();console.log(JSON.stringify({passed,kind:'Disposable PostgreSQL data writer and exact revocation triggers; authenticated admin acceptance pending'}));
+})().catch(e=>{console.error(e);process.exit(1)});
