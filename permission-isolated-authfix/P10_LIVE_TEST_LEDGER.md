@@ -304,3 +304,9 @@
 ## 専用隔離RPC適用
 - 実行済み・未検証：bees_port_trial_1130.set_managed_store(uuid,uuid,boolean) 作成。カタログで SECURITY DEFINER=true、ACL postgresのみを確認。既存is_shop_staff()と専用profileのsuper_admin判定を併用。外部公開なし。
 - staff公開名CHECK追加済み。未検証：RPC実行結果、実認証接続、失効trigger、Storage。 本番変更なし。
+
+
+## 専用隔離grant失効トリガー実行試験
+- 検証済み：bees_port_trial_1130.revoke_staff_grants / revoke_store_grants の2トリガー適用、tgenabled=O確認。
+- 検証済み：合成2店舗・2スタッフ・4grantのトランザクション内SQL試験。実結果 `PASS: role change, store disable, unrelated grant preservation, no automatic restore, retirement`。ROLLBACK付き。5項目を再試験不要として記録。
+- 未検証：実JWTによるRPC付与解除、Storageアップロード、並行実行、既存本番triggerとの統合。本番変更なし。
