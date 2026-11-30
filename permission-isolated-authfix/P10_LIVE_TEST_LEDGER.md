@@ -588,3 +588,7 @@
 
 ## 旧権限表直接書込ACL監査
 - 本番読取: staff_profiles/card_activation_grants/card_activation_admin_denials 3表RLS有効、authenticated INSERT/UPDATE/DELETE全false。anon/authenticated列単位INSERT/UPDATE許可検索0件。anon DELETE個別確認と動的SQL経路は未確認。ACL変更不要（確認範囲）。本番変更なし。
+
+
+## 本番向け操作権限共通ガード草案
+- 隔離検証済み関数6定義を本番単一profile/private表へ変換。sql/production-port-operation-guards-DRAFT.sql (cb201a65942a4d6bd6ebf6c982fa4cd8e73a1794)。個別権限、店舗範囲、操作拒否、カード完全削除super限定。全owner限定。未適用、既存業務RPC接続・実認証・競合時再確認未完。本番変更なし。
