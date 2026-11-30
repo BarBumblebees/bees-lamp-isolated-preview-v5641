@@ -405,3 +405,8 @@
 ## PORT1130 基本業務権限初期化
 - seed_basic_permissions()を専用schemaに実装。旧認証・業務scope確認済みのcard.read/point.visit.award/checkout.executeを有効staff/store_adminに初期付与、既存override保持、ownerのみ。店舗scopeは別途必須。
 - 合成2名rollback試験PASS：初回2件、再実行0件、inactive除外、既存checkout拒否保持。残6キー初期化・実JWT・本番接続未完了。本番変更なし。
+
+
+## PORT1130 カード管理初期化
+- 本番registered_card_store_scopeとmanage_registered_card_v1照合。完全削除はsuper_admin限定維持。専用seed_card_management_permissions()実装、active所属店の有効store_adminにcard.memo.write/card.manageを初期付与、staff除外、既存override保持。
+- 初回試験seed mismatch（複合IF内の副作用関数評価順依存の可能性）。呼出を別文で順序固定した修正版rollback試験PASS：初回1件、再実行0件、staff除外、拒否保持。関数変更なし。残4キー、実JWT、業務入口接続未完了。本番変更なし。
