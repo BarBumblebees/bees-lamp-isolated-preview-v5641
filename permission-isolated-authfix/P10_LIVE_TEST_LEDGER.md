@@ -496,3 +496,7 @@
 
 ## PORT1130 復旧SQL実行試験
 - 別名schema/public wrapper/policyへ置換し隔離DB内transactionで再構築実行。10 tables/26 functions生成確認、ROLLBACK実行。関数本体の実認証動作・データ復元・本番復旧は未検証。既存schema変更なし。
+
+
+## 本番移植対象の復旧定義保全
+- 本番読取のみ、店舗管理・旧権限関連11関数の定義/ACL/ownerを取得し verification/PRODUCTION_PORT_TARGET_RECOVERY_20261130.json 保存 (cccb185f9207693a03343b9005d56004c1e8da7e)。対象限定の復旧資料であり全DB復旧ではない。移植SQL・復旧実行試験未完了。
