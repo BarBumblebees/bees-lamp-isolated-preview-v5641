@@ -342,3 +342,8 @@
 ## PORT1130 個別権限テーブル
 - 専用schema staff_permission_overrides 作成。staff_id/permission複合PK、staff FK cascade、許可名CHECK、enabled必須。RLS=true、ACL postgresのみ実確認。
 - 権限名は試験用暫定5種 store_info/staff_info/delegate/card_registration/encounter_points。既存実装との名称照合・移植RPC・実JWT試験は未完了。本番変更なし。
+
+
+## PORT1130 正式権限名照合
+- 既存隔離 bees_permission_set_v1 / effective_v1 定義取得。正式11キー card.read, point.visit.award, point.encounter.award, checkout.execute, card.memo.read, card.memo.write, card.issue, card.manage, store.manage, staff.manage, staff.permission.grant。
+- 専用staff_permission_overridesの暫定CHECKを正式11キーへ変更しカタログ確認済み。実JWT・委譲RPCは未完了。本番変更なし。
