@@ -395,3 +395,8 @@
 ## PORT1130 店舗業務scope
 - 本番private checked v1/v2来店・会計、registered_card_store_scope定義読取。旧業務scopeはsuper_admin全店/他default_store、active店舗必須。会計再送は既存受付ID一致時にscope検査前に結果返却する仕様を確認。
 - 専用can_operate_store(uuid)実装：super_admin有効全店、staff有効所属店、store_admin有効明示管理店。ownerのみ。実SQL未認証false。業務RPC接続、実JWT正例、残権限初期化未完了。既存会計再送・二重付与処理は変更なし。
+
+
+## PORT1130 個別業務権限判定
+- 専用has_permission(text) / can_execute_store_permission(uuid,text)実装。正式11キー、当営業日認証、active/nonretired、super_admin全権、他は明示許可、staff委譲禁止、業務店舗scopeとのAND。外部直接実行禁止。
+- 実SQL未認証card.read=false、NULL=false、未認証checkout=falseの3件合格。未設定は拒否する設計のため残9キー初期化前に本番接続不可。実JWT正例・業務入口接続未完了。本番変更なし。
