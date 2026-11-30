@@ -1073,7 +1073,7 @@ GRANT EXECUTE ON FUNCTION public.bees_port_1130_admin_save_store_upcoming_event(
 CREATE FUNCTION public.bees_port_1130_admin_store_update_details_v540(p_store_id uuid, p_name text, p_links jsonb) RETURNS boolean LANGUAGE sql SECURITY DEFINER SET search_path='' AS $$ SELECT bees_port_trial_1130.api_admin_store_update_details_v540(p_store_id,p_name,p_links); $$;
 REVOKE ALL ON FUNCTION public.bees_port_1130_admin_store_update_details_v540(uuid,text,jsonb) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.bees_port_1130_admin_store_update_details_v540(uuid,text,jsonb) TO authenticated;
-CREATE FUNCTION public.bees_port_1130_manage_store_settings(p_store_id uuid, p_visit_points integer, p_active boolean) RETURNS jsonb LANGUAGE sql SECURITY DEFINER SET search_path='' AS $$ SELECT bees_port_trial_1130.api_manage_store_settings(p_store_id,p_visit_points,p_active); $$;
+CREATE FUNCTION public.bees_port_1130_manage_store_settings(p_store_id uuid, p_visit_points integer, p_active boolean) RETURNS boolean LANGUAGE sql SECURITY DEFINER SET search_path='' AS $$ SELECT bees_port_trial_1130.api_manage_store_settings(p_store_id,p_visit_points,p_active); $$;
 REVOKE ALL ON FUNCTION public.bees_port_1130_manage_store_settings(uuid,integer,boolean) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.bees_port_1130_manage_store_settings(uuid,integer,boolean) TO authenticated;
 CREATE FUNCTION public.bees_port_1130_bees_store_editor_snapshot_v1(p_store_id uuid) RETURNS jsonb LANGUAGE sql SECURITY DEFINER SET search_path='' AS $$ SELECT bees_port_trial_1130.api_bees_store_editor_snapshot_v1(p_store_id); $$;
