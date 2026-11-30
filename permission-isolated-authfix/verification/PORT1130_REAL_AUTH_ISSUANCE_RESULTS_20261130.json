@@ -1,0 +1,353 @@
+{
+  "project": "sjwitcwhjtznextxswbm",
+  "run": "port1130wfcdcf681e1",
+  "method": "Dedicated users created through Auth Admin API; genuine password grant inside bounded Edge runner; real PostgREST HTTP with returned user JWT. Runner invoked with a temporary http extension that was dropped in the same transaction. No fabricated claims or sessions. No production mutation.",
+  "limitations": [
+    "26 RPC assertions include preparation and permission changes, not 26 independent features.",
+    "Fixture QR encryption key differs from production.",
+    "Concurrency stress, UI and complete production migration remain unverified."
+  ],
+  "results": [
+    {
+      "step": "started",
+      "result": {
+        "scope": "one-shot dedicated real-auth issuance test"
+      }
+    },
+    {
+      "step": "auth admin",
+      "result": {
+        "id": "409c01ce-5f32-4803-8cf6-147947063aa6",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth manager",
+      "result": {
+        "id": "065166a4-3f7c-4296-91cf-a59d01f759a2",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth staff_a",
+      "result": {
+        "id": "799dc50a-63c9-4499-9801-70a5f241bb39",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth staff_b",
+      "result": {
+        "id": "cd8ee65f-3415-4fd2-a814-8ffe0a6b433a",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "auth staff_c",
+      "result": {
+        "id": "f197ca73-b362-4b5b-b7b8-b2d9ea192fd2",
+        "method": "real password grant",
+        "passed": true
+      }
+    },
+    {
+      "step": "001 manager explicit activation stores",
+      "result": {
+        "rpc": "bees_port_1130_staff_authorized_activation_stores",
+        "actor": "manager",
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "002 staff own activation store",
+      "result": {
+        "rpc": "bees_port_1130_staff_authorized_activation_stores",
+        "actor": "staff_a",
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "003 manager cannot prepare stock",
+      "result": {
+        "rpc": "bees_port_1130_prepare_member_cards_v3",
+        "actor": "manager",
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "004 admin actual stock preparation",
+      "result": {
+        "rpc": "bees_port_1130_prepare_member_cards_v3",
+        "actor": "admin",
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "005 staff actual single-profile activation",
+      "result": {
+        "rpc": "bees_port_1130_activate_prepared_card_v3",
+        "actor": "staff_a",
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "006 manager actual second-store QR activation",
+      "result": {
+        "rpc": "bees_port_1130_activate_card_with_qr_v1",
+        "actor": "manager",
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "QR actual ciphertext",
+      "result": {
+        "passed": true
+      }
+    },
+    {
+      "step": "007 staff outside store activation denied",
+      "result": {
+        "rpc": "bees_port_1130_activate_prepared_card_v3",
+        "actor": "staff_a",
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "008 manager unassigned third store denied",
+      "result": {
+        "rpc": "bees_port_1130_activate_card_with_qr_v1",
+        "actor": "manager",
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "009 ungranted staff own store denied",
+      "result": {
+        "rpc": "bees_port_1130_activate_prepared_card_v3",
+        "actor": "staff_b",
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "010 closed direct issue admin",
+      "result": {
+        "rpc": "bees_port_1130_issue_member_card",
+        "actor": "admin",
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "011 closed old activation admin",
+      "result": {
+        "rpc": "bees_port_1130_activate_prepared_card",
+        "actor": "admin",
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "012 closed old preparation admin",
+      "result": {
+        "rpc": "bees_port_1130_prepare_member_cards",
+        "actor": "admin",
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "013 closed direct issue manager",
+      "result": {
+        "rpc": "bees_port_1130_issue_member_card",
+        "actor": "manager",
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "014 closed old activation manager",
+      "result": {
+        "rpc": "bees_port_1130_activate_prepared_card",
+        "actor": "manager",
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "015 closed old preparation manager",
+      "result": {
+        "rpc": "bees_port_1130_prepare_member_cards",
+        "actor": "manager",
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "016 closed direct issue staff_a",
+      "result": {
+        "rpc": "bees_port_1130_issue_member_card",
+        "actor": "staff_a",
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "017 closed old activation staff_a",
+      "result": {
+        "rpc": "bees_port_1130_activate_prepared_card",
+        "actor": "staff_a",
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "018 closed old preparation staff_a",
+      "result": {
+        "rpc": "bees_port_1130_prepare_member_cards",
+        "actor": "staff_a",
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "019 manager revoke staff issue through current setter",
+      "result": {
+        "rpc": "bees_port_1130_work_set_permission",
+        "actor": "manager",
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "020 revoked issue rejects same real JWT",
+      "result": {
+        "rpc": "bees_port_1130_activate_prepared_card_v3",
+        "actor": "staff_a",
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "021 QR reissue uses card manage independently of revoked issue",
+      "result": {
+        "rpc": "bees_port_1130_reissue_card_with_qr_v1",
+        "actor": "staff_a",
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "022 same QR reissue retry is idempotent",
+      "result": {
+        "rpc": "bees_port_1130_reissue_card_with_qr_v1",
+        "actor": "staff_a",
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "reissue exact persistent invariants",
+      "result": {
+        "new_qr": true,
+        "passed": true,
+        "balance": 7,
+        "transactions": 1,
+        "old_qr_removed": true,
+        "member_preserved": true,
+        "number_preserved": true
+      }
+    },
+    {
+      "step": "023 admin third-store activation",
+      "result": {
+        "rpc": "bees_port_1130_activate_prepared_card_v3",
+        "actor": "admin",
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "024 manager outside-store QR reissue denied",
+      "result": {
+        "rpc": "bees_port_1130_reissue_card_with_qr_v1",
+        "actor": "manager",
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "025 admin remove manager second-store grant",
+      "result": {
+        "rpc": "bees_port_1130_test_grant",
+        "actor": "admin",
+        "passed": true,
+        "sqlstate": null,
+        "http_status": 200
+      }
+    },
+    {
+      "step": "026 removed store grant rejects same manager JWT",
+      "result": {
+        "rpc": "bees_port_1130_activate_prepared_card_v3",
+        "actor": "manager",
+        "passed": true,
+        "sqlstate": "42501",
+        "http_status": 403
+      }
+    },
+    {
+      "step": "failed attempts created no extra members",
+      "result": {
+        "passed": true,
+        "expected": 3,
+        "active_cards": 3
+      }
+    },
+    {
+      "step": "completed",
+      "result": {
+        "scope": "Production-shaped issuance/QR port only; not full release",
+        "checks": 26,
+        "passed": true,
+        "authentic_accounts": 5
+      }
+    }
+  ]
+}
