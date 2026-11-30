@@ -97,3 +97,27 @@
 - 今回は既存業務/テスト行の書換なし、追加試験データなし。既済8認可サイクル・前回の144判定/失効8判定/DOM16件は再実施していない。本番変更・営業ランプ変更・追加課金操作なし。
 - SQL適用/検証/復旧: `sql/p10-staff-information.sql` / `sql/p10-staff-information-test.sql` / `sql/p10-staff-information-rollback.sql`。復旧SQLは新APIと内部関数を削除し、明示保存された名前は保持。復旧実行試験は未実施。
 - コード・SQL・台帳を同一git commitで対象ブランチへ保存。正式な本番反映候補ZIPは未作成。現時点でユーザー側のファイル保存操作は不要。
+
+## 2026-11-30 Work 続行 — 個別/旧権限失効・関連API/Storage・店舗範囲
+### 実行した変更
+- 基準commit `59c5c36063b7f5bcce3765dc0ac59e76cc3c4595` の最新台帳とDB定義を照合して継続。
+- **実行済み・未検証（実認証結合）**: 隔離migration `20261130003845_p10_clear_legacy_and_individual_permissions_on_profile_change` 適用成功。既存のpublic/trial両profileトリガーが呼ぶ失効関数を拡張し、役職/所属/active/retired変更時に管理対象店舗、個別permission override、旧card_activation_grants、directory_point_grantsを削除し、旧encounter_points_enabledをfalseへ変更。否定設定card_activation_admin_denialsは保持。通常の名前編集と値の変わらない更新は失効させない。migration時点で既存行の一括削除・書換はしない。
+- **実行済み・未検証（実認証結合）**: 隔離migration `20261130004315_p10_scope_management_reads_and_serialize_authorization` 適用成功。admin_store_directory_detailsに残っていたsuper_admin限定条件をcan_manage_store_scope_v1へ変更。許可されたstaff所属店舗/store_admin指定店舗の情報取得を可能にする。
+- 店舗profile/event/name-link/来店pt保存の4経路は、管理範囲確認→actorの両profileロック→対象店舗ロック→元の権限/範囲再評価の順に変更。権限解除/所属変更/店舗無効化と保存待機の競合を保護。実並行セッション動作は未検証。
+- 既存の役職/所属/有効化/退職/店舗新設の最高管理責任者専用4経路は、public/trial双方でsuper_admin・有効・非退職・所属一致と現営業日セッションを要求するprivate.p10_super_admin_current_v1を追加。一般スタッフのスタッフ情報管理APIとは分離したまま。
+- カード発行店舗一覧にdefault_store_idだけを見る旧条件が残っていたため、隔離migration `p10_align_card_activation_with_assigned_store_scope` を適用成功。card.issueを保有し、profileが一致する店舗管理者は明示的管理対象店舗、一般スタッフは所属店舗、最高管理責任者は全有効店舗を一覧対象とする。最高管理責任者の全機能仕様に合わせ、旧カード発行拒否行で最高管理責任者を制限しない。既済card.issue認可サイクルを反復せず、今回変更した店舗範囲の実認証受入試験は未検証として残す。
+### 検証結果・保護
+- **検証済み（実隔離DB・専用fixture）**: p10-staff-permission-lifecycle-test.sql成功。降格・無効化・退職・転属の4遷移で、旧3種grant除去/遭遇フラグfalse/否定行保持/再有効化等で復活しないことを確認。無変更/表示名編集時の維持も確認。試験行は例外サブトランザクションですべて取り消し。店舗残存0、既存private override全行の前後fingerprint一致。
+- **検証済み（独立PostgreSQLエンジン・最小fixture）**: tests/p10-permission-lifecycle.cjsをPGlite 0.3.14で実行、8ケース成功。同じ適用SQLの関数本文と既存2トリガーをそのまま読み込み、public/trial各側×4遷移について個別override3行・旧grant・フラグ失効と復活防止を確認。auth/JWT/sessionの偽装は行っていない。独立DBの構成fixtureなので実認証合格にはしない。
+- **検証済み（実未ログイン）**: p10-management-scope-hardening-test.sql成功。変更した管理9経路すべて42501、最高管理責任者セッション欠落を拒否。実ログイン中の役職別成功/拒否試験は未検証。
+- **検証済み（実DB helper/ACL）**: カード発行店舗helperは未ログインで0件、未知役職false、最高管理責任者helper true、authenticatedの直接EXECUTE=false。実際のcard.issue更新成功を示す結果ではない。
+- **検証済み（静的API/ACLレビュー）**: trial参照を本文に含む公開RPC、旧同期API、直接呼べるtrial管理関数の定義/EXECUTEを取得。旧card_activation許可はtrial同期権限更新へ転送され、staff自身の委譲・管理対象外付与は共通判定で拒否する構成。関連全APIのHTTP実認証テストは未検証。
+- trial内17テーブルは全てRLS=true、anon/authenticatedの直接INSERT/UPDATE/DELETE権限=falseを確認。trial.schemaのUSAGEはauthenticatedだけ。既存ACL/RLSを緩和していない。
+- **検証済み（Storage読取）**: 実StorageにP10スタッフ権限変更用の書込policyは存在しない。今回確認されたpolicyは別用途demo-event-postersの管理者INSERTのみで、試験用storage_objectsテーブルも直接書込不可。Storage機能の包括的な受入試験は未検証。別用途bucket/policyは変更していない。
+- security advisors再取得。今回追加のsuper-admin内部helper/拡張失効関数に指摘なし。従前の警告は残っており、全体合格扱いはしない。
+### 保存・次の未完了
+- 適用・検証・復旧SQLをそれぞれ `p10-staff-permission-lifecycle-*`、`p10-management-scope-hardening-*`、`p10-card-activation-store-scope-*` として保存。復旧は定義だけ戻し、失効済みの権限行を自動復活させない。実復旧試験は未実施。
+- tests/package.jsonにPGlite0.3.14を固定し、既存jsdom26.1.0とともにlockfileを保存。既存runtimeのlockfileの解決情報から構築し、npmのoffline/package-lock-only検証成功。テスト実行パスの__dirname化のみ修正した既存DOM16件は再実施していない。
+- **阻害中**: 実認証での店舗付与/解除・複数店舗同時指定、委譲・スタッフ名保存、対象外拒否、無効化直後と並行保存、カード発行店舗範囲、Android実機表示の確認。実認証情報なしのため合格にしない。
+- **未着手/未確認**: 店舗情報編集UIとの全項目接続、スタッフ役職/所属変更時のpublic/trial同期運用、最終結合・復旧動作・本番候補ZIP。public/trialの不一致は現時点のAPIでは拒否するが、自動同期機能が完成したとは扱わない。
+- 既済8権限認可サイクル・前工程のDOM/144ケース等の再検証は実施していない。本番・営業ランプ・課金設定は変更していない。今回ユーザー側でZIP保存する作業は不要。

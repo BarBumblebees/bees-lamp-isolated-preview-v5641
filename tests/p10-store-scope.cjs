@@ -1,7 +1,7 @@
 const {JSDOM}=require('jsdom');
 const vm=require('node:vm');
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const dir='permission-isolated-authfix/';
+const dir=require('node:path').resolve(__dirname,'../permission-isolated-authfix')+'/';
 const tick=()=>new Promise(r=>setImmediate(r));
 async function setup(role,targetRole,fail=false){
  const dom=new JSDOM(fs.readFileSync(dir+'permission-p10-sync.html','utf8'),{runScripts:'outside-only'}),w=dom.window;

@@ -1,1 +1,13 @@
-{"private":true,"scripts":{"test:p10":"node p10-store-scope.cjs"},"devDependencies":{"jsdom":"26.1.0"}}
+{
+  "private": true,
+  "scripts": {
+    "test:p10": "node p10-store-scope.cjs",
+    "test:staff-information": "node p10-staff-information.cjs && node p10-staff-information-auth.cjs",
+    "test:lifecycle": "node p10-permission-lifecycle.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "@electric-sql/pglite": "0.3.14"
+  },
+  "name": "bees-p10-tests"
+}
