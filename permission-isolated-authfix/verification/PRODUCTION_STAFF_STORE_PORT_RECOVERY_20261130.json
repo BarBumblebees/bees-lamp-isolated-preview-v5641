@@ -1,0 +1,66 @@
+[
+  {
+    "nspname": "public",
+    "proname": "admin_staff_directory",
+    "definition": "CREATE OR REPLACE FUNCTION public.admin_staff_directory()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nDECLARE\n v_items jsonb;\nBEGIN\n IF auth.uid() IS NULL\n    OR NOT EXISTS (\n      SELECT 1 FROM public.staff_profiles a\n      WHERE a.id = auth.uid() AND a.role = 'super_admin' AND a.active IS TRUE\n    )\n    OR NOT private.is_staff_business_session_current()\n THEN\n    RAISE EXCEPTION '最高管理責任者として当営業日にログインしてください'\n       USING ERRCODE='42501';\n END IF;\n SELECT COALESCE(jsonb_agg(\n    jsonb_build_object(\n      'id',s.id,\n      'display_name',s.display_name,\n      'role',s.role,\n      'active',s.active,\n      'default_store_id',s.default_store_id,\n      'default_store_name',st.name,\n      'directory_points_allowed', s.active IS TRUE AND s.role = 'store_admin' AND g.staff_id IS NOT NULL,\n      'encounter_points_enabled',s.encounter_points_enabled,\n      'encounter_public_name',COALESCE(s.encounter_public_name,s.display_name)\n    ) ORDER BY s.display_name,s.id\n ), '[]'::jsonb) INTO v_items\n FROM public.staff_profiles s\n LEFT JOIN public.stores st ON st.id=s.default_store_id\n LEFT JOIN private.directory_point_grants g ON g.staff_id = s.id AND g.store_id = s.default_store_id\n WHERE s.retired_at IS NULL;\n RETURN v_items;\nEND;\n$function$\n",
+    "identity": "",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "owner": "postgres"
+  },
+  {
+    "nspname": "public",
+    "proname": "admin_update_staff_access",
+    "definition": "CREATE OR REPLACE FUNCTION public.admin_update_staff_access(p_staff_id uuid, p_active boolean, p_role text, p_store_id uuid)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nBEGIN\n IF auth.uid() IS NULL\n    OR NOT EXISTS (\n      SELECT 1 FROM public.staff_profiles a\n      WHERE a.id=auth.uid() AND a.role='super_admin' AND a.active IS TRUE\n    )\n    OR NOT private.is_staff_business_session_current()\n THEN\n   RAISE EXCEPTION '最高管理責任者として当営業日にログインしてください'\n     USING ERRCODE='42501';\n END IF;\n IF p_staff_id IS NULL\n    OR p_staff_id = auth.uid()\n    OR p_active IS NULL\n    OR p_role IS NULL\n    OR p_role NOT IN ('staff','store_admin')\n THEN\n   RAISE EXCEPTION '変更できないスタッフ情報です' USING ERRCODE='22023';\n END IF;\n IF p_store_id IS NOT NULL AND NOT EXISTS (\n    SELECT 1 FROM public.stores WHERE id=p_store_id AND active IS TRUE\n ) THEN\n    RAISE EXCEPTION '担当店舗が無効です' USING ERRCODE='22023';\n END IF;\n UPDATE public.staff_profiles sp\n    SET active=p_active,\n        role=p_role,\n        default_store_id=p_store_id,\n        encounter_points_enabled = CASE WHEN p_active THEN sp.encounter_points_enabled ELSE false END\n WHERE sp.id=p_staff_id\n   AND sp.role IN ('staff','store_admin')\n   AND sp.retired_at IS NULL;\n IF NOT FOUND THEN\n    RAISE EXCEPTION '対象スタッフが見つからないか、変更できない役職です'\n      USING ERRCODE='22023';\n END IF;\n RETURN true;\nEND;\n$function$\n",
+    "identity": "p_staff_id uuid, p_active boolean, p_role text, p_store_id uuid",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "owner": "postgres"
+  },
+  {
+    "nspname": "public",
+    "proname": "admin_update_staff_access_v2",
+    "definition": "CREATE OR REPLACE FUNCTION public.admin_update_staff_access_v2(p_staff_id uuid, p_active boolean, p_role text, p_store_id uuid, p_directory_points_allowed boolean)\n RETURNS boolean\n LANGUAGE sql\n SET search_path TO ''\nBEGIN ATOMIC\n SELECT private.admin_update_staff_access_v2(p_staff_id, p_active, p_role, p_store_id, p_directory_points_allowed) AS admin_update_staff_access_v2;\nEND\n",
+    "identity": "p_staff_id uuid, p_active boolean, p_role text, p_store_id uuid, p_directory_points_allowed boolean",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "owner": "postgres"
+  },
+  {
+    "nspname": "private",
+    "proname": "admin_update_staff_access_v2",
+    "definition": "CREATE OR REPLACE FUNCTION private.admin_update_staff_access_v2(p_staff_id uuid, p_active boolean, p_role text, p_store_id uuid, p_directory_points_allowed boolean)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nBEGIN\n  -- Reuse the existing top-level role, current session and target validation.\n  PERFORM public.admin_update_staff_access(p_staff_id, p_active, p_role, p_store_id);\n  IF p_directory_points_allowed IS TRUE THEN\n    IF p_active IS NOT TRUE OR p_role <> 'store_admin' OR p_store_id IS NULL THEN\n      RAISE EXCEPTION '担当店舗のある有効な店舗管理者に許可できます' USING ERRCODE = '22023';\n    END IF;\n    INSERT INTO private.directory_point_grants(staff_id, store_id)\n    VALUES (p_staff_id, p_store_id)\n    ON CONFLICT (staff_id) DO UPDATE SET store_id = EXCLUDED.store_id;\n  ELSE\n    DELETE FROM private.directory_point_grants WHERE staff_id = p_staff_id;\n  END IF;\n  RETURN true;\nEND;\n$function$\n",
+    "identity": "p_staff_id uuid, p_active boolean, p_role text, p_store_id uuid, p_directory_points_allowed boolean",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "owner": "postgres"
+  },
+  {
+    "nspname": "public",
+    "proname": "manage_store_settings",
+    "definition": "CREATE OR REPLACE FUNCTION public.manage_store_settings(p_store_id uuid, p_visit_points integer, p_active boolean)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nDECLARE\n  v_role text;\n  v_store_id uuid;\nBEGIN\n  SELECT s.role,s.default_store_id INTO v_role,v_store_id\n  FROM public.staff_profiles s\n  WHERE s.id=auth.uid() AND s.active IS TRUE;\n  IF v_role IS NULL OR v_role NOT IN ('super_admin','store_admin')\n     OR NOT private.is_staff_business_session_current() THEN\n    RAISE EXCEPTION '管理者として当営業日にログインしてください' USING ERRCODE='42501';\n  END IF;\n  IF p_store_id IS NULL OR p_visit_points IS NULL OR\n     p_visit_points NOT BETWEEN 1 AND 100000 OR p_active IS NULL THEN\n    RAISE EXCEPTION '店舗と1〜100000の来店ポイント数、公開状態を指定してください' USING ERRCODE='22023';\n  END IF;\n  UPDATE public.stores st\n    SET visit_points=p_visit_points,\n        active=CASE WHEN v_role='super_admin' THEN p_active ELSE st.active END\n  WHERE st.id=p_store_id\n    AND (v_role='super_admin' OR\n         (st.id=v_store_id AND st.active IS TRUE AND p_active IS TRUE));\n  IF NOT FOUND THEN\n    RAISE EXCEPTION '対象店舗への変更権限がありません' USING ERRCODE='42501';\n  END IF;\n  RETURN true;\nEND;\n$function$\n",
+    "identity": "p_store_id uuid, p_visit_points integer, p_active boolean",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "owner": "postgres"
+  },
+  {
+    "nspname": "private",
+    "proname": "replace_store_links_v540",
+    "definition": "CREATE OR REPLACE FUNCTION private.replace_store_links_v540(p_store_id uuid, p_links jsonb)\n RETURNS void\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\nDECLARE v_entry jsonb; v_label text; v_url text;v_kind text;v_i integer:=0;\nBEGIN\n IF p_links IS NULL OR pg_catalog.jsonb_typeof(p_links)<>'array' OR pg_catalog.jsonb_array_length(p_links)>5 THEN\n   RAISE EXCEPTION 'リンクは0〜5件の配列で指定してください' USING ERRCODE='22023';\n END IF;\n FOR v_entry IN SELECT value FROM pg_catalog.jsonb_array_elements(p_links) LOOP\n   v_i:=v_i+1;\n   IF pg_catalog.jsonb_typeof(v_entry)<>'object' THEN\n    RAISE EXCEPTION 'リンク情報を確認してください' USING ERRCODE='22023';\n   END IF;\n   v_label:=pg_catalog.btrim(v_entry->>'label');\n   v_url:=v_entry->>'url';\n   v_kind:=v_entry->>'kind';\n   IF v_label IS NULL OR char_length(v_label) NOT BETWEEN 1 AND 24\n      OR v_url IS NULL OR char_length(v_url) NOT BETWEEN 9 AND 2048\n      OR v_url !~ '^https://[A-Za-z0-9][A-Za-z0-9.-]*(:[0-9]{1,5})?([/?#][^[:space:]]*)?$'\n      OR v_kind IS NULL OR v_kind NOT IN ('website','instagram','line','x','tiktok','youtube','reservation','other') THEN\n     RAISE EXCEPTION 'リンクの名前・種類・https URLを確認してください' USING ERRCODE='22023';\n   END IF;\n END LOOP;\n DELETE FROM private.store_links WHERE store_id=p_store_id;\n INSERT INTO private.store_links(store_id,sort_order,kind,label,url)\n SELECT p_store_id,ordinality::integer,value->>'kind',pg_catalog.btrim(value->>'label'),value->>'url'\n FROM pg_catalog.jsonb_array_elements(p_links) WITH ORDINALITY;\nEND;$function$\n",
+    "identity": "p_store_id uuid, p_links jsonb",
+    "acl": "{postgres=X/postgres}",
+    "owner": "postgres"
+  },
+  {
+    "nspname": "public",
+    "proname": "retire_staff_v1",
+    "definition": "CREATE OR REPLACE FUNCTION public.retire_staff_v1(p_staff_id uuid, p_confirm boolean)\n RETURNS boolean\n LANGUAGE sql\n SET search_path TO ''\nBEGIN ATOMIC\n SELECT private.retire_staff_v1(p_staff_id, p_confirm) AS retire_staff_v1;\nEND\n",
+    "identity": "p_staff_id uuid, p_confirm boolean",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "owner": "postgres"
+  },
+  {
+    "nspname": "private",
+    "proname": "retire_staff_v1",
+    "definition": "CREATE OR REPLACE FUNCTION private.retire_staff_v1(p_staff_id uuid, p_confirm boolean)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nBEGIN\n  IF public.is_shop_staff() IS DISTINCT FROM true OR NOT EXISTS (\n    SELECT 1 FROM public.staff_profiles actor\n    WHERE actor.id = auth.uid() AND actor.role = 'super_admin' AND actor.active IS TRUE\n  ) THEN\n    RAISE EXCEPTION '最高管理責任者として当営業日にログインしてください' USING ERRCODE = '42501';\n  END IF;\n  IF p_confirm IS DISTINCT FROM true THEN\n    RAISE EXCEPTION 'スタッフ登録の削除を確認してください' USING ERRCODE = '22023';\n  END IF;\n  IF p_staff_id IS NULL OR p_staff_id = auth.uid() THEN\n    RAISE EXCEPTION '削除できないスタッフです' USING ERRCODE = '22023';\n  END IF;\n\n  -- Retain the profile row because historical point and checkout records reference it.\n  UPDATE public.staff_profiles\n  SET retired_at = COALESCE(retired_at, now()), active = false, encounter_points_enabled = false\n  WHERE id = p_staff_id AND role IN ('staff', 'store_admin');\n  IF NOT FOUND THEN\n    RAISE EXCEPTION '対象スタッフが見つからないか、削除できない役職です' USING ERRCODE = '22023';\n  END IF;\n  DELETE FROM private.card_activation_grants WHERE staff_id = p_staff_id;\n  RETURN true;\nEND;\n$function$\n",
+    "identity": "p_staff_id uuid, p_confirm boolean",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "owner": "postgres"
+  }
+]
