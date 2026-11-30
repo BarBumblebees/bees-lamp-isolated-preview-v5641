@@ -600,3 +600,7 @@
 
 ## 遭遇ポイントRPC移植草案
 - private.award_encounter_point_checked_v2の旧flag判定を共通point.encounter.awardに置換、actor FOR SHARE後再判定。店舗非依存、1pt、営業日8時、同一staff二重防止維持。sql/production-port-encounter-DRAFT.sql (ff19fa6c51542849b5a84be773d3e0bcfc0f9ef8)、rollback (c7abd6355acaf723b6a3c05470e845ddccbb6265)。super全権限により旧flag=falseでも許可する仕様差。未適用未検証。本番変更なし。
+
+
+## カード照会RPC移植草案
+- public.staff_member_by_card / staff_card_details_v3 にcard.read共通guardを先頭追加。既存カードtoken照会・全店舗共通会員残高/履歴仕様維持。sql/production-port-card-read-DRAFT.sql (e57e2a4aa23e567ada53883cba6c2768371dda18)、rollback (bee2781803ec1c0e603b117f9d345d5359252b2f)。未適用未検証。その他照会経路は別工程。本番変更なし。
