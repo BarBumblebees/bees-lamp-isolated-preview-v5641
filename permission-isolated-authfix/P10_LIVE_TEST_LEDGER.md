@@ -261,3 +261,9 @@
 - 検証済み（定義取得）：public.admin_save_store_upcoming_event(uuid,jsonb) は同guardと実storage.objectsの存在・archived_at・is_delete_markerを検査するが、poster_pathの店舗prefixとp_store_idの一致を検査していない。
 - 移植対象：既存guardの無関係な用途を緩和せず、店舗別アップロード認可とイベント保存時の店舗prefix照合を追加する。既存画像の保持と一般スタッフのイベント編集は別途考慮。既存INSERT policyの復旧条件を保持。UPDATE/DELETE権限は新規付与しない。
 - 状態：読取調査は検証済み。実装・実Storage認証試験・完全復旧SQLは未着手。本番変更なし。
+
+
+## 2026-11-30 本番制約の追加照合・訂正
+- 検証済み（読取）：対象5テーブルの制約29件を取得。private.store_upcoming_events の store_upcoming_events_check1 は poster_path IS NULL OR poster_path ~ ('^' || store_id::text || '/[0-9a-f-]{36}[.](jpg|png|webp)$') を強制する。
+- 前項のイベントRPC本文に店舗prefix検査がないという所見は正しいが、DB全体では既存CHECK制約が店舗不一致を拒否する。既存制約を維持し、重複する制約の追加は不要。アップロード時の店舗別認可は引き続き実装対象。
+- 本番変更なし。実装・隔離試験は未着手。
