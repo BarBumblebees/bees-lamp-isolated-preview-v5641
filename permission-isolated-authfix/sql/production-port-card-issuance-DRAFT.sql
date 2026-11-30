@@ -214,5 +214,5 @@ BEGIN
   RETURN COALESCE(v_status, 'unknown');
 END;
 $function$
-
+;
 COMMIT;
