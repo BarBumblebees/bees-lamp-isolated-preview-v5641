@@ -310,3 +310,9 @@
 - 検証済み：bees_port_trial_1130.revoke_staff_grants / revoke_store_grants の2トリガー適用、tgenabled=O確認。
 - 検証済み：合成2店舗・2スタッフ・4grantのトランザクション内SQL試験。実結果 `PASS: role change, store disable, unrelated grant preservation, no automatic restore, retirement`。ROLLBACK付き。5項目を再試験不要として記録。
 - 未検証：実JWTによるRPC付与解除、Storageアップロード、並行実行、既存本番triggerとの統合。本番変更なし。
+
+
+## 専用隔離ポスター認可helper適用
+- 実行済み：bees_port_trial_1130.is_current_staff() / can_upload_poster(text) 作成、外部実行権限なし。既存の実auth.sessions・JST8時guardを利用し専用単一profileを参照。
+- 検証済み：SQL未認証コンテキストで unauth_staff=false, invalid_path=false, unauth_upload=false。3件拒否確認。
+- 未検証：実JWTの許可・対象外店舗・解除後拒否、実Storage policy、set_managed_storeの専用guardへの統一。旧Edge Functionは停止済み資源のみ。 本番変更なし。
