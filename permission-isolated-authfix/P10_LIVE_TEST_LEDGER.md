@@ -425,3 +425,7 @@
 ## PORT1130 統合初期値照合
 - 本番public/private関数のメモ参照検索ではlist_registered_cards_v1/v2とsave_registered_card_note_v1のみ該当。直接テーブル/API経路は未確認。
 - 合成2名rollback実SQL PASS：管理者enabled 8キー、一般staff enabled 3キーの完全一致（遭遇flagは管理者true、一般false、カードgrantなし）。件数だけでなく値を照合。業務RPC接続・実JWT未完了。本番変更なし。
+
+
+## PORT1130 業務RPC共通拒否ガード
+- 専用require_store_permission(uuid,text)実装、店舗・個別権限の両方必須、拒否SQLSTATE 42501、ownerのみ。来店/会計/遭遇の未認証例外3件PASS。既存業務RPC本体未接続、実JWT未完了。本番変更なし。
