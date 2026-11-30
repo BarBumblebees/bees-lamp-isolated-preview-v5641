@@ -75,3 +75,25 @@
 - 本番プロジェクトcuoruflxfyubjpboqprbに接続・変更なし。営業ランプ変更なし。追加課金操作なし。
 - 復旧ファイル: `sql/p10-delegation-rollback.sql` は変更前の関数定義を取得して保存。`sql/p10-scope-revocation-rollback.sql` は新トリガー/失効関数の削除用。復旧実行試験は未実施。失効済みgrantは自動復元せず最高管理責任者の再承認が必要。
 - 正式な本番反映候補ZIPは未作成（実認証結合・スタッフ管理が未完のため）。本記録と適用/検証/復旧SQLを同じgit commitで保存。ユーザー側のファイル保存操作は現時点不要。
+
+## 2026-11-30 Work 続行 — スタッフ情報管理と権限操作の分離
+### 実装・実行
+- 基準commit `650e91f91e16571899404c14f2557f4469669038` の台帳と実装を取得して継続。既存admin_update_staff_access/v2とretire_staff_v1は最高管理責任者向けのまま保持し、一般スタッフへ役職・所属・有効化・退職の操作経路を開放していない。
+- **実行済み・未検証（実認証結合）**: 隔離DBへ `20261130003115_p10_separate_staff_information_from_privileges` を適用成功。スタッフ情報管理を独立した一覧/更新APIとして実装。編集項目は既存trial.staff_profilesのdisplay_nameとencounter_public_nameだけ。staff.manageを要求し、staff.permission.grantは要求しない。
+- 一般スタッフは所属する有効店舗内の一般スタッフ、店舗管理者は明示的に管理対象指定された有効店舗内の一般スタッフ、最高管理責任者は在籍中の全役職を対象とする。表示名の自己編集は許可しても権限は変更できない。一般スタッフ・店舗管理者による同格管理者/上位者の情報編集は開放していない。
+- 公開RPC: `bees_p10_trial_staff_information_list_v1()` と `bees_p10_trial_update_staff_information_v1(p_staff_id,p_patch,p_expected)`。actor/target双方のpublic/trial profileの役職・所属・active/retired状態を照合し、当営業日の認証セッションを要求する。
+- 更新ではrole/default_store_id/active/retired_at/権限フラグを含むJSONを拒否。名前以外を更新するSQLを含めていない。保存前の2項目をp_expectedとして照合し、他操作による更新競合は40001で拒否。両profileと対象店舗をロックして認可を再評価する。
+- Android向け独立画面 `staff-information-p10.html` を作成し、権限設定画面からリンク。スタッフ名・公開用表示名の編集、保存後の再取得、保存中の対象選択/入力/再読込/ログアウト制御、二重送信抑止、結果不明時の再送禁止、他操作との更新競合の表示を実装。実認証のpassword grantで取得したトークンのみ送信し、パスワード/トークンを永続保存しない。
+### 検証結果
+- **検証済み（実DB・SQL単体）**: `sql/p10-staff-information-test.sql` 成功。役職×対象役職×店舗範囲18ケース、NULL役職1、正常入力1、権限に関わる禁止項目9、形式/空白/型/長さ異常11、実未ログイン状態の公開RPC拒否2。計42判定。認証偽装なし。実ログイン中の成功更新試験とは区別する。
+- **検証済み（DOM/RPCモック）**: `tests/p10-staff-information.cjs` 11件成功。初期非活性、初期値、対象切替、送信内容と旧値、保存中ロック/二重送信、保存後再取得、通信失敗・競合・結果不明・保存後取得失敗、取得失敗/不正レスポンス時の消去、HTML文字列の非実行、無効入力拒否を確認。
+- **検証済み（HTTPモック）**: `tests/p10-staff-information-auth.cjs` 4件成功。起動・ログイン成功/失敗・パスワード消去、許可された隔離URLだけへの通信、Authorization設定、正常/通信失敗時の画面ログアウトを確認。実認証の合格ではない。
+- **検証済み（ACL読取）**: 内部5関数はanon/authenticated直接EXECUTE=false。公開2RPCはanon=false/authenticated=true、全7関数は空search_path。public/trial staff_profilesのRLS=true、authenticatedの直接UPDATE=falseを維持。
+- security advisors取得済み。公開2RPCのauthenticated SECURITY DEFINER実行警告が追加される（意図した保護APIであり、内部認証・権限・店舗・入力検証と限定EXECUTEを確認）。それ以外の既存警告の解消は今回の合格扱いにしていない。
+- Chromium実表示取得は実行したが、ランタイム本体 `/usr/lib/chromium/chromium` 不在で失敗。DOM検証は実施できたが、Android実機・実ブラウザーの視覚確認は未検証。
+### 残工程・保存
+- **阻害中**: 実ログインでの名前保存・再取得、staff.manage無効/有効時のUI/DB、他店舗・役職/所属変更等の直接RPC不正操作、実並行更新は未検証。既存試験アカウントのパスワード/使用可能な認証セッションは取得していない。
+- **未着手**: 個別権限override/旧権限全体の退職・役職変更後の残存対策、API/Storage全関連経路の確認、店舗情報の全指定項目確認、最終実認証結合と本番候補ZIP。
+- 今回は既存業務/テスト行の書換なし、追加試験データなし。既済8認可サイクル・前回の144判定/失効8判定/DOM16件は再実施していない。本番変更・営業ランプ変更・追加課金操作なし。
+- SQL適用/検証/復旧: `sql/p10-staff-information.sql` / `sql/p10-staff-information-test.sql` / `sql/p10-staff-information-rollback.sql`。復旧SQLは新APIと内部関数を削除し、明示保存された名前は保持。復旧実行試験は未実施。
+- コード・SQL・台帳を同一git commitで対象ブランチへ保存。正式な本番反映候補ZIPは未作成。現時点でユーザー側のファイル保存操作は不要。
