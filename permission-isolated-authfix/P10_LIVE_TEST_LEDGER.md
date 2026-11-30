@@ -556,3 +556,7 @@
 
 ## 旧スタッフ権限RPC統合草案
 - private.set_staff_work_permission_v1を新legacy adapterへ委譲、public wrapper/署名/既存ACL維持。sql/production-port-legacy-work-permission-DRAFT.sql (f85ab53d1a5d50bb859d8478c7d7303437e139be)。旧super対象変更は新仕様により拒否。直接card activation RPC等の別経路は未統合。未適用・未検証。
+
+
+## 旧カード発行権限直接RPC統合草案
+- public.set_card_activation_permission_v3を新setterへ委譲、既存署名/ACL維持、対象staff所属店舗一致をactor/target順序ロック後に確認。sql/production-port-legacy-card-activation-DRAFT.sql (82a8ec28c2a1f425b13791ab186ef49fc3d58bdd)。未適用・未検証。他の権限書込経路監査必要。
