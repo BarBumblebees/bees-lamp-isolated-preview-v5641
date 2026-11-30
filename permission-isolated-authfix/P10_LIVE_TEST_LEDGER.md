@@ -480,3 +480,7 @@
 
 ## PORT1130 実装関数保全
 - 隔離DB専用schemaの実定義26関数を取得し verification/PORT1130_ISOLATED_FUNCTION_SNAPSHOT_20261130.sql に保存。commit bfb1b02aa029c1a44cbc26da5ed000c9efa96103。関数定義のみ、ACL/テーブル/trigger/Storage policyは別途保全必要。本番候補・復旧ZIPではない。
+
+
+## PORT1130 schemaメタデータ保全
+- 実カタログ取得: 10 tables/47 columns/42 constraints/2 triggers/29 function ACL/1 Storage policy。verification/PORT1130_ISOLATED_SCHEMA_METADATA_20261130.json 保存 commit dbd79bd2bb193a32237eb27ce66a71fdd187297e。復旧実行SQL・ZIPではない。public wrapper定義、schema ACL、独立index等は別途確認。本番変更なし。
