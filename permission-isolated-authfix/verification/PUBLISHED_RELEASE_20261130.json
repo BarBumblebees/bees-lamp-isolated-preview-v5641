@@ -1,0 +1,52 @@
+{
+  "code_commit": "cc0b6e3aa0b5a69de84b591d271ef529750f43e8",
+  "checked_at_jst": "2026-11-30T10:49:55.858950+09:00",
+  "files": [
+    {
+      "file": "permission-p10-sync.html",
+      "status": 200,
+      "matches_release": true
+    },
+    {
+      "file": "permission-ui.js",
+      "status": 200,
+      "matches_release": true
+    },
+    {
+      "file": "staff-access-p10.html",
+      "status": 200,
+      "matches_release": true
+    },
+    {
+      "file": "staff-access-ui.js",
+      "status": 200,
+      "matches_release": true
+    },
+    {
+      "file": "staff-information-p10.html",
+      "status": 200,
+      "matches_release": true
+    },
+    {
+      "file": "staff-information-ui.js",
+      "status": 200,
+      "matches_release": true
+    },
+    {
+      "file": "store-editor-p10.html",
+      "status": 200,
+      "matches_release": true
+    },
+    {
+      "file": "store-editor-ui.js",
+      "status": 200,
+      "matches_release": true
+    }
+  ],
+  "chrome_public_page": {
+    "url": "https://barbumblebees.github.io/bees-lamp-isolated-preview-v5641/permission-isolated-authfix/permission-p10-sync.html",
+    "permission_script": "permission-ui.js?v=p10-live-auth-20261130",
+    "unauthenticated_store_scope_hidden": true
+  },
+  "android_authenticated_ui": "pending"
+}
