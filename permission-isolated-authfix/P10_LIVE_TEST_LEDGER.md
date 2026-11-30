@@ -239,3 +239,12 @@
 - **検証済み（件数照合）**：後処理後に18テーブル全件数を取得し、REAL_AUTH_BASELINE_20261130.jsonの件数と全件一致（public.staff_profiles=3、trial.staff_profiles=2、private override=11等）。この工程では全行fingerprintの再計算は実施しておらず、件数一致を内容一致と混同しない。削除対象は新設した正確な専用UUIDのみ。既存試験データは削除しない。
 - **阻害中（成果物作成環境）**：実行環境status=unavailable。exec_commandのpwdも「No usable execution environment is available」で失敗。本番候補/復旧ZIPの生成・内容照合は未実施。GitHub/Supabaseコネクターは利用可能で、上記保存・後処理は実行済み。起動中環境ではないためwait_for_environmentは呼ばない。
 - 次工程：利用可能な実行環境で本番接続/RPC差分を読取照合し、未検証差分を明記した反映候補・復旧ファイルを準備、ZIP内容/整合性を確認する。未完のため本番承認はまだ求めない。本番変更・追加課金なし。追加のスマートフォン操作は現時点不要。
+
+
+## 2026-11-30 本番接続/RPC差分の読取照合
+- **検証済み（選択範囲の構造照合）**：両プロジェクトのRPC署名/戻り値/SECURITY DEFINER、対象店舗・スタッフテーブル列をSELECT取得。本番は読取のみ、業務RPC実行・変更なし。
+- 本番にはbees_permission_*およびbees_p10_trial_*の対象RPCがなく、管理対象grant/新overrideテーブルも同名なし。店舗詳細/リンク/イベントはprivate、店舗本体はpublic。隔離のdual-profile writerは本番の単一profileへそのまま移植できない。
+- 本番旧委譲はdefault_store_id単一店舗条件。店舗情報保存2入口は従来の管理者guard。イベントは実storage.objectsのポスター存在検査がある。実認証155判定は隔離実装の証拠であり、本番移植版の合格ではない。
+- **保存済み**：verification/PRODUCTION_FUNCTIONS_READONLY_20261130.sqlに選択8関数の正確な現行定義を取得保存（ea1a6a952c5841c52cfae154c2659fefa55b9438）。ACL/所有者/依存関係は未収録のため完全復旧SQLとは扱わない。verification/PRODUCTION_PORT_REVIEW_20261130.mdに対応表・移植対象・検証境界を保存。
+- **未着手**：本番構造に合わせた単一profile/private店舗対応版、旧API・Storageを含む差分検証、完全復旧ファイル、本番候補ZIP。URL差し替えだけの候補は作らない。
+- **阻害中**：exec_command pwdで実行環境利用不可を再確認。コネクターで上記取得・保存は実行した。ZIP生成・整合性確認は未実行。本番承認依頼なし、追加スマホ操作不要、追加課金なし。
