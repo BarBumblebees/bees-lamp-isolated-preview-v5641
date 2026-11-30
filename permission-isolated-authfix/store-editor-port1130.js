@@ -8,6 +8,7 @@ async function storeRequest(path,body,authenticated){
  const response=await fetch(storeOrigin+path,{method:'POST',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json',apikey:storeKey,...(authenticated?{Authorization:'Bearer '+storeToken}:{})},body:JSON.stringify(body)});
  const data=await response.json();
  if(!response.ok)throw Object.assign(Error('HTTP '+response.status),{code:data?.code});
+ if(path==='/rest/v1/rpc/'+Port1130RPC.name('bees_p10_trial_store_editor_list_v1'))storeEl('nav-poster').hidden=!['super_admin','store_admin'].includes(data.actor_role);
  return data;
 }
 function storeAuthControls(){storeEl('store-login-submit').disabled=storeAuthBusy||!!storeToken;storeEl('store-logout').disabled=storeAuthBusy||!storeToken||storeEditorUI.isBusy();}
