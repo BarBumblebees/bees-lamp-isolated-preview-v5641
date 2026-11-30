@@ -79,6 +79,6 @@ BEGIN
 
   RETURN v_tx_id;
 END;
-$function$
+$function$;
 
 COMMIT;
