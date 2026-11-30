@@ -54,3 +54,24 @@
 - 復旧: この変更直前のcommit `e25ba7759f1737d2bc9f440a02b894ea9fa06b93` の対象4ファイルを復元。営業ランプ変更なし。
 - 次手順: 隔離試験ページで最高管理責任者としてログインし、対象store_adminが一覧にあるかを確認。実認証が確保でき次第、未検証項目だけを実施。委譲・残存権限対策完了前の本番反映候補作成/承認依頼は保留。
 - 保存: 本変更と本台帳を同じgit commitに記録（commit IDはgit履歴参照）。ZIPは未作成。未検証を本番候補として配布しない。
+
+## 2026-11-30 Work 続行 — 店舗権限の失効と複数店舗委譲
+### 実施・保存した変更
+- **実行済み・未検証（実認証結合）**: 隔離DBのみへ migration `20261130002334_p10_revoke_store_scope_on_profile_change` と `20261130002631_p10_multistore_bounded_delegation` を適用。両方とも apply_migration success=true とmigration履歴を取得。
+- **検証済み（DBトリガー回帰）**: 降格・無効化・退職・所属変更で管理対象店舗grantを失効。再昇格・再有効化でも復活しない。変更なしの更新と表示名編集はgrantを保持。専用UUID・店舗2件で8判定成功。例外サブトランザクションで全試験行を取り消し、店舗の残存0件を再取得確認。既存アカウント・既存テスト行は更新していない。
+- トリガーは隔離プロジェクト内のpublic.staff_profilesとbees_p10_business_trial.staff_profilesの双方に設置。public側での役職変更だけでもtrialのgrantを失効させる。public側トリガーは定義・有効状態確認済み、public実データでの変更試験は未実施。
+- **実行済み・未検証（実認証結合）**: 権限委譲の一覧・照会・更新をdefault_store_idの単一店舗条件から、明示的store_management_grants＋有効店舗へ変更。双方のprofileの役職・所属・在籍一致、自己対象禁止、store_admin→staff限定、委譲権限＋対象権限の保有をサーバーで必須化。super_admin→store_admin/staffを維持。
+- 更新対象: public.bees_permission_set_v1、public.bees_permission_staff_list_v1、public.bees_permission_list_v1、private.bees_permission_self_v1、trial.set_staff_work_permission_v1、trial.staff_for_card_activation_management。試験UIの一覧・保存先は既存のtrial同期RPCのまま。旧card.issue/encounterの同期先にも同じ委譲条件を導入し、旧APIから単一店舗条件で迂回できないよう関連経路を修正。
+- 保存時は双方のactor/target profileをロックし再判定、対象店舗を共有ロック。対象店舗grantの削除・店舗無効化との競合を直列化。実並行セッション試験は未実施。
+### 取得した検証結果
+- **検証済み（SQL判定単体）**: `sql/p10-delegation-policy-test.sql` で3役職×3対象役職×管理範囲×委譲権限×保有権限×自己対象の144ケース一致。NULL/不存在profileの拒否3件。
+- **検証済み（実未ログイン）**: auth.uid() IS NULLを確認した実DB接続で、一覧・照会・新権限更新・旧権限更新の4経路が42501拒否。JWT/認証セッションの偽装なし。SQL接続での拒否確認でありHTTP経由・authenticatedロールの試験ではない。
+- **検証済み（ACL/定義読取）**: 内部policy/helper/失効関数のanon・authenticated直接EXECUTEはfalse。公開3RPCはanon=false/authenticated=trueを維持。空search_pathを確認。新規RLS policy追加・既存RLS変更なし。
+- security advisors実行済み。今回追加した3内部関数に関する指摘なし。プロジェクト全体には従前のRLS-no-policy等の通知・警告があるため、全体安全性の合格とは扱わない。課金機能の有効化なし。
+### 未完了・次手順
+- **阻害中**: 実認証セッション未提供。最高管理責任者での店舗一覧取得・付与/解除・複数指定と、店舗管理者での複数店舗スタッフ権限保存・再取得は未検証。144ケースを実認証合格として代用しない。
+- **未着手**: staff情報管理機能の個別許可化、間接昇格防止の全経路結合、個別業務権限override/旧権限全体の退職・役職変更後の残存対策、API/Storage影響確認、必要な店舗情報項目の実装確認。今回の失効対策はstore_management_grantsが対象。
+- 完了済み8権限の認可サイクルは再実施していない。前回のDOM16件も変更がないため再実施していない。
+- 本番プロジェクトcuoruflxfyubjpboqprbに接続・変更なし。営業ランプ変更なし。追加課金操作なし。
+- 復旧ファイル: `sql/p10-delegation-rollback.sql` は変更前の関数定義を取得して保存。`sql/p10-scope-revocation-rollback.sql` は新トリガー/失効関数の削除用。復旧実行試験は未実施。失効済みgrantは自動復元せず最高管理責任者の再承認が必要。
+- 正式な本番反映候補ZIPは未作成（実認証結合・スタッフ管理が未完のため）。本記録と適用/検証/復旧SQLを同じgit commitで保存。ユーザー側のファイル保存操作は現時点不要。
