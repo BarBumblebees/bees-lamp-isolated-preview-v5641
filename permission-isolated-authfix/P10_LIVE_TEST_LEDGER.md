@@ -536,3 +536,7 @@
 
 ## 本番権限DDL・共通guard隔離実行
 - management-grants/store-management-guard草案を専用schemaの新規一時名に変換、実SQLで2表作成/RLS両方有効/authenticated INSERT不可/未認証guard拒否 PASS。ROLLBACK済。実JWT正例・本番依存関数との結合未検証。本番変更なし。
+
+
+## 本番店舗RPC共通guard結合試験
+- 本番草案3RPCとguardを専用schema一時名に変換し実SQL作成、profile/event/details各未認証42501拒否PASS、ROLLBACK済。実JWT許可・担当外拒否・保存本体の結合は未検証。Storage実アップロード未検証。本番変更なし。
