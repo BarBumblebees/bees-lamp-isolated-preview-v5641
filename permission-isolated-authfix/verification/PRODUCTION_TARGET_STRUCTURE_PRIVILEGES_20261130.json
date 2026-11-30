@@ -1,0 +1,2372 @@
+{
+  "project": "cuoruflxfyubjpboqprb",
+  "method": "Read-only catalogs only; no business rows or keys. Supports target recovery but is not itself an executable complete rollback.",
+  "snapshot": {
+    "tables": [
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "service_role=Dxtm/postgres"
+        ],
+        "rls": true,
+        "name": "checkout_requests",
+        "owner": "postgres",
+        "schema": "public",
+        "force_rls": false
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "anon=m/postgres",
+          "authenticated=rm/postgres",
+          "service_role=Dxtm/postgres"
+        ],
+        "rls": true,
+        "name": "point_transactions",
+        "owner": "postgres",
+        "schema": "public",
+        "force_rls": false
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "anon=rm/postgres",
+          "authenticated=rm/postgres",
+          "service_role=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "name": "staff_profiles",
+        "owner": "postgres",
+        "schema": "public",
+        "force_rls": false
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "anon=rm/postgres",
+          "authenticated=rm/postgres",
+          "service_role=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "name": "stores",
+        "owner": "postgres",
+        "schema": "public",
+        "force_rls": false
+      },
+      {
+        "acl": [
+          "supabase_storage_admin=a*r*w*d*D*x*t*m*/supabase_storage_admin",
+          "service_role=arwdDxtm/supabase_storage_admin",
+          "authenticated=arwd/supabase_storage_admin",
+          "anon=arwd/supabase_storage_admin",
+          "postgres=a*r*w*d*D*x*t*m*/supabase_storage_admin"
+        ],
+        "rls": true,
+        "name": "buckets",
+        "owner": "supabase_storage_admin",
+        "schema": "storage",
+        "force_rls": false
+      },
+      {
+        "acl": [
+          "supabase_storage_admin=a*r*w*d*D*x*t*m*/supabase_storage_admin",
+          "service_role=arwdDxtm/supabase_storage_admin",
+          "authenticated=arwd/supabase_storage_admin",
+          "anon=arwd/supabase_storage_admin",
+          "postgres=a*r*w*d*D*x*t*m*/supabase_storage_admin"
+        ],
+        "rls": true,
+        "name": "objects",
+        "owner": "supabase_storage_admin",
+        "schema": "storage",
+        "force_rls": false
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "name": "card_activation_admin_denials",
+        "owner": "postgres",
+        "schema": "private",
+        "force_rls": false
+      },
+      {
+        "acl": null,
+        "rls": true,
+        "name": "card_activation_grants",
+        "owner": "postgres",
+        "schema": "private",
+        "force_rls": false
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "name": "directory_point_grants",
+        "owner": "postgres",
+        "schema": "private",
+        "force_rls": false
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "name": "member_card_credentials",
+        "owner": "postgres",
+        "schema": "private",
+        "force_rls": false
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "name": "member_customer_notes",
+        "owner": "postgres",
+        "schema": "private",
+        "force_rls": false
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "name": "staff_onboarding",
+        "owner": "postgres",
+        "schema": "private",
+        "force_rls": false
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "name": "store_links",
+        "owner": "postgres",
+        "schema": "private",
+        "force_rls": false
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "name": "store_profiles",
+        "owner": "postgres",
+        "schema": "private",
+        "force_rls": false
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "name": "store_upcoming_events",
+        "owner": "postgres",
+        "schema": "private",
+        "force_rls": false
+      }
+    ],
+    "columns": [
+      {
+        "acl": null,
+        "name": "staff_id",
+        "type": "uuid",
+        "table": "card_activation_admin_denials",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "staff_id",
+        "type": "uuid",
+        "table": "card_activation_grants",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "store_id",
+        "type": "uuid",
+        "table": "card_activation_grants",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "granted_by",
+        "type": "uuid",
+        "table": "card_activation_grants",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "granted_at",
+        "type": "timestamp with time zone",
+        "table": "card_activation_grants",
+        "schema": "private",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "staff_id",
+        "type": "uuid",
+        "table": "directory_point_grants",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "store_id",
+        "type": "uuid",
+        "table": "directory_point_grants",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "id",
+        "type": "uuid",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "default": "gen_random_uuid()",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "member_id",
+        "type": "uuid",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "token_hash",
+        "type": "bytea",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "created_by",
+        "type": "uuid",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "revoked_at",
+        "type": "timestamp with time zone",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "prepared_store_id",
+        "type": "uuid",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "activated_at",
+        "type": "timestamp with time zone",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "card_number",
+        "type": "integer",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "issued_store_id",
+        "type": "uuid",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "issued_by",
+        "type": "uuid",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "issued_at",
+        "type": "timestamp with time zone",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "replaced_by",
+        "type": "uuid",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "member_id",
+        "type": "uuid",
+        "table": "member_customer_notes",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "note",
+        "type": "text",
+        "table": "member_customer_notes",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "staff_id",
+        "type": "uuid",
+        "table": "staff_onboarding",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "approved_at",
+        "type": "timestamp with time zone",
+        "table": "staff_onboarding",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "approved_by",
+        "type": "uuid",
+        "table": "staff_onboarding",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "delivery_email",
+        "type": "text",
+        "table": "staff_onboarding",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "mail_attempt_id",
+        "type": "uuid",
+        "table": "staff_onboarding",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "mail_review_at",
+        "type": "timestamp with time zone",
+        "table": "staff_onboarding",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "mail_started_at",
+        "type": "timestamp with time zone",
+        "table": "staff_onboarding",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "mail_sent_at",
+        "type": "timestamp with time zone",
+        "table": "staff_onboarding",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "mail_provider_id",
+        "type": "text",
+        "table": "staff_onboarding",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "id",
+        "type": "uuid",
+        "table": "store_links",
+        "schema": "private",
+        "default": "gen_random_uuid()",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "store_id",
+        "type": "uuid",
+        "table": "store_links",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "sort_order",
+        "type": "integer",
+        "table": "store_links",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "kind",
+        "type": "text",
+        "table": "store_links",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "label",
+        "type": "text",
+        "table": "store_links",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "url",
+        "type": "text",
+        "table": "store_links",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "store_id",
+        "type": "uuid",
+        "table": "store_profiles",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "address",
+        "type": "text",
+        "table": "store_profiles",
+        "schema": "private",
+        "default": "''::text",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "phone",
+        "type": "text",
+        "table": "store_profiles",
+        "schema": "private",
+        "default": "''::text",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "business_hours",
+        "type": "text",
+        "table": "store_profiles",
+        "schema": "private",
+        "default": "''::text",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "closed_days",
+        "type": "text",
+        "table": "store_profiles",
+        "schema": "private",
+        "default": "''::text",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "description",
+        "type": "text",
+        "table": "store_profiles",
+        "schema": "private",
+        "default": "''::text",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "map_enabled",
+        "type": "boolean",
+        "table": "store_profiles",
+        "schema": "private",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "store_id",
+        "type": "uuid",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "event_name",
+        "type": "text",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "default": "''::text",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "event_date",
+        "type": "date",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "event_hours",
+        "type": "text",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "default": "''::text",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "venue_name",
+        "type": "text",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "default": "''::text",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "venue_address",
+        "type": "text",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "default": "''::text",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "event_description",
+        "type": "text",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "default": "''::text",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "poster_path",
+        "type": "text",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "published",
+        "type": "boolean",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "request_id",
+        "type": "uuid",
+        "table": "checkout_requests",
+        "schema": "public",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "member_id",
+        "type": "uuid",
+        "table": "checkout_requests",
+        "schema": "public",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "store_id",
+        "type": "uuid",
+        "table": "checkout_requests",
+        "schema": "public",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "staff_id",
+        "type": "uuid",
+        "table": "checkout_requests",
+        "schema": "public",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "total_yen",
+        "type": "integer",
+        "table": "checkout_requests",
+        "schema": "public",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "redeemed_points",
+        "type": "integer",
+        "table": "checkout_requests",
+        "schema": "public",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "earned_points",
+        "type": "integer",
+        "table": "checkout_requests",
+        "schema": "public",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "balance_after",
+        "type": "bigint",
+        "table": "checkout_requests",
+        "schema": "public",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "table": "checkout_requests",
+        "schema": "public",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "id",
+        "type": "uuid",
+        "table": "point_transactions",
+        "schema": "public",
+        "default": "gen_random_uuid()",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "member_id",
+        "type": "uuid",
+        "table": "point_transactions",
+        "schema": "public",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "store_id",
+        "type": "uuid",
+        "table": "point_transactions",
+        "schema": "public",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "staff_id",
+        "type": "uuid",
+        "table": "point_transactions",
+        "schema": "public",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "kind",
+        "type": "text",
+        "table": "point_transactions",
+        "schema": "public",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "delta",
+        "type": "integer",
+        "table": "point_transactions",
+        "schema": "public",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "table": "point_transactions",
+        "schema": "public",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "visit_date",
+        "type": "date",
+        "table": "point_transactions",
+        "schema": "public",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "encounter_business_date",
+        "type": "date",
+        "table": "point_transactions",
+        "schema": "public",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "encounter_staff_name",
+        "type": "text",
+        "table": "point_transactions",
+        "schema": "public",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "id",
+        "type": "uuid",
+        "table": "staff_profiles",
+        "schema": "public",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "display_name",
+        "type": "text",
+        "table": "staff_profiles",
+        "schema": "public",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "default_store_id",
+        "type": "uuid",
+        "table": "staff_profiles",
+        "schema": "public",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "role",
+        "type": "text",
+        "table": "staff_profiles",
+        "schema": "public",
+        "default": "'staff'::text",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "encounter_points_enabled",
+        "type": "boolean",
+        "table": "staff_profiles",
+        "schema": "public",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "encounter_public_name",
+        "type": "text",
+        "table": "staff_profiles",
+        "schema": "public",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "active",
+        "type": "boolean",
+        "table": "staff_profiles",
+        "schema": "public",
+        "default": "true",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "retired_at",
+        "type": "timestamp with time zone",
+        "table": "staff_profiles",
+        "schema": "public",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "id",
+        "type": "uuid",
+        "table": "stores",
+        "schema": "public",
+        "default": "gen_random_uuid()",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "name",
+        "type": "text",
+        "table": "stores",
+        "schema": "public",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "instagram_url",
+        "type": "text",
+        "table": "stores",
+        "schema": "public",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "active",
+        "type": "boolean",
+        "table": "stores",
+        "schema": "public",
+        "default": "true",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "visit_points",
+        "type": "integer",
+        "table": "stores",
+        "schema": "public",
+        "default": "5",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "id",
+        "type": "text",
+        "table": "buckets",
+        "schema": "storage",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "name",
+        "type": "text",
+        "table": "buckets",
+        "schema": "storage",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "owner",
+        "type": "uuid",
+        "table": "buckets",
+        "schema": "storage",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "table": "buckets",
+        "schema": "storage",
+        "default": "now()",
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "table": "buckets",
+        "schema": "storage",
+        "default": "now()",
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "public",
+        "type": "boolean",
+        "table": "buckets",
+        "schema": "storage",
+        "default": "false",
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "avif_autodetection",
+        "type": "boolean",
+        "table": "buckets",
+        "schema": "storage",
+        "default": "false",
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "file_size_limit",
+        "type": "bigint",
+        "table": "buckets",
+        "schema": "storage",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "allowed_mime_types",
+        "type": "text[]",
+        "table": "buckets",
+        "schema": "storage",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "owner_id",
+        "type": "text",
+        "table": "buckets",
+        "schema": "storage",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "type",
+        "type": "storage.buckettype",
+        "table": "buckets",
+        "schema": "storage",
+        "default": "'STANDARD'::storage.buckettype",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "versioning_status",
+        "type": "text",
+        "table": "buckets",
+        "schema": "storage",
+        "default": "'DISABLED'::text",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "lifecycle_configuration",
+        "type": "jsonb",
+        "table": "buckets",
+        "schema": "storage",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "lifecycle_configuration_generation",
+        "type": "uuid",
+        "table": "buckets",
+        "schema": "storage",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "id",
+        "type": "uuid",
+        "table": "objects",
+        "schema": "storage",
+        "default": "gen_random_uuid()",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "bucket_id",
+        "type": "text",
+        "table": "objects",
+        "schema": "storage",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "name",
+        "type": "text",
+        "table": "objects",
+        "schema": "storage",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "owner",
+        "type": "uuid",
+        "table": "objects",
+        "schema": "storage",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "table": "objects",
+        "schema": "storage",
+        "default": "now()",
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "table": "objects",
+        "schema": "storage",
+        "default": "now()",
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "last_accessed_at",
+        "type": "timestamp with time zone",
+        "table": "objects",
+        "schema": "storage",
+        "default": "now()",
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "metadata",
+        "type": "jsonb",
+        "table": "objects",
+        "schema": "storage",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "path_tokens",
+        "type": "text[]",
+        "table": "objects",
+        "schema": "storage",
+        "default": "string_to_array(name, '/'::text)",
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "version",
+        "type": "text",
+        "table": "objects",
+        "schema": "storage",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "owner_id",
+        "type": "text",
+        "table": "objects",
+        "schema": "storage",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "user_metadata",
+        "type": "jsonb",
+        "table": "objects",
+        "schema": "storage",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "archived_at",
+        "type": "timestamp with time zone",
+        "table": "objects",
+        "schema": "storage",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "acl": null,
+        "name": "is_delete_marker",
+        "type": "boolean",
+        "table": "objects",
+        "schema": "storage",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "acl": null,
+        "name": "is_versioned",
+        "type": "boolean",
+        "table": "objects",
+        "schema": "storage",
+        "default": "false",
+        "notnull": true
+      }
+    ],
+    "indexes": [
+      {
+        "indexdef": "CREATE UNIQUE INDEX checkout_requests_pkey ON public.checkout_requests USING btree (request_id)",
+        "indexname": "checkout_requests_pkey",
+        "tablename": "checkout_requests",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX idx_checkout_requests_member_id ON public.checkout_requests USING btree (member_id)",
+        "indexname": "idx_checkout_requests_member_id",
+        "tablename": "checkout_requests",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX idx_checkout_requests_staff_id ON public.checkout_requests USING btree (staff_id)",
+        "indexname": "idx_checkout_requests_staff_id",
+        "tablename": "checkout_requests",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX idx_checkout_requests_store_id ON public.checkout_requests USING btree (store_id)",
+        "indexname": "idx_checkout_requests_store_id",
+        "tablename": "checkout_requests",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX point_transactions_pkey ON public.point_transactions USING btree (id)",
+        "indexname": "point_transactions_pkey",
+        "tablename": "point_transactions",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX one_visit_per_member_store_day ON public.point_transactions USING btree (member_id, store_id, visit_date) WHERE (visit_date IS NOT NULL)",
+        "indexname": "one_visit_per_member_store_day",
+        "tablename": "point_transactions",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX one_encounter_per_member_staff_business_day ON public.point_transactions USING btree (member_id, staff_id, encounter_business_date) WHERE (kind = 'encounter'::text)",
+        "indexname": "one_encounter_per_member_staff_business_day",
+        "tablename": "point_transactions",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX idx_point_transactions_staff_id ON public.point_transactions USING btree (staff_id)",
+        "indexname": "idx_point_transactions_staff_id",
+        "tablename": "point_transactions",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX idx_point_transactions_store_id ON public.point_transactions USING btree (store_id)",
+        "indexname": "idx_point_transactions_store_id",
+        "tablename": "point_transactions",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX point_transactions_member_recent_idx ON public.point_transactions USING btree (member_id, created_at DESC, id DESC)",
+        "indexname": "point_transactions_member_recent_idx",
+        "tablename": "point_transactions",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX staff_profiles_pkey ON public.staff_profiles USING btree (id)",
+        "indexname": "staff_profiles_pkey",
+        "tablename": "staff_profiles",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX idx_staff_profiles_default_store_id ON public.staff_profiles USING btree (default_store_id)",
+        "indexname": "idx_staff_profiles_default_store_id",
+        "tablename": "staff_profiles",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX stores_pkey ON public.stores USING btree (id)",
+        "indexname": "stores_pkey",
+        "tablename": "stores",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX stores_name_unique ON public.stores USING btree (name)",
+        "indexname": "stores_name_unique",
+        "tablename": "stores",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX buckets_pkey ON storage.buckets USING btree (id)",
+        "indexname": "buckets_pkey",
+        "tablename": "buckets",
+        "schemaname": "storage",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX bname ON storage.buckets USING btree (name)",
+        "indexname": "bname",
+        "tablename": "buckets",
+        "schemaname": "storage",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX objects_pkey ON storage.objects USING btree (id)",
+        "indexname": "objects_pkey",
+        "tablename": "objects",
+        "schemaname": "storage",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX name_prefix_search ON storage.objects USING btree (name text_pattern_ops)",
+        "indexname": "name_prefix_search",
+        "tablename": "objects",
+        "schemaname": "storage",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX idx_objects_bucket_id_name ON storage.objects USING btree (bucket_id, name COLLATE \"C\")",
+        "indexname": "idx_objects_bucket_id_name",
+        "tablename": "objects",
+        "schemaname": "storage",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX idx_objects_bucket_id_name_lower ON storage.objects USING btree (bucket_id, lower(name) COLLATE \"C\")",
+        "indexname": "idx_objects_bucket_id_name_lower",
+        "tablename": "objects",
+        "schemaname": "storage",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX objects_bucket_id_name_version_key ON storage.objects USING btree (bucket_id, name COLLATE \"C\", version) NULLS NOT DISTINCT",
+        "indexname": "objects_bucket_id_name_version_key",
+        "tablename": "objects",
+        "schemaname": "storage",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX idx_objects_current_version ON storage.objects USING btree (bucket_id, name COLLATE \"C\") WHERE (archived_at IS NULL)",
+        "indexname": "idx_objects_current_version",
+        "tablename": "objects",
+        "schemaname": "storage",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX idx_objects_delete_markers ON storage.objects USING btree (bucket_id, name COLLATE \"C\") WHERE is_delete_marker",
+        "indexname": "idx_objects_delete_markers",
+        "tablename": "objects",
+        "schemaname": "storage",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX idx_objects_null_version ON storage.objects USING btree (bucket_id, name COLLATE \"C\") WHERE (NOT is_versioned)",
+        "indexname": "idx_objects_null_version",
+        "tablename": "objects",
+        "schemaname": "storage",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX objects_archived_order_uq ON storage.objects USING btree (bucket_id, name COLLATE \"C\", archived_at) WHERE (archived_at IS NOT NULL)",
+        "indexname": "objects_archived_order_uq",
+        "tablename": "objects",
+        "schemaname": "storage",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX objects_archived_due_idx ON storage.objects USING btree (bucket_id, archived_at, name COLLATE \"C\") INCLUDE (id, version, is_delete_marker) WHERE (archived_at IS NOT NULL)",
+        "indexname": "objects_archived_due_idx",
+        "tablename": "objects",
+        "schemaname": "storage",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX card_activation_admin_denials_pkey ON private.card_activation_admin_denials USING btree (staff_id)",
+        "indexname": "card_activation_admin_denials_pkey",
+        "tablename": "card_activation_admin_denials",
+        "schemaname": "private",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX card_activation_grants_pkey ON private.card_activation_grants USING btree (staff_id, store_id)",
+        "indexname": "card_activation_grants_pkey",
+        "tablename": "card_activation_grants",
+        "schemaname": "private",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX directory_point_grants_pkey ON private.directory_point_grants USING btree (staff_id)",
+        "indexname": "directory_point_grants_pkey",
+        "tablename": "directory_point_grants",
+        "schemaname": "private",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX member_card_credentials_token_hash_key ON private.member_card_credentials USING btree (token_hash)",
+        "indexname": "member_card_credentials_token_hash_key",
+        "tablename": "member_card_credentials",
+        "schemaname": "private",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX member_card_credentials_pkey ON private.member_card_credentials USING btree (id)",
+        "indexname": "member_card_credentials_pkey",
+        "tablename": "member_card_credentials",
+        "schemaname": "private",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX one_active_card_per_member ON private.member_card_credentials USING btree (member_id) WHERE (revoked_at IS NULL)",
+        "indexname": "one_active_card_per_member",
+        "tablename": "member_card_credentials",
+        "schemaname": "private",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX member_card_pending_store_idx ON private.member_card_credentials USING btree (prepared_store_id, created_at) WHERE ((member_id IS NULL) AND (revoked_at IS NULL))",
+        "indexname": "member_card_pending_store_idx",
+        "tablename": "member_card_credentials",
+        "schemaname": "private",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX member_card_credentials_card_number_key ON private.member_card_credentials USING btree (card_number)",
+        "indexname": "member_card_credentials_card_number_key",
+        "tablename": "member_card_credentials",
+        "schemaname": "private",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX member_card_credentials_replaced_by_idx ON private.member_card_credentials USING btree (replaced_by) WHERE (replaced_by IS NOT NULL)",
+        "indexname": "member_card_credentials_replaced_by_idx",
+        "tablename": "member_card_credentials",
+        "schemaname": "private",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX member_card_credentials_member_id_idx ON private.member_card_credentials USING btree (member_id)",
+        "indexname": "member_card_credentials_member_id_idx",
+        "tablename": "member_card_credentials",
+        "schemaname": "private",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX member_customer_notes_pkey ON private.member_customer_notes USING btree (member_id)",
+        "indexname": "member_customer_notes_pkey",
+        "tablename": "member_customer_notes",
+        "schemaname": "private",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX staff_onboarding_pkey ON private.staff_onboarding USING btree (staff_id)",
+        "indexname": "staff_onboarding_pkey",
+        "tablename": "staff_onboarding",
+        "schemaname": "private",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX store_links_pkey ON private.store_links USING btree (id)",
+        "indexname": "store_links_pkey",
+        "tablename": "store_links",
+        "schemaname": "private",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX store_links_store_id_sort_order_key ON private.store_links USING btree (store_id, sort_order)",
+        "indexname": "store_links_store_id_sort_order_key",
+        "tablename": "store_links",
+        "schemaname": "private",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX store_profiles_pkey ON private.store_profiles USING btree (store_id)",
+        "indexname": "store_profiles_pkey",
+        "tablename": "store_profiles",
+        "schemaname": "private",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX store_upcoming_events_pkey ON private.store_upcoming_events USING btree (store_id)",
+        "indexname": "store_upcoming_events_pkey",
+        "tablename": "store_upcoming_events",
+        "schemaname": "private",
+        "tablespace": null
+      }
+    ],
+    "schemas": [
+      {
+        "acl": [
+          "pg_database_owner=UC/pg_database_owner",
+          "=U/pg_database_owner",
+          "postgres=U/pg_database_owner",
+          "anon=U/pg_database_owner",
+          "authenticated=U/pg_database_owner",
+          "service_role=U/pg_database_owner"
+        ],
+        "name": "public",
+        "owner": "pg_database_owner"
+      },
+      {
+        "acl": [
+          "supabase_admin=UC/supabase_admin",
+          "postgres=U*/supabase_admin",
+          "anon=U/supabase_admin",
+          "authenticated=U/supabase_admin",
+          "service_role=U/supabase_admin",
+          "supabase_storage_admin=U*C*/supabase_admin",
+          "dashboard_user=UC/supabase_admin"
+        ],
+        "name": "storage",
+        "owner": "supabase_admin"
+      },
+      {
+        "acl": [
+          "postgres=UC/postgres"
+        ],
+        "name": "private",
+        "owner": "postgres"
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "qual": "( SELECT public.is_shop_staff() AS is_shop_staff)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "point_transactions",
+        "permissive": "PERMISSIVE",
+        "policyname": "staff_read_point_transactions",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "((id = ( SELECT auth.uid() AS uid)) AND ( SELECT public.is_shop_staff() AS is_shop_staff))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "staff_profiles",
+        "permissive": "PERMISSIVE",
+        "policyname": "staff_read_own_profile",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "( SELECT public.is_shop_staff() AS is_shop_staff)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "stores",
+        "permissive": "PERMISSIVE",
+        "policyname": "staff_read_stores",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "qual": null,
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "objects",
+        "permissive": "PERMISSIVE",
+        "policyname": "Store directory administrators can upload posters",
+        "schemaname": "storage",
+        "with_check": "((bucket_id = 'store-event-posters'::text) AND (name ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}[.](jpg|png|webp)$'::text) AND public.can_manage_store_directory())"
+      }
+    ],
+    "triggers": [
+      {
+        "name": "check_staff_onboarding_activation",
+        "table": "staff_profiles",
+        "schema": "public",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER check_staff_onboarding_activation BEFORE UPDATE OF active ON public.staff_profiles FOR EACH ROW EXECUTE FUNCTION private.check_staff_onboarding_activation()"
+      },
+      {
+        "name": "reset_directory_point_grant",
+        "table": "staff_profiles",
+        "schema": "public",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER reset_directory_point_grant AFTER UPDATE OF active, retired_at, role, default_store_id ON public.staff_profiles FOR EACH ROW EXECUTE FUNCTION private.reset_directory_point_grant()"
+      },
+      {
+        "name": "enforce_bucket_name_length_trigger",
+        "table": "buckets",
+        "schema": "storage",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER enforce_bucket_name_length_trigger BEFORE INSERT OR UPDATE OF name ON storage.buckets FOR EACH ROW EXECUTE FUNCTION storage.enforce_bucket_name_length()"
+      },
+      {
+        "name": "enforce_versioning_status_transition",
+        "table": "buckets",
+        "schema": "storage",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER enforce_versioning_status_transition BEFORE UPDATE OF versioning_status ON storage.buckets FOR EACH ROW EXECUTE FUNCTION storage.enforce_versioning_status_transition()"
+      },
+      {
+        "name": "protect_active_lifecycle_states",
+        "table": "buckets",
+        "schema": "storage",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER protect_active_lifecycle_states BEFORE DELETE ON storage.buckets FOR EACH ROW EXECUTE FUNCTION storage.protect_active_lifecycle_states()"
+      },
+      {
+        "name": "protect_bucket_control_insert",
+        "table": "buckets",
+        "schema": "storage",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER protect_bucket_control_insert BEFORE INSERT ON storage.buckets FOR EACH ROW EXECUTE FUNCTION storage.protect_bucket_control_columns('service_role')"
+      },
+      {
+        "name": "protect_bucket_control_update",
+        "table": "buckets",
+        "schema": "storage",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER protect_bucket_control_update BEFORE UPDATE OF lifecycle_configuration, lifecycle_configuration_generation ON storage.buckets FOR EACH ROW EXECUTE FUNCTION storage.protect_bucket_control_columns()"
+      },
+      {
+        "name": "protect_bucket_control_update_role",
+        "table": "buckets",
+        "schema": "storage",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER protect_bucket_control_update_role AFTER UPDATE OF lifecycle_configuration, lifecycle_configuration_generation ON storage.buckets FOR EACH ROW EXECUTE FUNCTION storage.enforce_bucket_lifecycle_service_role('service_role')"
+      },
+      {
+        "name": "protect_buckets_delete",
+        "table": "buckets",
+        "schema": "storage",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER protect_buckets_delete BEFORE DELETE ON storage.buckets FOR EACH STATEMENT EXECUTE FUNCTION storage.protect_delete()"
+      },
+      {
+        "name": "wake_lifecycle_on_policy_write",
+        "table": "buckets",
+        "schema": "storage",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER wake_lifecycle_on_policy_write AFTER INSERT OR UPDATE OF lifecycle_configuration_generation ON storage.buckets FOR EACH ROW EXECUTE FUNCTION storage.wake_lifecycle_state()"
+      },
+      {
+        "name": "wake_lifecycle_on_versioning_enable",
+        "table": "buckets",
+        "schema": "storage",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER wake_lifecycle_on_versioning_enable AFTER UPDATE OF versioning_status ON storage.buckets FOR EACH ROW WHEN ((new.lifecycle_configuration IS NOT NULL)) EXECUTE FUNCTION storage.wake_lifecycle_state()"
+      },
+      {
+        "name": "protect_objects_delete",
+        "table": "objects",
+        "schema": "storage",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER protect_objects_delete BEFORE DELETE ON storage.objects FOR EACH STATEMENT EXECUTE FUNCTION storage.protect_delete()"
+      },
+      {
+        "name": "update_objects_updated_at",
+        "table": "objects",
+        "schema": "storage",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER update_objects_updated_at BEFORE UPDATE ON storage.objects FOR EACH ROW EXECUTE FUNCTION storage.update_updated_at_column()"
+      }
+    ],
+    "constraints": [
+      {
+        "name": "checkout_requests_member_id_fkey",
+        "table": "checkout_requests",
+        "schema": "public",
+        "definition": "FOREIGN KEY (member_id) REFERENCES public.members(id)"
+      },
+      {
+        "name": "checkout_requests_pkey",
+        "table": "checkout_requests",
+        "schema": "public",
+        "definition": "PRIMARY KEY (request_id)"
+      },
+      {
+        "name": "checkout_requests_staff_id_fkey",
+        "table": "checkout_requests",
+        "schema": "public",
+        "definition": "FOREIGN KEY (staff_id) REFERENCES public.staff_profiles(id)"
+      },
+      {
+        "name": "checkout_requests_store_id_fkey",
+        "table": "checkout_requests",
+        "schema": "public",
+        "definition": "FOREIGN KEY (store_id) REFERENCES public.stores(id)"
+      },
+      {
+        "name": "encounter_award_fields_check",
+        "table": "point_transactions",
+        "schema": "public",
+        "definition": "CHECK ((((kind = 'encounter'::text) AND (encounter_business_date IS NOT NULL) AND (encounter_staff_name IS NOT NULL) AND (length(btrim(encounter_staff_name)) > 0) AND (staff_id IS NOT NULL) AND (store_id IS NULL) AND (visit_date IS NULL) AND (delta = 1)) OR ((kind <> 'encounter'::text) AND (encounter_business_date IS NULL) AND (encounter_staff_name IS NULL) AND (store_id IS NOT NULL))))"
+      },
+      {
+        "name": "point_transactions_delta_check",
+        "table": "point_transactions",
+        "schema": "public",
+        "definition": "CHECK ((delta <> 0))"
+      },
+      {
+        "name": "point_transactions_kind_check",
+        "table": "point_transactions",
+        "schema": "public",
+        "definition": "CHECK ((kind = ANY (ARRAY['earn'::text, 'redeem'::text, 'adjust'::text, 'visit'::text, 'encounter'::text])))"
+      },
+      {
+        "name": "point_transactions_member_id_fkey",
+        "table": "point_transactions",
+        "schema": "public",
+        "definition": "FOREIGN KEY (member_id) REFERENCES public.members(id)"
+      },
+      {
+        "name": "point_transactions_pkey",
+        "table": "point_transactions",
+        "schema": "public",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "point_transactions_staff_id_fkey",
+        "table": "point_transactions",
+        "schema": "public",
+        "definition": "FOREIGN KEY (staff_id) REFERENCES public.staff_profiles(id)"
+      },
+      {
+        "name": "point_transactions_store_id_fkey",
+        "table": "point_transactions",
+        "schema": "public",
+        "definition": "FOREIGN KEY (store_id) REFERENCES public.stores(id)"
+      },
+      {
+        "name": "visit_date_only_for_visit",
+        "table": "point_transactions",
+        "schema": "public",
+        "definition": "CHECK ((((kind = 'visit'::text) AND (visit_date IS NOT NULL) AND (delta > 0)) OR ((kind <> 'visit'::text) AND (visit_date IS NULL))))"
+      },
+      {
+        "name": "staff_encounter_public_name_length_check",
+        "table": "staff_profiles",
+        "schema": "public",
+        "definition": "CHECK (((encounter_public_name IS NULL) OR (((length(encounter_public_name) >= 1) AND (length(encounter_public_name) <= 24)) AND (encounter_public_name = btrim(encounter_public_name)))))"
+      },
+      {
+        "name": "staff_inactive_cannot_award_encounters",
+        "table": "staff_profiles",
+        "schema": "public",
+        "definition": "CHECK ((active OR (encounter_points_enabled IS FALSE)))"
+      },
+      {
+        "name": "staff_profiles_default_store_id_fkey",
+        "table": "staff_profiles",
+        "schema": "public",
+        "definition": "FOREIGN KEY (default_store_id) REFERENCES public.stores(id)"
+      },
+      {
+        "name": "staff_profiles_pkey",
+        "table": "staff_profiles",
+        "schema": "public",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "staff_profiles_retired_access_disabled",
+        "table": "staff_profiles",
+        "schema": "public",
+        "definition": "CHECK (((retired_at IS NULL) OR ((active IS FALSE) AND (encounter_points_enabled IS FALSE))))"
+      },
+      {
+        "name": "staff_profiles_role_check",
+        "table": "staff_profiles",
+        "schema": "public",
+        "definition": "CHECK ((role = ANY (ARRAY['staff'::text, 'store_admin'::text, 'super_admin'::text])))"
+      },
+      {
+        "name": "stores_pkey",
+        "table": "stores",
+        "schema": "public",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "buckets_lifecycle_configuration_pair_check",
+        "table": "buckets",
+        "schema": "storage",
+        "definition": "CHECK (((lifecycle_configuration IS NULL) = (lifecycle_configuration_generation IS NULL)))"
+      },
+      {
+        "name": "buckets_lifecycle_configuration_shape_check",
+        "table": "buckets",
+        "schema": "storage",
+        "definition": "CHECK (((lifecycle_configuration IS NULL) OR ((jsonb_typeof(lifecycle_configuration) = 'object'::text) AND (lifecycle_configuration ? 'rules'::text) AND\nCASE\n    WHEN (jsonb_typeof((lifecycle_configuration -> 'rules'::text)) = 'array'::text) THEN ((jsonb_array_length((lifecycle_configuration -> 'rules'::text)) >= 1) AND (jsonb_array_length((lifecycle_configuration -> 'rules'::text)) <= 1000))\n    ELSE false\nEND)))"
+      },
+      {
+        "name": "buckets_lifecycle_configuration_standard_only_check",
+        "table": "buckets",
+        "schema": "storage",
+        "definition": "CHECK (((type = 'STANDARD'::storage.buckettype) OR ((lifecycle_configuration IS NULL) AND (lifecycle_configuration_generation IS NULL))))"
+      },
+      {
+        "name": "buckets_pkey",
+        "table": "buckets",
+        "schema": "storage",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "buckets_versioning_standard_only_check",
+        "table": "buckets",
+        "schema": "storage",
+        "definition": "CHECK (((type = 'STANDARD'::storage.buckettype) OR (versioning_status = 'DISABLED'::text)))"
+      },
+      {
+        "name": "buckets_versioning_status_check",
+        "table": "buckets",
+        "schema": "storage",
+        "definition": "CHECK ((versioning_status = ANY (ARRAY['DISABLED'::text, 'ENABLED'::text, 'SUSPENDED'::text])))"
+      },
+      {
+        "name": "objects_bucketId_fkey",
+        "table": "objects",
+        "schema": "storage",
+        "definition": "FOREIGN KEY (bucket_id) REFERENCES storage.buckets(id)"
+      },
+      {
+        "name": "objects_pkey",
+        "table": "objects",
+        "schema": "storage",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "card_activation_admin_denials_pkey",
+        "table": "card_activation_admin_denials",
+        "schema": "private",
+        "definition": "PRIMARY KEY (staff_id)"
+      },
+      {
+        "name": "card_activation_admin_denials_staff_id_fkey",
+        "table": "card_activation_admin_denials",
+        "schema": "private",
+        "definition": "FOREIGN KEY (staff_id) REFERENCES public.staff_profiles(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "card_activation_grants_pkey",
+        "table": "card_activation_grants",
+        "schema": "private",
+        "definition": "PRIMARY KEY (staff_id, store_id)"
+      },
+      {
+        "name": "card_activation_grants_staff_id_fkey",
+        "table": "card_activation_grants",
+        "schema": "private",
+        "definition": "FOREIGN KEY (staff_id) REFERENCES public.staff_profiles(id)"
+      },
+      {
+        "name": "card_activation_grants_store_id_fkey",
+        "table": "card_activation_grants",
+        "schema": "private",
+        "definition": "FOREIGN KEY (store_id) REFERENCES public.stores(id)"
+      },
+      {
+        "name": "directory_point_grants_pkey",
+        "table": "directory_point_grants",
+        "schema": "private",
+        "definition": "PRIMARY KEY (staff_id)"
+      },
+      {
+        "name": "directory_point_grants_staff_id_fkey",
+        "table": "directory_point_grants",
+        "schema": "private",
+        "definition": "FOREIGN KEY (staff_id) REFERENCES public.staff_profiles(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "directory_point_grants_store_id_fkey",
+        "table": "directory_point_grants",
+        "schema": "private",
+        "definition": "FOREIGN KEY (store_id) REFERENCES public.stores(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "member_card_credentials_card_number_check",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "definition": "CHECK (((card_number >= 1) AND (card_number <= 999999)))"
+      },
+      {
+        "name": "member_card_credentials_card_number_key",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "definition": "UNIQUE (card_number)"
+      },
+      {
+        "name": "member_card_credentials_issued_store_id_fkey",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "definition": "FOREIGN KEY (issued_store_id) REFERENCES public.stores(id)"
+      },
+      {
+        "name": "member_card_credentials_member_id_fkey",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "definition": "FOREIGN KEY (member_id) REFERENCES public.members(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "member_card_credentials_pkey",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "member_card_credentials_prepared_store_id_fkey",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "definition": "FOREIGN KEY (prepared_store_id) REFERENCES public.stores(id) ON DELETE SET NULL"
+      },
+      {
+        "name": "member_card_credentials_replaced_by_fkey",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "definition": "FOREIGN KEY (replaced_by) REFERENCES private.member_card_credentials(id) ON DELETE SET NULL"
+      },
+      {
+        "name": "member_card_credentials_token_hash_key",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "definition": "UNIQUE (token_hash)"
+      },
+      {
+        "name": "valid_card_token_hash",
+        "table": "member_card_credentials",
+        "schema": "private",
+        "definition": "CHECK ((octet_length(token_hash) = 32))"
+      },
+      {
+        "name": "member_customer_notes_member_id_fkey",
+        "table": "member_customer_notes",
+        "schema": "private",
+        "definition": "FOREIGN KEY (member_id) REFERENCES public.members(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "member_customer_notes_note_check",
+        "table": "member_customer_notes",
+        "schema": "private",
+        "definition": "CHECK ((((char_length(note) >= 1) AND (char_length(note) <= 60)) AND (note !~ '[[:cntrl:]]'::text)))"
+      },
+      {
+        "name": "member_customer_notes_pkey",
+        "table": "member_customer_notes",
+        "schema": "private",
+        "definition": "PRIMARY KEY (member_id)"
+      },
+      {
+        "name": "staff_onboarding_pkey",
+        "table": "staff_onboarding",
+        "schema": "private",
+        "definition": "PRIMARY KEY (staff_id)"
+      },
+      {
+        "name": "staff_onboarding_staff_id_fkey",
+        "table": "staff_onboarding",
+        "schema": "private",
+        "definition": "FOREIGN KEY (staff_id) REFERENCES public.staff_profiles(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "store_links_kind_check",
+        "table": "store_links",
+        "schema": "private",
+        "definition": "CHECK ((kind = ANY (ARRAY['website'::text, 'instagram'::text, 'line'::text, 'x'::text, 'tiktok'::text, 'youtube'::text, 'reservation'::text, 'other'::text])))"
+      },
+      {
+        "name": "store_links_label_check",
+        "table": "store_links",
+        "schema": "private",
+        "definition": "CHECK ((((char_length(label) >= 1) AND (char_length(label) <= 24)) AND (btrim(label) = label)))"
+      },
+      {
+        "name": "store_links_pkey",
+        "table": "store_links",
+        "schema": "private",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "store_links_sort_order_check",
+        "table": "store_links",
+        "schema": "private",
+        "definition": "CHECK (((sort_order >= 1) AND (sort_order <= 5)))"
+      },
+      {
+        "name": "store_links_store_id_fkey",
+        "table": "store_links",
+        "schema": "private",
+        "definition": "FOREIGN KEY (store_id) REFERENCES public.stores(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "store_links_store_id_sort_order_key",
+        "table": "store_links",
+        "schema": "private",
+        "definition": "UNIQUE (store_id, sort_order)"
+      },
+      {
+        "name": "store_links_url_check",
+        "table": "store_links",
+        "schema": "private",
+        "definition": "CHECK ((((char_length(url) >= 9) AND (char_length(url) <= 2048)) AND (url ~~ 'https://%'::text)))"
+      },
+      {
+        "name": "store_profiles_address_check",
+        "table": "store_profiles",
+        "schema": "private",
+        "definition": "CHECK ((char_length(address) <= 500))"
+      },
+      {
+        "name": "store_profiles_business_hours_check",
+        "table": "store_profiles",
+        "schema": "private",
+        "definition": "CHECK ((char_length(business_hours) <= 300))"
+      },
+      {
+        "name": "store_profiles_closed_days_check",
+        "table": "store_profiles",
+        "schema": "private",
+        "definition": "CHECK ((char_length(closed_days) <= 240))"
+      },
+      {
+        "name": "store_profiles_description_check",
+        "table": "store_profiles",
+        "schema": "private",
+        "definition": "CHECK ((char_length(description) <= 1000))"
+      },
+      {
+        "name": "store_profiles_phone_check",
+        "table": "store_profiles",
+        "schema": "private",
+        "definition": "CHECK ((char_length(phone) <= 80))"
+      },
+      {
+        "name": "store_profiles_pkey",
+        "table": "store_profiles",
+        "schema": "private",
+        "definition": "PRIMARY KEY (store_id)"
+      },
+      {
+        "name": "store_profiles_store_id_fkey",
+        "table": "store_profiles",
+        "schema": "private",
+        "definition": "FOREIGN KEY (store_id) REFERENCES public.stores(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "store_upcoming_events_check",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "definition": "CHECK (((NOT published) OR ((event_name <> ''::text) AND (event_date IS NOT NULL) AND (venue_name <> ''::text) AND (venue_address <> ''::text))))"
+      },
+      {
+        "name": "store_upcoming_events_check1",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "definition": "CHECK (((poster_path IS NULL) OR (poster_path ~ (('^'::text || (store_id)::text) || '/[0-9a-f-]{36}[.](jpg|png|webp)$'::text))))"
+      },
+      {
+        "name": "store_upcoming_events_event_description_check",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "definition": "CHECK ((char_length(event_description) <= 1500))"
+      },
+      {
+        "name": "store_upcoming_events_event_hours_check",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "definition": "CHECK ((char_length(event_hours) <= 100))"
+      },
+      {
+        "name": "store_upcoming_events_event_name_check",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "definition": "CHECK ((char_length(event_name) <= 180))"
+      },
+      {
+        "name": "store_upcoming_events_pkey",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "definition": "PRIMARY KEY (store_id)"
+      },
+      {
+        "name": "store_upcoming_events_store_id_fkey",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "definition": "FOREIGN KEY (store_id) REFERENCES public.stores(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "store_upcoming_events_venue_address_check",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "definition": "CHECK ((char_length(venue_address) <= 500))"
+      },
+      {
+        "name": "store_upcoming_events_venue_name_check",
+        "table": "store_upcoming_events",
+        "schema": "private",
+        "definition": "CHECK ((char_length(venue_name) <= 180))"
+      }
+    ],
+    "default_acl": [
+      {
+        "oid": "16495",
+        "defaclacl": [
+          "postgres=rwU/supabase_admin",
+          "anon=rwU/supabase_admin",
+          "authenticated=rwU/supabase_admin",
+          "service_role=rwU/supabase_admin"
+        ],
+        "defaclrole": "10",
+        "defaclobjtype": "S",
+        "defaclnamespace": "2200"
+      },
+      {
+        "oid": "16496",
+        "defaclacl": [
+          "postgres=arwdDxtm/supabase_admin",
+          "anon=arwdDxtm/supabase_admin",
+          "authenticated=arwdDxtm/supabase_admin",
+          "service_role=arwdDxtm/supabase_admin"
+        ],
+        "defaclrole": "10",
+        "defaclobjtype": "r",
+        "defaclnamespace": "2200"
+      },
+      {
+        "oid": "16497",
+        "defaclacl": [
+          "postgres=X/supabase_admin",
+          "anon=X/supabase_admin",
+          "authenticated=X/supabase_admin",
+          "service_role=X/supabase_admin"
+        ],
+        "defaclrole": "10",
+        "defaclobjtype": "f",
+        "defaclnamespace": "2200"
+      },
+      {
+        "oid": "16548",
+        "defaclacl": [
+          "postgres=arwdDxtm/postgres",
+          "anon=arwdDxtm/postgres",
+          "authenticated=arwdDxtm/postgres",
+          "service_role=arwdDxtm/postgres"
+        ],
+        "defaclrole": "16388",
+        "defaclobjtype": "r",
+        "defaclnamespace": "16546"
+      },
+      {
+        "oid": "16549",
+        "defaclacl": [
+          "postgres=X/postgres",
+          "anon=X/postgres",
+          "authenticated=X/postgres",
+          "service_role=X/postgres"
+        ],
+        "defaclrole": "16388",
+        "defaclobjtype": "f",
+        "defaclnamespace": "16546"
+      },
+      {
+        "oid": "16550",
+        "defaclacl": [
+          "postgres=rwU/postgres",
+          "anon=rwU/postgres",
+          "authenticated=rwU/postgres",
+          "service_role=rwU/postgres"
+        ],
+        "defaclrole": "16388",
+        "defaclobjtype": "S",
+        "defaclnamespace": "16546"
+      },
+      {
+        "oid": "16556",
+        "defaclacl": [
+          "postgres=arwdDxtm/supabase_auth_admin",
+          "dashboard_user=arwdDxtm/supabase_auth_admin"
+        ],
+        "defaclrole": "16545",
+        "defaclobjtype": "r",
+        "defaclnamespace": "16498"
+      },
+      {
+        "oid": "16557",
+        "defaclacl": [
+          "postgres=rwU/supabase_auth_admin",
+          "dashboard_user=rwU/supabase_auth_admin"
+        ],
+        "defaclrole": "16545",
+        "defaclobjtype": "S",
+        "defaclnamespace": "16498"
+      },
+      {
+        "oid": "16558",
+        "defaclacl": [
+          "postgres=X/supabase_auth_admin",
+          "dashboard_user=X/supabase_auth_admin"
+        ],
+        "defaclrole": "16545",
+        "defaclobjtype": "f",
+        "defaclnamespace": "16498"
+      },
+      {
+        "oid": "16571",
+        "defaclacl": [
+          "postgres=rwU/supabase_admin",
+          "anon=rwU/supabase_admin",
+          "authenticated=rwU/supabase_admin",
+          "service_role=rwU/supabase_admin"
+        ],
+        "defaclrole": "10",
+        "defaclobjtype": "S",
+        "defaclnamespace": "16567"
+      },
+      {
+        "oid": "16569",
+        "defaclacl": [
+          "postgres=arwdDxtm/supabase_admin",
+          "anon=arwdDxtm/supabase_admin",
+          "authenticated=arwdDxtm/supabase_admin",
+          "service_role=arwdDxtm/supabase_admin"
+        ],
+        "defaclrole": "10",
+        "defaclobjtype": "r",
+        "defaclnamespace": "16567"
+      },
+      {
+        "oid": "16570",
+        "defaclacl": [
+          "postgres=X/supabase_admin",
+          "anon=X/supabase_admin",
+          "authenticated=X/supabase_admin",
+          "service_role=X/supabase_admin"
+        ],
+        "defaclrole": "10",
+        "defaclobjtype": "f",
+        "defaclnamespace": "16567"
+      },
+      {
+        "oid": "16634",
+        "defaclacl": [
+          "postgres=a*r*w*d*D*x*t*m*/supabase_admin"
+        ],
+        "defaclrole": "10",
+        "defaclobjtype": "r",
+        "defaclnamespace": "16392"
+      },
+      {
+        "oid": "16635",
+        "defaclacl": [
+          "postgres=X*/supabase_admin"
+        ],
+        "defaclrole": "10",
+        "defaclobjtype": "f",
+        "defaclnamespace": "16392"
+      },
+      {
+        "oid": "16636",
+        "defaclacl": [
+          "postgres=r*w*U*/supabase_admin"
+        ],
+        "defaclrole": "10",
+        "defaclobjtype": "S",
+        "defaclnamespace": "16392"
+      },
+      {
+        "oid": "16589",
+        "defaclacl": [
+          "postgres=arwdDxtm/supabase_admin",
+          "anon=arwdDxtm/supabase_admin",
+          "authenticated=arwdDxtm/supabase_admin",
+          "service_role=arwdDxtm/supabase_admin"
+        ],
+        "defaclrole": "10",
+        "defaclobjtype": "r",
+        "defaclnamespace": "16578"
+      },
+      {
+        "oid": "16590",
+        "defaclacl": [
+          "postgres=X/supabase_admin",
+          "anon=X/supabase_admin",
+          "authenticated=X/supabase_admin",
+          "service_role=X/supabase_admin"
+        ],
+        "defaclrole": "10",
+        "defaclobjtype": "f",
+        "defaclnamespace": "16578"
+      },
+      {
+        "oid": "16591",
+        "defaclacl": [
+          "postgres=rwU/supabase_admin",
+          "anon=rwU/supabase_admin",
+          "authenticated=rwU/supabase_admin",
+          "service_role=rwU/supabase_admin"
+        ],
+        "defaclrole": "10",
+        "defaclobjtype": "S",
+        "defaclnamespace": "16578"
+      },
+      {
+        "oid": "16492",
+        "defaclacl": [
+          "postgres=arwdDxtm/postgres",
+          "anon=Dxtm/postgres",
+          "authenticated=Dxtm/postgres",
+          "service_role=Dxtm/postgres"
+        ],
+        "defaclrole": "16388",
+        "defaclobjtype": "r",
+        "defaclnamespace": "2200"
+      },
+      {
+        "oid": "16494",
+        "defaclacl": [
+          "postgres=rwU/postgres"
+        ],
+        "defaclrole": "16388",
+        "defaclobjtype": "S",
+        "defaclnamespace": "2200"
+      },
+      {
+        "oid": "16493",
+        "defaclacl": [
+          "postgres=X/postgres"
+        ],
+        "defaclrole": "16388",
+        "defaclobjtype": "f",
+        "defaclnamespace": "2200"
+      },
+      {
+        "oid": "16561",
+        "defaclacl": [
+          "postgres=rwU/supabase_admin",
+          "dashboard_user=rwU/supabase_admin"
+        ],
+        "defaclrole": "10",
+        "defaclobjtype": "S",
+        "defaclnamespace": "16559"
+      },
+      {
+        "oid": "16562",
+        "defaclacl": [
+          "postgres=X/supabase_admin",
+          "dashboard_user=X/supabase_admin"
+        ],
+        "defaclrole": "10",
+        "defaclobjtype": "f",
+        "defaclnamespace": "16559"
+      },
+      {
+        "oid": "16560",
+        "defaclacl": [
+          "postgres=a*r*wdDxtm/supabase_admin",
+          "dashboard_user=arwdDxtm/supabase_admin"
+        ],
+        "defaclrole": "10",
+        "defaclobjtype": "r",
+        "defaclnamespace": "16559"
+      }
+    ]
+  }
+}
