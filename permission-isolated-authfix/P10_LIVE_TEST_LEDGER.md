@@ -434,3 +434,7 @@
 ## PORT1130 カード操作ガード
 - 専用require_permission(text), require_card_management(uuid,text)実装。カード照会の個別権限、管理操作の店舗・個別権限、完全削除super_admin限定、操作名検証。ownerのみ。
 - 実SQL未認証照会42501、未認証削除42501、不正操作22023の3件PASS。既存RPC本体接続・実JWT正例未完了。本番変更なし。
+
+
+## PORT1130 店舗プロフィール保存RPC
+- 専用save_store_profile(uuid,jsonb)実装、store.manageと店舗scope必須、既存profile項目upsert、JSON object検証、ownerのみ。実SQL未認証42501かつ書込0件PASS。既存本番RPC未変更。実JWT正例、一般スタッフへの店舗管理許可時のscope仕様確認、公開入口未完了。
