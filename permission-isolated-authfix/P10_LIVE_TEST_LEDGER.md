@@ -364,3 +364,8 @@
 ## PORT1130 旧遭遇権限同期
 - 本番private.set_staff_work_permission_v1 / staff_work_permission_scopeを読み取り。遭遇はprofile flag、カード登録はstaff activation許可またはadmin denial、旧scopeは単一店舗。
 - 専用set_permissionにpoint.encounter.award→encounter_points_enabled同一トランザクション更新追加。定義確認sync_present=true。実行済み・未検証（実JWT）。逆方向同期・カード登録・旧scope移植は未完了。本番変更なし。
+
+
+## PORT1130 旧カード登録権限構造
+- 本番set_card_activation_permission_v3定義とprivate.card_activation_grants/card_activation_admin_denials列を読み取り。一般staffは店舗別grant、管理者はdenial方式。
+- 専用schemaに同名2テーブルを作成、RLS=true・ACL postgresのみ確認。FKは専用profile/storeへの参照として仮設定、完全な本番制約照合・同期RPC・実JWTは未完了。本番変更なし。
