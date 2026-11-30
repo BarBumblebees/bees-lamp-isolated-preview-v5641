@@ -316,3 +316,8 @@
 - 実行済み：bees_port_trial_1130.is_current_staff() / can_upload_poster(text) 作成、外部実行権限なし。既存の実auth.sessions・JST8時guardを利用し専用単一profileを参照。
 - 検証済み：SQL未認証コンテキストで unauth_staff=false, invalid_path=false, unauth_upload=false。3件拒否確認。
 - 未検証：実JWTの許可・対象外店舗・解除後拒否、実Storage policy、set_managed_storeの専用guardへの統一。旧Edge Functionは停止済み資源のみ。 本番変更なし。
+
+
+## 専用隔離RPCの単一profile認証統一
+- set_managed_store の旧public.is_shop_staff参照を専用is_current_staffへ変更。カタログで新guard=true、ACL postgresのみを確認。
+- SQL未認証付与拒否試験を実行。実JWT・Storageは未検証。本番変更なし。
