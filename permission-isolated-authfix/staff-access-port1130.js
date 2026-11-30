@@ -8,6 +8,7 @@ async function accessRequest(path,body,authenticated){
  const response=await fetch(accessOrigin+path,{method:'POST',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json',apikey:accessKey,...(authenticated?{Authorization:'Bearer '+accessToken}:{})},body:JSON.stringify(body)});
  const data=await response.json();
  if(!response.ok)throw Object.assign(Error('HTTP '+response.status),{code:data?.code});
+ if(path==='/rest/v1/rpc/'+Port1130RPC.name('bees_p10_trial_staff_access_editor_list_v1'))accessEl('nav-poster').hidden=!['super_admin','store_admin'].includes(data.actor_role);
  return data;
 }
 function accessAuthControls(){accessEl('access-login-submit').disabled=accessAuthBusy||!!accessToken;accessEl('access-logout').disabled=accessAuthBusy||!accessToken||staffAccessUI.isBusy();}
