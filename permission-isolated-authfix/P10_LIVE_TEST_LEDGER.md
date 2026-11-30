@@ -385,3 +385,8 @@
 - 本番card_activation_is_allowed定義を読取。専用seed_legacy_permissions()実装、active/nonretired staff/store_adminの遭遇flag・カードgrant/denialを新2キーへ初期化、既存override上書き禁止、ownerのみ。
 - 専用合成3名で実SQL rollback試験PASS：初回5件、再実行0件、既存false維持、管理者許可/拒否、enabled総数3。合成データはrollback。本番変更なし。
 - super_adminの旧個別拒否と新全権限の整合、他9キー初期化、既存公開RPC接続、実JWT未完了。
+
+
+## PORT1130 残権限の既存入口調査
+- 本番RPC一覧を読取。staff_member_by_cardは当営業日staff認証、save_registered_card_note_v1はregistered_card_store_scopeによる店舗制限、来店・会計のカード版はprivate checked関数へ委譲することを定義で確認。
+- 残9キーの一律初期化は保留。次にprivate checked関数とregistered_card_store_scopeを照合し、既存許可範囲を維持する初期値を決定。営業ランプ変更対象外。本番変更なし。
