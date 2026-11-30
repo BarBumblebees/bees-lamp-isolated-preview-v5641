@@ -552,3 +552,7 @@
 
 ## 本番個別権限RPC草案隔離実行
 - 本番草案3関数を専用schema一時名へ変換、実SQL生成。anon setter不可/authenticated setter可/内部delegate不可、未認証新旧setter42501、不正入力22023 PASS。ROLLBACK済。実JWT正例・旧公開RPC接続未完了。本番変更なし。
+
+
+## 旧スタッフ権限RPC統合草案
+- private.set_staff_work_permission_v1を新legacy adapterへ委譲、public wrapper/署名/既存ACL維持。sql/production-port-legacy-work-permission-DRAFT.sql (f85ab53d1a5d50bb859d8478c7d7303437e139be)。旧super対象変更は新仕様により拒否。直接card activation RPC等の別経路は未統合。未適用・未検証。
