@@ -608,3 +608,7 @@
 
 ## カードメモ書込移植草案
 - save_registered_card_note_v1をcard.memo.writeと発行店舗scopeの共通guardへ変更、60文字/空欄削除/会員単位保存維持。sql/production-port-card-memo-write-DRAFT.sql (02d8bfd00905eb3aca17612c54b45f41c120afba)、rollback (0aaed7e89a3c2c7b698ea8d97f6c6fd2b0226337)。無効店舗はsuperも操作不可となる差、競合時guard再確認・読取経路・隔離実行未完。本番変更なし。
+
+
+## カード一覧・メモ閲覧移植草案
+- private.list_registered_cards_v2にcard.read、発行店舗scope、card.memo.readなしならcustomer_note=nullを追加。sql/production-port-card-list-memo-read-DRAFT.sql (eb370330e7fec63511091e28c95dbd956be3ba2a)、rollback (914770fb8175115999681e103cd0172a1f32c824)。一般staffも担当店舗一覧許可、無効/発行店舗NULLカードはsuper含め除外となる仕様差は要確認。旧public list v1経路未対応、UI null処理未検証。本番変更なし。
