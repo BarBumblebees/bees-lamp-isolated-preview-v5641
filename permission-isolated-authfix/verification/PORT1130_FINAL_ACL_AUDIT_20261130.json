@@ -1,0 +1,13 @@
+{
+  "project": "sjwitcwhjtznextxswbm",
+  "scope": "Port schema and its HTTP wrappers, after own-probe retirement; not a whole-project security certification.",
+  "audit": {
+    "android_profiles": 3,
+    "active_work_queries": 0,
+    "nonempty_search_path": [],
+    "work_probes_executable": 0,
+    "anon_port_rpc_executable": 0,
+    "port_tables_direct_auth_dml": [],
+    "android_synthetic_auth_users": 0
+  }
+}
