@@ -267,3 +267,9 @@
 - 検証済み（読取）：対象5テーブルの制約29件を取得。private.store_upcoming_events の store_upcoming_events_check1 は poster_path IS NULL OR poster_path ~ ('^' || store_id::text || '/[0-9a-f-]{36}[.](jpg|png|webp)$') を強制する。
 - 前項のイベントRPC本文に店舗prefix検査がないという所見は正しいが、DB全体では既存CHECK制約が店舗不一致を拒否する。既存制約を維持し、重複する制約の追加は不要。アップロード時の店舗別認可は引き続き実装対象。
 - 本番変更なし。実装・隔離試験は未着手。
+
+
+## 2026-11-30 ポスター認可移植SQL初稿・復旧断片
+- 実行済み・未検証：sql/production-port-poster-upload-DRAFT.sql 保存（52fa36ce8bd11dd825fa157750ed63c3a8fcc056）。単一profile・営業日認証・明示grant・有効店舗を条件とするINSERT認可案。一般スタッフ拒否。UPDATE/DELETE追加なし。
+- 実行済み・未検証：sql/production-port-poster-upload-rollback-DRAFT.sql 保存（13e827e6218b9f1f2b3962905aac064a8666eb9a）。元のINSERT policy条件を復元し新helperを削除する断片。完全復旧ZIPではない。
+- 未着手：本番形状の隔離構造とprivate.bees_store_management_grantsの準備、実Storage試験、復旧試験。両SQLとも未適用。本番変更なし。
