@@ -1,0 +1,571 @@
+{
+  "project": "sjwitcwhjtznextxswbm",
+  "run": "p32-20261130",
+  "evidence": {
+    "final": {
+      "passed": true,
+      "mismatches": 0,
+      "applied_modules": 32,
+      "validation_scope": "creation-time integration and operational rollback; baseline key helper was NULL stub",
+      "production_writes": false,
+      "new_triggers_removed": 4,
+      "new_functions_removed": 39,
+      "changed_function_names": 71,
+      "poster_policy_restored": true,
+      "empty_shadow_business_tables": true,
+      "real_auth_or_business_retests": false,
+      "rollback_retains_configuration_tables": true,
+      "original_function_definitions_and_acl_checked": 44
+    },
+    "apply-0": {
+      "module": "production-port-management-grants-DRAFT.sql",
+      "passed": true
+    },
+    "apply-1": {
+      "module": "production-port-store-management-guard-DRAFT.sql",
+      "passed": true
+    },
+    "apply-2": {
+      "module": "production-port-initial-managed-stores-DRAFT.sql",
+      "passed": true
+    },
+    "apply-3": {
+      "module": "production-port-operation-guards-DRAFT.sql",
+      "passed": true
+    },
+    "apply-4": {
+      "module": "production-port-individual-permission-rpc-DRAFT.sql",
+      "passed": true
+    },
+    "apply-5": {
+      "module": "production-port-managed-store-rpc-DRAFT.sql",
+      "passed": true
+    },
+    "apply-6": {
+      "module": "production-port-staff-editors-DRAFT.sql",
+      "passed": true
+    },
+    "apply-7": {
+      "module": "production-port-card-mutation-locks-DRAFT.sql",
+      "passed": true
+    },
+    "apply-8": {
+      "module": "production-port-card-management-DRAFT.sql",
+      "passed": true
+    },
+    "apply-9": {
+      "module": "production-port-card-issuance-DRAFT.sql",
+      "passed": true
+    },
+    "cleanup": {
+      "own_shadow_schemas_removed": 3,
+      "existing_display_data_untouched": true
+    },
+    "apply-10": {
+      "module": "production-port-visit-checkout-DRAFT.sql",
+      "passed": true
+    },
+    "apply-11": {
+      "module": "production-port-encounter-DRAFT.sql",
+      "passed": true
+    },
+    "apply-12": {
+      "module": "production-port-card-read-DRAFT.sql",
+      "passed": true
+    },
+    "apply-13": {
+      "module": "production-port-card-list-v1-DRAFT.sql",
+      "passed": true
+    },
+    "apply-14": {
+      "module": "production-port-card-list-memo-read-DRAFT.sql",
+      "passed": true
+    },
+    "apply-15": {
+      "module": "production-port-card-activity-v1-DRAFT.sql",
+      "passed": true
+    },
+    "apply-16": {
+      "module": "production-port-card-activity-DRAFT.sql",
+      "passed": true
+    },
+    "apply-17": {
+      "module": "production-port-card-memo-write-DRAFT.sql",
+      "passed": true
+    },
+    "apply-18": {
+      "module": "production-port-card-qr-read-DRAFT.sql",
+      "passed": true
+    },
+    "apply-19": {
+      "module": "production-port-directory-points-DRAFT.sql",
+      "passed": true
+    },
+    "apply-20": {
+      "module": "production-port-legacy-work-permission-DRAFT.sql",
+      "passed": true
+    },
+    "apply-21": {
+      "module": "production-port-legacy-card-activation-DRAFT.sql",
+      "passed": true
+    },
+    "apply-22": {
+      "module": "production-port-legacy-encounter-permission-DRAFT.sql",
+      "passed": true
+    },
+    "apply-23": {
+      "module": "production-port-legacy-permission-lists-DRAFT.sql",
+      "passed": true
+    },
+    "apply-24": {
+      "module": "production-port-staff-access-legacy-guard-DRAFT.sql",
+      "passed": true
+    },
+    "apply-25": {
+      "module": "production-port-store-rpcs-DRAFT.sql",
+      "passed": true
+    },
+    "apply-26": {
+      "module": "production-port-store-editor-DRAFT.sql",
+      "passed": true
+    },
+    "apply-27": {
+      "module": "production-port-poster-upload-DRAFT.sql",
+      "passed": true
+    },
+    "apply-28": {
+      "module": "production-port-poster-editor-DRAFT.sql",
+      "passed": true
+    },
+    "apply-29": {
+      "module": "production-port-initial-individual-permissions-DRAFT.sql",
+      "passed": true
+    },
+    "apply-30": {
+      "module": "production-port-grant-lifecycle-DRAFT.sql",
+      "passed": true
+    },
+    "apply-31": {
+      "module": "production-port-individual-lifecycle-DRAFT.sql",
+      "passed": true
+    },
+    "baseline": {
+      "policy": "((bucket_id = 'store-event-posters'::text) AND (name ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}[.](jpg|png|webp)$'::text) AND bees_p32_public.can_manage_store_directory())",
+      "functions": [
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_card_id uuid, p_card_token text",
+          "hash": "7ec4540d8aaa68eaac23fe301a7e9e96",
+          "name": "reissue_card_with_qr_v1",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_card_token text",
+          "hash": "f7ddb2b4c0bee201238b559873490747",
+          "name": "staff_prepared_card_status",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres}",
+          "args": "",
+          "hash": "1e72f267738b0ec1e6046cbf9b787f17",
+          "name": "card_qr_key_v1",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres}",
+          "args": "p_member_id uuid, p_card_token text",
+          "hash": "7d7edc11f85585c9fc159b424bc96e22",
+          "name": "require_current_point_card",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres}",
+          "args": "p_card_id uuid, p_member_id uuid",
+          "hash": "378a6647b409396f6f768c0be63adf75",
+          "name": "require_directory_point_card",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "",
+          "hash": "86a790c30aa386ca10cc3fea936d31d0",
+          "name": "staff_directory_points_access_v1",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_staff_id uuid, p_active boolean, p_role text, p_store_id uuid, p_directory_points_allowed boolean",
+          "hash": "0e0e409d8ccee15fe6ab3bf89f5e9552",
+          "name": "admin_update_staff_access_v2",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_card_token text, p_display_name text, p_store_id uuid",
+          "hash": "703a3a1a5a33bb415865498bd0b91990",
+          "name": "activate_card_with_qr_v1",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres}",
+          "args": "",
+          "hash": "ec3e1fc3c86add3b720b3ad58c347d02",
+          "name": "allowed_card_activation_stores",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres}",
+          "args": "",
+          "hash": "cfa1f95d6570f82a63875ec4bdfd828c",
+          "name": "staff_for_card_activation_management",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres}",
+          "args": "",
+          "hash": "be021d068c8bd38d9fbae07bf89d8368",
+          "name": "staff_work_permission_scope",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres}",
+          "args": "",
+          "hash": "89125770123e2dee74fe347a719d264a",
+          "name": "is_staff_business_session_current",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_card_id uuid, p_action text, p_store_id uuid, p_request_id uuid, p_total_yen integer, p_redeem_points integer",
+          "hash": "0c7f9b2803befb4bd7d67bfb78a95e48",
+          "name": "manage_card_directory_points_v1",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_card_id uuid, p_action text, p_value text",
+          "hash": "a56ebde2829b9a2a12cb11127a6f4cdf",
+          "name": "manage_registered_card_v1",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres}",
+          "args": "p_request_id uuid, p_member_id uuid, p_store_id uuid, p_total_yen integer, p_redeem_points integer, p_card_token text, p_directory_card_id uuid",
+          "hash": "14ae4024acd22d8ab7ac29860c5f8854",
+          "name": "process_checkout_once_checked_v2",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres}",
+          "args": "p_card_id uuid, p_card_token text",
+          "hash": "b019fbe467e66f9834fc3b9ce2badfef",
+          "name": "store_card_qr_token_v1",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "",
+          "hash": "5fb286d235a6f953a75dc2fb6d5670bd",
+          "name": "is_shop_staff",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_card_id uuid",
+          "hash": "8eb64bb3f67bd7f049667bed6a4dfb73",
+          "name": "registered_card_activity_v2",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres}",
+          "args": "p_card_token text, p_directory_card_id uuid",
+          "hash": "eb2efd9c8885afcb3bcc3a0fffeeba99",
+          "name": "award_encounter_point_checked_v2",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres}",
+          "args": "p_member_id uuid, p_store_id uuid, p_card_token text, p_directory_card_id uuid",
+          "hash": "28f42ced24ffadbcae3374d105340f88",
+          "name": "award_visit_point_checked_v2",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres}",
+          "args": "p_staff_id uuid, p_role text, p_store_id uuid",
+          "hash": "ee0f4e42803e915883b57c9423ac4cd5",
+          "name": "card_activation_is_allowed",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_query text, p_kind text, p_offset integer, p_status text",
+          "hash": "4daf2c6c0811e5b02711a1d9b3e73427",
+          "name": "list_registered_cards_v2",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "",
+          "hash": "469816d7ce1744f438ba043323e0ab7e",
+          "name": "list_staff_work_permissions_v1",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_card_id uuid, p_card_token text",
+          "hash": "1c02fad95a57aafc5f7c64f7e7019581",
+          "name": "registered_card_qr_v1",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres}",
+          "args": "",
+          "hash": "f1842ed148f10733f71d2d88d2588b11",
+          "name": "registered_card_store_scope",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres}",
+          "args": "p_store_id uuid, p_links jsonb",
+          "hash": "8cd14e287f3cc949422a70c9fddd540b",
+          "name": "replace_store_links_v540",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_staff_id uuid, p_permission text, p_enabled boolean",
+          "hash": "62bdbaf8b2a5e47b119ca624fa816329",
+          "name": "set_staff_work_permission_v1",
+          "schema": "bees_p32_private"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_card_token text, p_display_name text, p_store_id uuid",
+          "hash": "511451bf38f46cb54a03c6b0d21064ba",
+          "name": "activate_prepared_card_v3",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_store_id uuid, p_profile jsonb",
+          "hash": "1b882822f80a9d521d94e40d5b312c9c",
+          "name": "admin_save_store_profile",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_store_id uuid, p_event jsonb",
+          "hash": "cc498d44af05dc55626370c412e18319",
+          "name": "admin_save_store_upcoming_event",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_store_id uuid, p_name text, p_links jsonb",
+          "hash": "f0c3a9494dff2fa79305ab01360a0333",
+          "name": "admin_store_update_details_v540",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_card_id uuid, p_note text",
+          "hash": "4dce4751fa81374f433e7039b1353072",
+          "name": "save_registered_card_note_v1",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_staff_id uuid, p_active boolean, p_role text, p_store_id uuid",
+          "hash": "598529f94ac4aa2fb8013303fce1c6d4",
+          "name": "admin_update_staff_access",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "",
+          "hash": "2bfbc4866774d76f0e703d46e32b5f7c",
+          "name": "can_manage_store_directory",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres}",
+          "args": "p_card_token text",
+          "hash": "e59bfe2ba4403f5c69285c5ca338f221",
+          "name": "customer_card_snapshot",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_query text, p_kind text, p_offset integer",
+          "hash": "1f1f4f47bc6d19a7cee88e59f1dd7f8a",
+          "name": "list_registered_cards_v1",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_store_id uuid, p_visit_points integer, p_active boolean",
+          "hash": "b718a6fff47f1f08e3444b7183e43e1e",
+          "name": "manage_store_settings",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_staff_id uuid, p_store_id uuid, p_enabled boolean",
+          "hash": "0e74081e42632a756731222134faa35d",
+          "name": "set_card_activation_permission_v3",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_card_token text",
+          "hash": "9b4727d1913e48ee62c76110129c8077",
+          "name": "staff_member_by_card",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_count integer, p_reserved_number integer",
+          "hash": "ebc552bc676f079556e3890caa33a210",
+          "name": "prepare_member_cards_v3",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_card_id uuid",
+          "hash": "fe972288c9df5538a4e061f720904c78",
+          "name": "registered_card_activity_v1",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_staff_id uuid, p_enabled boolean",
+          "hash": "4a310fef98d24c58e497046cb0521fc1",
+          "name": "set_staff_encounter_permission",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "p_card_token text",
+          "hash": "fcf3640e748d9f1682bb9ce717e7c685",
+          "name": "staff_card_details_v3",
+          "schema": "bees_p32_public"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "args": "",
+          "hash": "71457c9f6f0131b97ff67b1ed8aa3a16",
+          "name": "staff_card_stock_stores",
+          "schema": "bees_p32_public"
+        }
+      ]
+    },
+    "applied-audit": {
+      "applied_modules": 32,
+      "new_function_count": 39,
+      "new_anon_executable": 0,
+      "new_table_direct_dml": 0
+    },
+    "baseline-ddl-0": {
+      "passed": true
+    },
+    "baseline-ddl-1": {
+      "passed": true
+    },
+    "baseline-ddl-2": {
+      "passed": true
+    },
+    "baseline-ddl-3": {
+      "passed": true
+    },
+    "baseline-ddl-4": {
+      "passed": true
+    },
+    "baseline-ddl-5": {
+      "passed": true
+    },
+    "baseline-one-9": {
+      "passed": true
+    },
+    "baseline-one-10": {
+      "passed": true
+    },
+    "restore-batch-0": {
+      "passed": true
+    },
+    "restore-batch-3": {
+      "passed": true
+    },
+    "restore-batch-6": {
+      "passed": true
+    },
+    "restore-batch-9": {
+      "passed": true
+    },
+    "restore-batch-12": {
+      "passed": true
+    },
+    "restore-batch-15": {
+      "passed": true
+    },
+    "restore-batch-18": {
+      "passed": true
+    },
+    "restore-batch-21": {
+      "passed": true
+    },
+    "restore-batch-24": {
+      "passed": true
+    },
+    "restore-batch-27": {
+      "passed": true
+    },
+    "restore-batch-30": {
+      "passed": true
+    },
+    "baseline-batch-11": {
+      "passed": true
+    },
+    "baseline-batch-15": {
+      "passed": true
+    },
+    "baseline-batch-19": {
+      "passed": true
+    },
+    "baseline-batch-23": {
+      "passed": true
+    },
+    "baseline-batch-27": {
+      "passed": true
+    },
+    "baseline-batch-31": {
+      "passed": true
+    },
+    "baseline-batch-35": {
+      "passed": true
+    },
+    "baseline-batch-39": {
+      "passed": true
+    },
+    "rollback-triggers": {
+      "passed": true,
+      "removed": 4
+    },
+    "baseline-functions-0": {
+      "passed": true
+    },
+    "baseline-functions-3": {
+      "passed": true
+    },
+    "baseline-functions-6": {
+      "passed": true
+    },
+    "rollback-new-objects": {
+      "new_triggers_removed": 4,
+      "new_functions_removed": 39,
+      "configuration_tables_retained": 3
+    }
+  }
+}
