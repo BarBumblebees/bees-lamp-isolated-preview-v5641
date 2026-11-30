@@ -1,0 +1,94 @@
+{
+  "schema": {
+    "acl": [
+      "postgres=UC/postgres"
+    ],
+    "name": "bees_port_trial_1130",
+    "owner": "postgres"
+  },
+  "indexes": [
+    {
+      "indexdef": "CREATE UNIQUE INDEX stores_pkey ON bees_port_trial_1130.stores USING btree (id)",
+      "indexname": "stores_pkey",
+      "tablename": "stores",
+      "schemaname": "bees_port_trial_1130",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX bees_store_management_grants_pkey ON bees_port_trial_1130.bees_store_management_grants USING btree (staff_id, store_id)",
+      "indexname": "bees_store_management_grants_pkey",
+      "tablename": "bees_store_management_grants",
+      "schemaname": "bees_port_trial_1130",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX store_profiles_pkey ON bees_port_trial_1130.store_profiles USING btree (store_id)",
+      "indexname": "store_profiles_pkey",
+      "tablename": "store_profiles",
+      "schemaname": "bees_port_trial_1130",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX store_links_pkey ON bees_port_trial_1130.store_links USING btree (id)",
+      "indexname": "store_links_pkey",
+      "tablename": "store_links",
+      "schemaname": "bees_port_trial_1130",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX store_links_store_id_sort_order_key ON bees_port_trial_1130.store_links USING btree (store_id, sort_order)",
+      "indexname": "store_links_store_id_sort_order_key",
+      "tablename": "store_links",
+      "schemaname": "bees_port_trial_1130",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX store_upcoming_events_pkey ON bees_port_trial_1130.store_upcoming_events USING btree (store_id)",
+      "indexname": "store_upcoming_events_pkey",
+      "tablename": "store_upcoming_events",
+      "schemaname": "bees_port_trial_1130",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX staff_profiles_pkey ON bees_port_trial_1130.staff_profiles USING btree (id)",
+      "indexname": "staff_profiles_pkey",
+      "tablename": "staff_profiles",
+      "schemaname": "bees_port_trial_1130",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX staff_permission_overrides_pkey ON bees_port_trial_1130.staff_permission_overrides USING btree (staff_id, permission)",
+      "indexname": "staff_permission_overrides_pkey",
+      "tablename": "staff_permission_overrides",
+      "schemaname": "bees_port_trial_1130",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX card_activation_grants_pkey ON bees_port_trial_1130.card_activation_grants USING btree (staff_id, store_id)",
+      "indexname": "card_activation_grants_pkey",
+      "tablename": "card_activation_grants",
+      "schemaname": "bees_port_trial_1130",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX card_activation_admin_denials_pkey ON bees_port_trial_1130.card_activation_admin_denials USING btree (staff_id)",
+      "indexname": "card_activation_admin_denials_pkey",
+      "tablename": "card_activation_admin_denials",
+      "schemaname": "bees_port_trial_1130",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX migration_markers_pkey ON bees_port_trial_1130.migration_markers USING btree (name)",
+      "indexname": "migration_markers_pkey",
+      "tablename": "migration_markers",
+      "schemaname": "bees_port_trial_1130",
+      "tablespace": null
+    }
+  ],
+  "policies": [],
+  "wrappers": [
+    "CREATE OR REPLACE FUNCTION public.bees_port_1130_poster_policy(p_bucket text, p_name text)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$ SELECT coalesce(p_bucket='bees-port-1130-posters',false) AND bees_port_trial_1130.can_upload_poster(p_name) $function$\n",
+    "CREATE OR REPLACE FUNCTION public.bees_port_1130_test_grant(p_staff_id uuid, p_store_id uuid, p_enabled boolean)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$ BEGIN IF NOT bees_port_trial_1130.is_current_staff() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE='42501'; END IF; RETURN bees_port_trial_1130.set_managed_store(p_staff_id,p_store_id,p_enabled); END $function$\n",
+    "CREATE OR REPLACE FUNCTION public.bees_port_1130_test_poster(p_name text)\n RETURNS boolean\n LANGUAGE sql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$ SELECT bees_port_trial_1130.can_upload_poster(p_name) $function$\n"
+  ]
+}
