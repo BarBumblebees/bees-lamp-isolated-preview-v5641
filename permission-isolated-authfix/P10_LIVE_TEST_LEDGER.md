@@ -584,3 +584,7 @@
 
 ## 個別権限ライフサイクル隔離実行2
 - 本番草案triggerを専用schemaへ変換。合成admin無効化でoverride削除/旧card denial/encounter false、再有効化で権限復活なし、退職で再付与済みoverride削除 PASS。ROLLBACK済。実認証および既存本番triggerとの結合未検証。再有効化時は明示再付与必要。本番変更なし。
+
+
+## 旧権限表直接書込ACL監査
+- 本番読取: staff_profiles/card_activation_grants/card_activation_admin_denials 3表RLS有効、authenticated INSERT/UPDATE/DELETE全false。anon/authenticated列単位INSERT/UPDATE許可検索0件。anon DELETE個別確認と動的SQL経路は未確認。ACL変更不要（確認範囲）。本番変更なし。
