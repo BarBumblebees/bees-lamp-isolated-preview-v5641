@@ -25,7 +25,7 @@ BEGIN
     RAISE EXCEPTION '営業日が切り替わったため再ログインしてください';
   END IF;
 
-  PERFORM private.bees_require_store_permission(p_store_id, 'point.visit.award');
+  PERFORM private.bees_lock_store_permission(p_store_id, 'point.visit.award');
 
   -- 有効な店舗の付与ポイントを取得
   SELECT visit_points
@@ -92,7 +92,7 @@ BEGIN
 
   RETURN v_transaction_id;
 END;
-$function$
+$function$;
 
 CREATE OR REPLACE FUNCTION private.process_checkout_once_checked_v2(p_request_id uuid, p_member_id uuid, p_store_id uuid, p_total_yen integer, p_redeem_points integer, p_card_token text, p_directory_card_id uuid)
  RETURNS jsonb
@@ -127,6 +127,11 @@ BEGIN
      OR p_redeem_points % 10 <> 0 THEN
     RAISE EXCEPTION '会計データが不正です';
   END IF;
+
+  -- Lock the authorization rows before member locks, without changing replay semantics.
+  PERFORM 1 FROM public.staff_profiles WHERE id=v_staff_id FOR SHARE;
+  PERFORM 1 FROM public.stores WHERE id=p_store_id FOR SHARE;
+  IF public.is_shop_staff() IS DISTINCT FROM true THEN RAISE EXCEPTION 'staff session no longer current' USING ERRCODE='42501'; END IF;
 
   -- 同じ受付IDの同時実行を防止
   PERFORM pg_catalog.pg_advisory_xact_lock(
@@ -170,7 +175,7 @@ BEGIN
     );
   END IF;
 
-  PERFORM private.bees_require_store_permission(p_store_id, 'checkout.execute');
+  PERFORM private.bees_lock_store_permission(p_store_id, 'checkout.execute');
 
   IF NOT EXISTS (
     SELECT 1
@@ -245,6 +250,6 @@ BEGIN
       v_balance - p_redeem_points + v_earned
   );
 END;
-$function$
+$function$;
 
 COMMIT;
