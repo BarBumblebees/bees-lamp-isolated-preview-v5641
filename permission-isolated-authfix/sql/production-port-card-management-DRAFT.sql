@@ -105,6 +105,6 @@ BEGIN
   UPDATE private.member_card_credentials SET replaced_by = v_new WHERE id = v_card.id;
   RETURN jsonb_build_object('status','reissued','replayed',false);
 END;
-$function$
+$function$;
 
 COMMIT;
