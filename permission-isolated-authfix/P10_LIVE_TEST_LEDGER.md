@@ -464,3 +464,7 @@
 
 ## PORT1130 店舗基本情報の既存仕様整合
 - 本番create/update定義読取。名前1..80文字・制御文字禁止・同名拒否、来店pt1..100000を専用save_store_basicsへ反映。Instagram直接更新を停止（旧仕様はリンクから導出、リンク同期は次工程）。引数は暫定維持。定義確認true/true、実JWT境界試験未完了。営業ランプ変更なし。本番変更なし。
+
+
+## PORT1130 Instagram同期
+- 専用save_store_links内で対象店舗の先頭Instagramリンクをstores.instagram_urlへ同期、該当なしはNULL。同一トランザクション・店舗ロック内。定義確認true。実認証による保存/削除同期未検証。本番変更なし。
