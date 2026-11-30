@@ -28,7 +28,7 @@ BEGIN
     JOIN public.members m ON m.id = c.member_id
     WHERE c.replaced_by IS NULL
       AND ((c.revoked_at IS NULL) = (p_status = 'active'))
-      AND private.bees_can_operate_store(c.issued_store_id)
+      AND (EXISTS (SELECT 1 FROM public.staff_profiles actor WHERE actor.id=auth.uid() AND actor.role='super_admin' AND actor.active AND actor.retired_at IS NULL) OR private.bees_can_operate_store(c.issued_store_id))
       AND (p_kind = 'all'
         OR (p_kind = 'reserved' AND c.card_number BETWEEN 1 AND 100)
         OR (p_kind = 'general' AND c.card_number >= 101)
