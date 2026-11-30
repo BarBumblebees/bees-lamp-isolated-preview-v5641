@@ -572,3 +572,7 @@
 
 ## 旧権限3経路統合隔離試験
 - 保存済み本番草案4ファイルを専用schema一時名に変換し結合実行。旧work/card/encounterの3経路全て未認証42501拒否PASS、ROLLBACK済。実JWT許可・同期結果・既存公開wrapper ACL結合は未検証。本番変更なし。
+
+
+## 個別権限ライフサイクル草案
+- role/active/retired/default_store変更時のoverride・旧card grant削除、store_admin旧card denial追加、encounter flag解除をtrigger草案化。sql/production-port-individual-lifecycle-DRAFT.sql (83eee5873d61bba6764846f2637236c11289e3f3)。所属変更も全個別権限再付与必要とする安全側の設計。既存管理RPC・退職履歴維持。未適用未検証、super対象と再有効化時の基本権限運用要確認。
