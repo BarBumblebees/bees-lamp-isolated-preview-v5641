@@ -438,3 +438,7 @@
 
 ## PORT1130 店舗プロフィール保存RPC
 - 専用save_store_profile(uuid,jsonb)実装、store.manageと店舗scope必須、既存profile項目upsert、JSON object検証、ownerのみ。実SQL未認証42501かつ書込0件PASS。既存本番RPC未変更。実JWT正例、一般スタッフへの店舗管理許可時のscope仕様確認、公開入口未完了。
+
+
+## PORT1130 店舗リンク保存RPC
+- 専用save_store_links(uuid,jsonb)実装。store.manage+店舗scope、配列最大5件、店舗行ロック後再認可、対象店舗のみ原子的置換、既存制約適用、ownerのみ。未認証置換拒否42501・書込0件PASS。実JWT正常保存・既存RPC仕様照合未完了。本番変更なし。
