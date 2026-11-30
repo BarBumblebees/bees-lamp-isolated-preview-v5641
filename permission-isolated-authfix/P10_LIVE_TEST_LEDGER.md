@@ -447,3 +447,8 @@
 ## PORT1130 イベント保存RPC
 - 本番イベント保存定義照合、専用save_store_event(uuid,jsonb)実装。store.manage+店舗scope、公開日JST検証、対象店舗poster prefix、実storage.objects存在/非archive/非delete marker確認、既存制約維持、ownerのみ。
 - 実SQL未認証保存42501・書込0件PASS。Storage実アップロード、正常保存、公開入口未完了。ポスターアップロード権限は別ガードで管理。本番変更なし。
+
+
+## PORT1130 Storage INSERT接続
+- 隔離に本番名bucketも専用bucketも未存在、既存demo policyは変更せず。専用bucket名bees-port-1130-posters限定のINSERT policy bees_port_1130_poster_insert と authenticated専用public.bees_port_1130_poster_policy(text,text)実装。専用can_upload_posterに接続。未認証・他bucket false実SQL PASS。
+- bucket作成用Storage API接続なし、bucket未作成、実アップロード未試験。SQLでstorage metadataを直接作成しない。専用event保存のbucket名整合は次工程。試験後policy/helper撤去対象。本番変更なし。
