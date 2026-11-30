@@ -520,3 +520,7 @@
 
 ## 本番初期担当店舗移行草案
 - 隔離で合格済みの初回移行方式を本番public.staff_profiles/public.stores/private grantへ移植。sql/production-port-initial-managed-stores-DRAFT.sql 保存 (461ab71abeecfb19392ee3d68684a7dc77b23f0a)。有効非退職store_adminと有効所属店舗のみ、markerで取消後復活防止。DDL初回限定、未適用・本番形状実行未検証。個別権限初期移行は別工程。
+
+
+## 本番個別権限初期移行草案
+- 隔離合格済み4seedのINSERTを本番単一profile/private既存grant/denialへ変換。sql/production-port-initial-individual-permissions-DRAFT.sql 保存 (d69f68bfb94b9f6dd528b8c7db5206a303a86a7e)。11キー、既存override保持、初回marker、旧encounter/card.issue引継ぎ、新規store.manage/staff.manage/delegation初期false。未適用・本番形状実行未検証。super旧card denial互換未解決。
