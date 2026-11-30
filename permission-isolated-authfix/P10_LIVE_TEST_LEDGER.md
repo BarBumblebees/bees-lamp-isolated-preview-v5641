@@ -548,3 +548,7 @@
 
 ## 本番個別権限付与RPC草案
 - 専用schemaのcan_delegate/set_permission/set_legacy_permissionを本番単一profile/既存card grant・denialへ移植。sql/production-port-individual-permission-rpc-DRAFT.sql (abe4284f2e0728441c589ed14a905a38c4afa8c4)。公開setterのみauthenticated、内部2関数owner限定。旧公開RPC接続、実行試験、旧grantの直接変更経路対策未完了。本番未適用。
+
+
+## 本番個別権限RPC草案隔離実行
+- 本番草案3関数を専用schema一時名へ変換、実SQL生成。anon setter不可/authenticated setter可/内部delegate不可、未認証新旧setter42501、不正入力22023 PASS。ROLLBACK済。実JWT正例・旧公開RPC接続未完了。本番変更なし。
