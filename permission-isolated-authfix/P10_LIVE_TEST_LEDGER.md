@@ -359,3 +359,8 @@
 - 専用schema set_permission(uuid,text,boolean) 実装。正式11キー入力検証、実営業日認証、actor/target順序ロック、対象店舗共有ロック、委譲再判定、upsert。外部直接実行禁止。
 - 実SQL PASS: unauthenticated and invalid permission denied（42501/22023）。2件合格。
 - 未検証：実JWT許可・競合・旧権限同期。既存本番変更なし。
+
+
+## PORT1130 旧遭遇権限同期
+- 本番private.set_staff_work_permission_v1 / staff_work_permission_scopeを読み取り。遭遇はprofile flag、カード登録はstaff activation許可またはadmin denial、旧scopeは単一店舗。
+- 専用set_permissionにpoint.encounter.award→encounter_points_enabled同一トランザクション更新追加。定義確認sync_present=true。実行済み・未検証（実JWT）。逆方向同期・カード登録・旧scope移植は未完了。本番変更なし。
