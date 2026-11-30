@@ -8,11 +8,13 @@ CREATE OR REPLACE FUNCTION private.manage_registered_card_v1(p_card_id uuid, p_a
 AS $function$
 DECLARE
   v_member uuid;
+  v_issued_store uuid;
   v_card private.member_card_credentials%ROWTYPE;
   v_name text;
   v_hash bytea;
   v_new uuid;
 BEGIN
+  PERFORM 1 FROM public.staff_profiles WHERE id=auth.uid() FOR SHARE;
   PERFORM private.bees_require_permission('card.manage');
   IF p_action IS NULL OR p_action NOT IN ('rename', 'revoke', 'reissue', 'delete') THEN
     RAISE EXCEPTION '操作を確認してください' USING ERRCODE = '22023';
@@ -36,20 +38,22 @@ BEGIN
     v_hash := extensions.digest(p_value, 'sha256');
   END IF;
 
-  SELECT c.member_id INTO v_member
+  SELECT c.member_id,c.issued_store_id INTO v_member,v_issued_store
   FROM private.member_card_credentials c
   WHERE c.id = p_card_id AND c.member_id IS NOT NULL
-    AND private.bees_can_operate_store(c.issued_store_id);
+    AND (private.bees_super_admin_current() OR private.bees_can_operate_store(c.issued_store_id));
   IF NOT FOUND THEN
     RAISE EXCEPTION '操作できるカードが見つかりません' USING ERRCODE = '42501';
   END IF;
+
+  PERFORM private.bees_lock_card_permission(v_issued_store,'card.manage');
 
   -- Use the same member-first lock order as point operations.
   PERFORM 1 FROM public.members m WHERE m.id = v_member FOR UPDATE;
   SELECT c.* INTO v_card
   FROM private.member_card_credentials c
   WHERE c.id = p_card_id AND c.member_id = v_member
-    AND private.bees_can_operate_store(c.issued_store_id)
+    AND (private.bees_super_admin_current() OR private.bees_can_operate_store(c.issued_store_id))
   FOR UPDATE;
   IF NOT FOUND THEN
     RAISE EXCEPTION '操作できるカードが見つかりません' USING ERRCODE = '42501';
