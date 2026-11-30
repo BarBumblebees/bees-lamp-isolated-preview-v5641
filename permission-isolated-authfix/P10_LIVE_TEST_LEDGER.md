@@ -632,3 +632,14 @@
 
 ## 旧履歴v1移植草案
 - public.registered_card_activity_v1にcard.readと複数店舗scope、super全履歴、遭遇super限定、旧有効カード条件維持。sql/production-port-card-activity-v1-DRAFT.sql / rollback-DRAFT.sql: 2102d0aa939a34c06ac9cea9c2391918a68ff513, e0442e0bf10d07094b41491d32bbd7125a31abc9。未適用未検証。カード発行・QR再発行経路を別途確認。本番変更なし。
+
+
+## 2026-11-30 Work再開 — 工程Aと実行環境中断
+- 基準台帳commit 26e1387fb262ae7ee732dce758a9df32801ca3d7を取得。既済試験は再実施していない。
+- **実行済み・未検証**: 本番発行関連16関数の定義/ACL/所有者を読み取り保存。PRODUCTION_CARD_ISSUANCE_RECOVERY_20261130.json (d3bc68e40ebded288388f86434d73fecb9575848)。暗号鍵の値/定義は取得保存していない。
+- **実行済み・未検証**: production-port-card-issuance-DRAFT.sql (a9f4f5805a36cf0f5bb11c6b2384bd395f126836) とrollback (63a4f7fac9c69a9d278df517934e588b5d344ebb)を保存。8関数とactor/store共有ロックhelperを接続。旧activate_prepared_card/issue_member_card/prepare_member_cardsは既に拒否専用のため維持。公開QR wrapperは既存のprivate委譲を維持。
+- **実行済み・未検証**: 隔離migration port1130_extend_production_business_structure success=true。本番の列・制約・索引定義から空のmembers/card credentials/point transactions/checkout/notes/QR/directory grantと専用採番sequenceを追加。既存port店舗2件は変更しない。QR暗号鍵は専用fixture乱数であり本番鍵をコピーしていない。
+- **阻害中（シェル）**: 実行環境が途中でunavailableへ遷移。実行中セル消失後に照合した結果、発行関数/公開HTTP wrapperは未適用。二重適用はしていない。ローカルのみの成果物は保存済みと扱わず、コネクターから上記3ファイルを再取得生成してGitHub保存した。
+- **実行済み・未検証（本物のAuth）**: 新規専用Auth5件の作成成功。run=port1130wfcdcf681e1、UUID=409c01ce-5f32-4803-8cf6-147947063aa6 / 065166a4-3f7c-4296-91cf-a59d01f759a2 / 799dc50a-63c9-4499-9801-70a5f241bb39 / cd8ee65f-3415-4fd2-a814-8ffe0a6b433a / f197ca73-b362-4b5b-b7b8-b2d9ea192fd2。旧表示fixtureとは別。password grant実行結果は未取得、HTTP検証合格ではない。
+- 一時Edge Function port-fixture-e35895e1e9は専用runの作成/削除のみ、SHA256 bearer認証を内部実施。秘密はローカル一時領域のみ。環境喪失後は同じ秘密に依存せず、専用fixtureの再確保または限定後処理が必要。最終無効化・新規fixture後処理は未完了。
+- PORT_WORK_BASELINE_20261130.jsonに業務試験開始前の件数/全行fingerprintをGitHub保存。秘密鍵テーブルは対象外。本番変更・営業ランプ変更・追加課金なし。正式ZIP未作成。
