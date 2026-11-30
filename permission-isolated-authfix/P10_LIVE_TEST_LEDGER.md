@@ -564,3 +564,7 @@
 
 ## 旧権限書込経路監査
 - 本番関数本文の読取検索で5関数検出。既草案2件以外のset_staff_encounter_permission/admin_update_staff_access/private.retire_staff_v1の定義・ACL・ownerを verification/PRODUCTION_LEGACY_PERMISSION_WRITERS_20261130.json に保存 (cde9d73ef888444e26cf40422d70097afc147feb)。本文検索のみ、動的SQL/直接表ACL等の網羅保証なし。次は遭遇setter統合とライフサイクル整合。本番変更なし。
+
+
+## 旧遭遇ポイント権限setter統合草案
+- public.set_staff_encounter_permissionを共通setterへ委譲。sql/production-port-legacy-encounter-permission-DRAFT.sql (1fadf5005484d7758c3891b2346c7c9d82b7f00a)。既存署名/ACL維持、新仕様の委譲条件適用、inactive/super対象は拒否（旧仕様との差）。未適用・未検証。本番変更なし。
