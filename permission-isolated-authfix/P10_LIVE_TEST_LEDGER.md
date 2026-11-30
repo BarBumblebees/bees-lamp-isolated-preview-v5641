@@ -524,3 +524,7 @@
 
 ## 本番個別権限初期移行草案
 - 隔離合格済み4seedのINSERTを本番単一profile/private既存grant/denialへ変換。sql/production-port-initial-individual-permissions-DRAFT.sql 保存 (d69f68bfb94b9f6dd528b8c7db5206a303a86a7e)。11キー、既存override保持、初回marker、旧encounter/card.issue引継ぎ、新規store.manage/staff.manage/delegation初期false。未適用・本番形状実行未検証。super旧card denial互換未解決。
+
+
+## 本番個別権限移行草案の隔離実行
+- 保存済み本番草案のDO本体を専用schemaへ名前置換して実行。合成admin/staff各1件、20 override生成、card.read削除後再実行で復活なしPASS。全体ROLLBACK。旧seed単体試験の再実行ではなく本番草案のmarker統合試験。本番未適用、実JWT未検証。
