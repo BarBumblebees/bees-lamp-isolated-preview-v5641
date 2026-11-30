@@ -420,3 +420,8 @@
 ## PORT1130 統合初期化
 - 専用seed_all_permissions()実装、4初期化関数を順次実行、ownerのみ。合成staff/store_admin各1名のrollback実SQL PASS：初回20件、再実行0件、管理者11件、一般9件（memo.write/card.manageは未設定拒否）。既存データ変更なし。
 - 一般スタッフの別メモ経路照合、全権限値の統合照合、業務RPC接続、実JWT未完了。本番変更なし。
+
+
+## PORT1130 統合初期値照合
+- 本番public/private関数のメモ参照検索ではlist_registered_cards_v1/v2とsave_registered_card_note_v1のみ該当。直接テーブル/API経路は未確認。
+- 合成2名rollback実SQL PASS：管理者enabled 8キー、一般staff enabled 3キーの完全一致（遭遇flagは管理者true、一般false、カードgrantなし）。件数だけでなく値を照合。業務RPC接続・実JWT未完了。本番変更なし。
