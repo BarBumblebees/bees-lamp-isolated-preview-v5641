@@ -1,0 +1,957 @@
+{
+  "tables": [
+    {
+      "owner": "postgres",
+      "relacl": [
+        "postgres=arwdDxtm/postgres"
+      ],
+      "relname": "stores",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "owner": "postgres",
+      "relacl": [
+        "postgres=arwdDxtm/postgres"
+      ],
+      "relname": "bees_store_management_grants",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "owner": "postgres",
+      "relacl": [
+        "postgres=arwdDxtm/postgres"
+      ],
+      "relname": "store_profiles",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "owner": "postgres",
+      "relacl": [
+        "postgres=arwdDxtm/postgres"
+      ],
+      "relname": "store_links",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "owner": "postgres",
+      "relacl": [
+        "postgres=arwdDxtm/postgres"
+      ],
+      "relname": "store_upcoming_events",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "owner": "postgres",
+      "relacl": [
+        "postgres=arwdDxtm/postgres"
+      ],
+      "relname": "staff_profiles",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "owner": "postgres",
+      "relacl": [
+        "postgres=arwdDxtm/postgres"
+      ],
+      "relname": "staff_permission_overrides",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "owner": "postgres",
+      "relacl": [
+        "postgres=arwdDxtm/postgres"
+      ],
+      "relname": "card_activation_grants",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "owner": "postgres",
+      "relacl": [
+        "postgres=arwdDxtm/postgres"
+      ],
+      "relname": "card_activation_admin_denials",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "owner": "postgres",
+      "relacl": [
+        "postgres=arwdDxtm/postgres"
+      ],
+      "relname": "migration_markers",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    }
+  ],
+  "columns": [
+    {
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "table_name": "stores",
+      "column_name": "id",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()",
+      "ordinal_position": 1
+    },
+    {
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "table_name": "store_profiles",
+      "column_name": "store_id",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 1
+    },
+    {
+      "udt_name": "bool",
+      "data_type": "boolean",
+      "table_name": "store_profiles",
+      "column_name": "map_enabled",
+      "is_nullable": "NO",
+      "column_default": "false",
+      "ordinal_position": 7
+    },
+    {
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "table_name": "store_links",
+      "column_name": "id",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()",
+      "ordinal_position": 1
+    },
+    {
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "table_name": "store_links",
+      "column_name": "store_id",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 2
+    },
+    {
+      "udt_name": "int4",
+      "data_type": "integer",
+      "table_name": "store_links",
+      "column_name": "sort_order",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 3
+    },
+    {
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "table_name": "store_upcoming_events",
+      "column_name": "store_id",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 1
+    },
+    {
+      "udt_name": "date",
+      "data_type": "date",
+      "table_name": "store_upcoming_events",
+      "column_name": "event_date",
+      "is_nullable": "YES",
+      "column_default": null,
+      "ordinal_position": 3
+    },
+    {
+      "udt_name": "bool",
+      "data_type": "boolean",
+      "table_name": "store_upcoming_events",
+      "column_name": "published",
+      "is_nullable": "NO",
+      "column_default": "false",
+      "ordinal_position": 9
+    },
+    {
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "table_name": "staff_profiles",
+      "column_name": "id",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 1
+    },
+    {
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "table_name": "staff_profiles",
+      "column_name": "default_store_id",
+      "is_nullable": "YES",
+      "column_default": null,
+      "ordinal_position": 3
+    },
+    {
+      "udt_name": "bool",
+      "data_type": "boolean",
+      "table_name": "staff_profiles",
+      "column_name": "encounter_points_enabled",
+      "is_nullable": "NO",
+      "column_default": "false",
+      "ordinal_position": 5
+    },
+    {
+      "udt_name": "bool",
+      "data_type": "boolean",
+      "table_name": "staff_profiles",
+      "column_name": "active",
+      "is_nullable": "NO",
+      "column_default": "true",
+      "ordinal_position": 7
+    },
+    {
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "table_name": "staff_profiles",
+      "column_name": "retired_at",
+      "is_nullable": "YES",
+      "column_default": null,
+      "ordinal_position": 8
+    },
+    {
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "table_name": "staff_permission_overrides",
+      "column_name": "staff_id",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 1
+    },
+    {
+      "udt_name": "bool",
+      "data_type": "boolean",
+      "table_name": "staff_permission_overrides",
+      "column_name": "enabled",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 3
+    },
+    {
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "table_name": "card_activation_grants",
+      "column_name": "staff_id",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 1
+    },
+    {
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "table_name": "card_activation_grants",
+      "column_name": "store_id",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 2
+    },
+    {
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "table_name": "card_activation_grants",
+      "column_name": "granted_by",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 3
+    },
+    {
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "table_name": "card_activation_grants",
+      "column_name": "granted_at",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "ordinal_position": 4
+    },
+    {
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "table_name": "card_activation_admin_denials",
+      "column_name": "staff_id",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 1
+    },
+    {
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "table_name": "migration_markers",
+      "column_name": "applied_at",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "ordinal_position": 2
+    },
+    {
+      "udt_name": "bool",
+      "data_type": "boolean",
+      "table_name": "stores",
+      "column_name": "active",
+      "is_nullable": "NO",
+      "column_default": "true",
+      "ordinal_position": 4
+    },
+    {
+      "udt_name": "int4",
+      "data_type": "integer",
+      "table_name": "stores",
+      "column_name": "visit_points",
+      "is_nullable": "NO",
+      "column_default": "5",
+      "ordinal_position": 5
+    },
+    {
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "table_name": "bees_store_management_grants",
+      "column_name": "staff_id",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 1
+    },
+    {
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "table_name": "bees_store_management_grants",
+      "column_name": "store_id",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 2
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "stores",
+      "column_name": "name",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 2
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "stores",
+      "column_name": "instagram_url",
+      "is_nullable": "YES",
+      "column_default": null,
+      "ordinal_position": 3
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "staff_profiles",
+      "column_name": "role",
+      "is_nullable": "NO",
+      "column_default": "'staff'::text",
+      "ordinal_position": 4
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "store_upcoming_events",
+      "column_name": "event_hours",
+      "is_nullable": "NO",
+      "column_default": "''::text",
+      "ordinal_position": 4
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "store_upcoming_events",
+      "column_name": "venue_name",
+      "is_nullable": "NO",
+      "column_default": "''::text",
+      "ordinal_position": 5
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "store_upcoming_events",
+      "column_name": "venue_address",
+      "is_nullable": "NO",
+      "column_default": "''::text",
+      "ordinal_position": 6
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "store_upcoming_events",
+      "column_name": "event_description",
+      "is_nullable": "NO",
+      "column_default": "''::text",
+      "ordinal_position": 7
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "store_profiles",
+      "column_name": "address",
+      "is_nullable": "NO",
+      "column_default": "''::text",
+      "ordinal_position": 2
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "store_profiles",
+      "column_name": "phone",
+      "is_nullable": "NO",
+      "column_default": "''::text",
+      "ordinal_position": 3
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "store_profiles",
+      "column_name": "business_hours",
+      "is_nullable": "NO",
+      "column_default": "''::text",
+      "ordinal_position": 4
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "store_profiles",
+      "column_name": "closed_days",
+      "is_nullable": "NO",
+      "column_default": "''::text",
+      "ordinal_position": 5
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "store_profiles",
+      "column_name": "description",
+      "is_nullable": "NO",
+      "column_default": "''::text",
+      "ordinal_position": 6
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "store_upcoming_events",
+      "column_name": "poster_path",
+      "is_nullable": "YES",
+      "column_default": null,
+      "ordinal_position": 8
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "staff_permission_overrides",
+      "column_name": "permission",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 2
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "staff_profiles",
+      "column_name": "encounter_public_name",
+      "is_nullable": "YES",
+      "column_default": null,
+      "ordinal_position": 6
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "staff_profiles",
+      "column_name": "display_name",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 2
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "store_links",
+      "column_name": "kind",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 4
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "store_links",
+      "column_name": "label",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 5
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "store_links",
+      "column_name": "url",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 6
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "migration_markers",
+      "column_name": "name",
+      "is_nullable": "NO",
+      "column_default": null,
+      "ordinal_position": 1
+    },
+    {
+      "udt_name": "text",
+      "data_type": "text",
+      "table_name": "store_upcoming_events",
+      "column_name": "event_name",
+      "is_nullable": "NO",
+      "column_default": "''::text",
+      "ordinal_position": 2
+    }
+  ],
+  "triggers": [
+    "CREATE TRIGGER revoke_store_grants AFTER UPDATE OF active ON bees_port_trial_1130.stores FOR EACH ROW EXECUTE FUNCTION bees_port_trial_1130.revoke_store_grants()",
+    "CREATE TRIGGER revoke_staff_grants AFTER UPDATE OF role, active, retired_at ON bees_port_trial_1130.staff_profiles FOR EACH ROW EXECUTE FUNCTION bees_port_trial_1130.revoke_staff_grants()"
+  ],
+  "constraints": [
+    {
+      "name": "stores_pkey",
+      "table": "bees_port_trial_1130.stores",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "staff_profiles_role_check",
+      "table": "bees_port_trial_1130.staff_profiles",
+      "definition": "CHECK ((role = ANY (ARRAY['staff'::text, 'store_admin'::text, 'super_admin'::text])))"
+    },
+    {
+      "name": "staff_permission_overrides_pkey",
+      "table": "bees_port_trial_1130.staff_permission_overrides",
+      "definition": "PRIMARY KEY (staff_id, permission)"
+    },
+    {
+      "name": "staff_permission_overrides_staff_id_fkey",
+      "table": "bees_port_trial_1130.staff_permission_overrides",
+      "definition": "FOREIGN KEY (staff_id) REFERENCES bees_port_trial_1130.staff_profiles(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "staff_profiles_check",
+      "table": "bees_port_trial_1130.staff_profiles",
+      "definition": "CHECK ((active OR (NOT encounter_points_enabled)))"
+    },
+    {
+      "name": "staff_profiles_check1",
+      "table": "bees_port_trial_1130.staff_profiles",
+      "definition": "CHECK (((retired_at IS NULL) OR ((NOT active) AND (NOT encounter_points_enabled))))"
+    },
+    {
+      "name": "staff_profiles_pkey",
+      "table": "bees_port_trial_1130.staff_profiles",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "staff_profiles_default_store_id_fkey",
+      "table": "bees_port_trial_1130.staff_profiles",
+      "definition": "FOREIGN KEY (default_store_id) REFERENCES bees_port_trial_1130.stores(id)"
+    },
+    {
+      "name": "bees_store_management_grants_pkey",
+      "table": "bees_port_trial_1130.bees_store_management_grants",
+      "definition": "PRIMARY KEY (staff_id, store_id)"
+    },
+    {
+      "name": "bees_store_management_grants_staff_id_fkey",
+      "table": "bees_port_trial_1130.bees_store_management_grants",
+      "definition": "FOREIGN KEY (staff_id) REFERENCES bees_port_trial_1130.staff_profiles(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "bees_store_management_grants_store_id_fkey",
+      "table": "bees_port_trial_1130.bees_store_management_grants",
+      "definition": "FOREIGN KEY (store_id) REFERENCES bees_port_trial_1130.stores(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "store_profiles_address_check",
+      "table": "bees_port_trial_1130.store_profiles",
+      "definition": "CHECK ((length(address) <= 500))"
+    },
+    {
+      "name": "store_profiles_phone_check",
+      "table": "bees_port_trial_1130.store_profiles",
+      "definition": "CHECK ((length(phone) <= 80))"
+    },
+    {
+      "name": "store_profiles_business_hours_check",
+      "table": "bees_port_trial_1130.store_profiles",
+      "definition": "CHECK ((length(business_hours) <= 300))"
+    },
+    {
+      "name": "store_profiles_closed_days_check",
+      "table": "bees_port_trial_1130.store_profiles",
+      "definition": "CHECK ((length(closed_days) <= 240))"
+    },
+    {
+      "name": "store_profiles_description_check",
+      "table": "bees_port_trial_1130.store_profiles",
+      "definition": "CHECK ((length(description) <= 1000))"
+    },
+    {
+      "name": "store_profiles_pkey",
+      "table": "bees_port_trial_1130.store_profiles",
+      "definition": "PRIMARY KEY (store_id)"
+    },
+    {
+      "name": "store_profiles_store_id_fkey",
+      "table": "bees_port_trial_1130.store_profiles",
+      "definition": "FOREIGN KEY (store_id) REFERENCES bees_port_trial_1130.stores(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "store_links_sort_order_check",
+      "table": "bees_port_trial_1130.store_links",
+      "definition": "CHECK (((sort_order >= 1) AND (sort_order <= 5)))"
+    },
+    {
+      "name": "store_links_kind_check",
+      "table": "bees_port_trial_1130.store_links",
+      "definition": "CHECK ((kind = ANY (ARRAY['website'::text, 'instagram'::text, 'line'::text, 'x'::text, 'tiktok'::text, 'youtube'::text, 'reservation'::text, 'other'::text])))"
+    },
+    {
+      "name": "store_links_label_check",
+      "table": "bees_port_trial_1130.store_links",
+      "definition": "CHECK ((((length(label) >= 1) AND (length(label) <= 24)) AND (btrim(label) = label)))"
+    },
+    {
+      "name": "store_links_url_check",
+      "table": "bees_port_trial_1130.store_links",
+      "definition": "CHECK ((((length(url) >= 9) AND (length(url) <= 2048)) AND (url ~~ 'https://%'::text)))"
+    },
+    {
+      "name": "store_links_pkey",
+      "table": "bees_port_trial_1130.store_links",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "store_links_store_id_sort_order_key",
+      "table": "bees_port_trial_1130.store_links",
+      "definition": "UNIQUE (store_id, sort_order)"
+    },
+    {
+      "name": "store_links_store_id_fkey",
+      "table": "bees_port_trial_1130.store_links",
+      "definition": "FOREIGN KEY (store_id) REFERENCES bees_port_trial_1130.stores(id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "store_upcoming_events_event_name_check",
+      "table": "bees_port_trial_1130.store_upcoming_events",
+      "definition": "CHECK ((length(event_name) <= 180))"
+    },
+    {
+      "name": "store_upcoming_events_event_hours_check",
+      "table": "bees_port_trial_1130.store_upcoming_events",
+      "definition": "CHECK ((length(event_hours) <= 100))"
+    },
+    {
+      "name": "store_upcoming_events_venue_name_check",
+      "table": "bees_port_trial_1130.store_upcoming_events",
+      "definition": "CHECK ((length(venue_name) <= 180))"
+    },
+    {
+      "name": "store_upcoming_events_venue_address_check",
+      "table": "bees_port_trial_1130.store_upcoming_events",
+      "definition": "CHECK ((length(venue_address) <= 500))"
+    },
+    {
+      "name": "store_upcoming_events_event_description_check",
+      "table": "bees_port_trial_1130.store_upcoming_events",
+      "definition": "CHECK ((length(event_description) <= 1500))"
+    },
+    {
+      "name": "store_upcoming_events_check",
+      "table": "bees_port_trial_1130.store_upcoming_events",
+      "definition": "CHECK (((NOT published) OR ((event_name <> ''::text) AND (event_date IS NOT NULL) AND (venue_name <> ''::text) AND (venue_address <> ''::text))))"
+    },
+    {
+      "name": "store_upcoming_events_check1",
+      "table": "bees_port_trial_1130.store_upcoming_events",
+      "definition": "CHECK (((poster_path IS NULL) OR (poster_path ~ (('^'::text || (store_id)::text) || '/[0-9a-f-]{36}[.](jpg|png|webp)$'::text))))"
+    },
+    {
+      "name": "store_upcoming_events_pkey",
+      "table": "bees_port_trial_1130.store_upcoming_events",
+      "definition": "PRIMARY KEY (store_id)"
+    },
+    {
+      "name": "store_upcoming_events_store_id_fkey",
+      "table": "bees_port_trial_1130.store_upcoming_events",
+      "definition": "FOREIGN KEY (store_id) REFERENCES bees_port_trial_1130.stores(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "staff_encounter_public_name_length_check",
+      "table": "bees_port_trial_1130.staff_profiles",
+      "definition": "CHECK (((encounter_public_name IS NULL) OR (((length(encounter_public_name) >= 1) AND (length(encounter_public_name) <= 24)) AND (encounter_public_name = btrim(encounter_public_name)))))"
+    },
+    {
+      "name": "staff_permission_overrides_permission_check",
+      "table": "bees_port_trial_1130.staff_permission_overrides",
+      "definition": "CHECK ((permission = ANY (ARRAY['card.read'::text, 'point.visit.award'::text, 'point.encounter.award'::text, 'checkout.execute'::text, 'card.memo.read'::text, 'card.memo.write'::text, 'card.issue'::text, 'card.manage'::text, 'store.manage'::text, 'staff.manage'::text, 'staff.permission.grant'::text])))"
+    },
+    {
+      "name": "card_activation_grants_pkey",
+      "table": "bees_port_trial_1130.card_activation_grants",
+      "definition": "PRIMARY KEY (staff_id, store_id)"
+    },
+    {
+      "name": "card_activation_grants_staff_id_fkey",
+      "table": "bees_port_trial_1130.card_activation_grants",
+      "definition": "FOREIGN KEY (staff_id) REFERENCES bees_port_trial_1130.staff_profiles(id)"
+    },
+    {
+      "name": "card_activation_grants_store_id_fkey",
+      "table": "bees_port_trial_1130.card_activation_grants",
+      "definition": "FOREIGN KEY (store_id) REFERENCES bees_port_trial_1130.stores(id)"
+    },
+    {
+      "name": "card_activation_admin_denials_pkey",
+      "table": "bees_port_trial_1130.card_activation_admin_denials",
+      "definition": "PRIMARY KEY (staff_id)"
+    },
+    {
+      "name": "card_activation_admin_denials_staff_id_fkey",
+      "table": "bees_port_trial_1130.card_activation_admin_denials",
+      "definition": "FOREIGN KEY (staff_id) REFERENCES bees_port_trial_1130.staff_profiles(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "migration_markers_pkey",
+      "table": "bees_port_trial_1130.migration_markers",
+      "definition": "PRIMARY KEY (name)"
+    }
+  ],
+  "function_acl": [
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.set_managed_store(uuid,uuid,boolean)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.revoke_staff_grants()",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.revoke_store_grants()",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.is_current_staff()",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.can_upload_poster(text)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "name": "bees_port_1130_test_grant(uuid,uuid,boolean)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "name": "bees_port_1130_test_poster(text)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.can_manage_store(uuid)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.can_delegate(uuid,text)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.set_permission(uuid,text,boolean)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.set_legacy_permission(uuid,text,boolean)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.seed_legacy_permissions()",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.can_operate_store(uuid)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.has_permission(text)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.can_execute_store_permission(uuid,text)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.seed_basic_permissions()",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.seed_card_management_permissions()",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.seed_remaining_permissions()",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.seed_all_permissions()",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.require_store_permission(uuid,text)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.require_permission(text)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.require_card_management(uuid,text)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.save_store_profile(uuid,jsonb)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.save_store_links(uuid,jsonb)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.save_store_event(uuid,jsonb)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "name": "bees_port_1130_poster_policy(text,text)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.save_store_basics(uuid,text,text,integer)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.set_store_active(uuid,boolean)",
+      "owner": "postgres"
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "bees_port_trial_1130.seed_managed_stores()",
+      "owner": "postgres"
+    }
+  ],
+  "storage_policy": [
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "bees_port_1130_poster_insert",
+      "schemaname": "storage",
+      "with_check": "((bucket_id = 'bees-port-1130-posters'::text) AND bees_port_1130_poster_policy(bucket_id, name))"
+    }
+  ]
+}
