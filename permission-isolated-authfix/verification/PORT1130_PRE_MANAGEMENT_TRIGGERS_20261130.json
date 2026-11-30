@@ -1,0 +1,10 @@
+[
+  {
+    "tgname": "revoke_store_grants",
+    "definition": "CREATE TRIGGER revoke_store_grants AFTER UPDATE OF active ON bees_port_trial_1130.stores FOR EACH ROW EXECUTE FUNCTION bees_port_trial_1130.revoke_store_grants()"
+  },
+  {
+    "tgname": "revoke_staff_grants",
+    "definition": "CREATE TRIGGER revoke_staff_grants AFTER UPDATE OF role, active, retired_at ON bees_port_trial_1130.staff_profiles FOR EACH ROW EXECUTE FUNCTION bees_port_trial_1130.revoke_staff_grants()"
+  }
+]
