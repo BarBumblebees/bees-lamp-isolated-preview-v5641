@@ -400,3 +400,8 @@
 ## PORT1130 個別業務権限判定
 - 専用has_permission(text) / can_execute_store_permission(uuid,text)実装。正式11キー、当営業日認証、active/nonretired、super_admin全権、他は明示許可、staff委譲禁止、業務店舗scopeとのAND。外部直接実行禁止。
 - 実SQL未認証card.read=false、NULL=false、未認証checkout=falseの3件合格。未設定は拒否する設計のため残9キー初期化前に本番接続不可。実JWT正例・業務入口接続未完了。本番変更なし。
+
+
+## PORT1130 基本業務権限初期化
+- seed_basic_permissions()を専用schemaに実装。旧認証・業務scope確認済みのcard.read/point.visit.award/checkout.executeを有効staff/store_adminに初期付与、既存override保持、ownerのみ。店舗scopeは別途必須。
+- 合成2名rollback試験PASS：初回2件、再実行0件、inactive除外、既存checkout拒否保持。残6キー初期化・実JWT・本番接続未完了。本番変更なし。
