@@ -254,3 +254,10 @@
 - ユーザー指示：店舗管理者にもポスターアップロード権限を許可する。
 - 実装方針：最高管理責任者は全店舗、店舗管理者は明示された管理対象店舗のみ。一般スタッフには新規アップロード権限を付与しない（既存のイベント編集権限とは区別）。実Storageの対象店舗判定、権限解除後の拒否、対象外パス拒否を検証する。既存の営業日セッション判定を維持する。
 - 状態：仕様記録済み、実装・隔離Storage実認証試験は未着手。本番変更なし。
+
+
+## 2026-11-30 本番Storage認可の読取調査
+- 検証済み（定義取得）：storage.objects の既存INSERT policy `Store directory administrators can upload posters` は authenticated 対象、bucket_id='store-event-posters'、name ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}[.](jpg|png|webp)$'、public.can_manage_store_directory() を要求。後者は当営業日スタッフ認証とactive super_adminに限定。
+- 検証済み（定義取得）：public.admin_save_store_upcoming_event(uuid,jsonb) は同guardと実storage.objectsの存在・archived_at・is_delete_markerを検査するが、poster_pathの店舗prefixとp_store_idの一致を検査していない。
+- 移植対象：既存guardの無関係な用途を緩和せず、店舗別アップロード認可とイベント保存時の店舗prefix照合を追加する。既存画像の保持と一般スタッフのイベント編集は別途考慮。既存INSERT policyの復旧条件を保持。UPDATE/DELETE権限は新規付与しない。
+- 状態：読取調査は検証済み。実装・実Storage認証試験・完全復旧SQLは未着手。本番変更なし。
