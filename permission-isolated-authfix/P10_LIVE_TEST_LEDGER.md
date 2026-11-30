@@ -294,3 +294,8 @@
 - 検証済み：隔離DB sjwitcwhjtznextxswbm に bees_port_trial_1130 を新設。stores、staff_profiles、bees_store_management_grants の3テーブルを作成し、pg_classで全3件RLS=trueを取得。既存テーブルを上書きせず、データ投入なし。
 - 本番既存trigger関数2件の定義保存済み：verification/PRODUCTION_TRIGGER_FUNCTIONS_20261130.json (7ed1e0ec3dfc6ac90f749000b69128575c5adec4)。
 - 未着手：残り店舗詳細構造、試験用RPC、実認証、Storage試験。現構造は本番完全複製ではない。本番変更なし。
+
+
+## 専用隔離店舗詳細構造追加
+- 検証済み（DDLとカタログ確認）：bees_port_trial_1130 に store_profiles、store_links、store_upcoming_events を追加。全6テーブルRLS=true、制約数はgrant 3、staff 5、links 7、profiles 7、events 9、stores 1。既存テーブル・データ変更なし。
+- 未検証：本番完全同等性（staff公開名制約等）、RPC、実認証、Storage。 本番変更なし。
