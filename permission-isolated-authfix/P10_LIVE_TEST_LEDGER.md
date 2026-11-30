@@ -568,3 +568,7 @@
 
 ## 旧遭遇ポイント権限setter統合草案
 - public.set_staff_encounter_permissionを共通setterへ委譲。sql/production-port-legacy-encounter-permission-DRAFT.sql (1fadf5005484d7758c3891b2346c7c9d82b7f00a)。既存署名/ACL維持、新仕様の委譲条件適用、inactive/super対象は拒否（旧仕様との差）。未適用・未検証。本番変更なし。
+
+
+## 旧権限3経路統合隔離試験
+- 保存済み本番草案4ファイルを専用schema一時名に変換し結合実行。旧work/card/encounterの3経路全て未認証42501拒否PASS、ROLLBACK済。実JWT許可・同期結果・既存公開wrapper ACL結合は未検証。本番変更なし。
