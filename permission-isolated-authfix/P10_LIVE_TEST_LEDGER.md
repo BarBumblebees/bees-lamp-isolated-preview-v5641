@@ -353,3 +353,9 @@
 - 既存p10_can_delegate_v1、p10_delegation_policy_v1、bees_permission_has_v1定義照合。専用単一profile can_delegate(uuid,text) 実装。明示店舗grant・有効店舗・委譲権・保有権限・役職上下・自己禁止を判定。
 - 一般staffへのstaff.permission.grant付与を明示禁止（旧純粋判定より厳格、一般staff委譲禁止仕様に合わせた変更）。外部直接実行禁止。
 - 実SQL未認証=false、NULL入力=falseの2件合格。実JWT正例・setter・旧権限同期未完了。本番変更なし。
+
+
+## PORT1130 個別権限保存RPC
+- 専用schema set_permission(uuid,text,boolean) 実装。正式11キー入力検証、実営業日認証、actor/target順序ロック、対象店舗共有ロック、委譲再判定、upsert。外部直接実行禁止。
+- 実SQL PASS: unauthenticated and invalid permission denied（42501/22023）。2件合格。
+- 未検証：実JWT許可・競合・旧権限同期。既存本番変更なし。
