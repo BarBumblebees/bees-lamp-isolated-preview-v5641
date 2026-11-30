@@ -472,3 +472,7 @@
 
 ## PORT1130 店舗有効無効切替
 - 専用set_store_active(uuid,boolean)実装。現営業日認証・active非退職super_admin限定、スタッフ共有ロック・店舗排他ロック・再認証、既存専用失効trigger連動。ownerのみ。未認証無効化42501・合成店舗active維持PASS。実JWT役職別正例/拒否未完了。本番変更なし。
+
+
+## PORT1130 既存店舗管理者の初期移行
+- 専用migration_markers (RLS/ownerのみ) とseed_managed_stores()実装。初回のみactive非退職store_adminの有効default_storeを明示grant化、一般スタッフ対象外。再実行で取消済grantを復元しない。合成データrollback試験PASS（初回1件、取消後再実行0件）。本番移行未適用。
