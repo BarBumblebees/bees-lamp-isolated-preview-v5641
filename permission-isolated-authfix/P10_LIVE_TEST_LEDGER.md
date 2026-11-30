@@ -604,3 +604,7 @@
 
 ## カード照会RPC移植草案
 - public.staff_member_by_card / staff_card_details_v3 にcard.read共通guardを先頭追加。既存カードtoken照会・全店舗共通会員残高/履歴仕様維持。sql/production-port-card-read-DRAFT.sql (e57e2a4aa23e567ada53883cba6c2768371dda18)、rollback (bee2781803ec1c0e603b117f9d345d5359252b2f)。未適用未検証。その他照会経路は別工程。本番変更なし。
+
+
+## カードメモ書込移植草案
+- save_registered_card_note_v1をcard.memo.writeと発行店舗scopeの共通guardへ変更、60文字/空欄削除/会員単位保存維持。sql/production-port-card-memo-write-DRAFT.sql (02d8bfd00905eb3aca17612c54b45f41c120afba)、rollback (0aaed7e89a3c2c7b698ea8d97f6c6fd2b0226337)。無効店舗はsuperも操作不可となる差、競合時guard再確認・読取経路・隔離実行未完。本番変更なし。
