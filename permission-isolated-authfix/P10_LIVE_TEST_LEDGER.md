@@ -540,3 +540,7 @@
 
 ## 本番店舗RPC共通guard結合試験
 - 本番草案3RPCとguardを専用schema一時名に変換し実SQL作成、profile/event/details各未認証42501拒否PASS、ROLLBACK済。実JWT許可・担当外拒否・保存本体の結合は未検証。Storage実アップロード未検証。本番変更なし。
+
+
+## 本番担当店舗付与RPC草案隔離実行
+- 本番managed-store-rpc草案を専用schema一時名へ変換、super guardは専用認証+role条件に対応。anon EXECUTEなし/authenticated EXECUTEあり、未認証42501、NULL入力22023 PASS。ROLLBACK済。実JWT付与取消・公開schema HTTP未検証。本番変更なし。
