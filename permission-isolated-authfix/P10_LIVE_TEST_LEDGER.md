@@ -666,3 +666,16 @@
 - 保存: PORT1130_REAL_AUTH_MANAGEMENT_RESULTS_20261130.json (ee89e19fb9139bf2ebf1e865be231ef13e3bca9e)、MANAGEMENT_RUNNER.ts / STORAGE_REMAINDER_RUNNER.ts、取得した本番staff/store/permission-list/QR復旧JSON。検証件数に準備・再取得を含む。5アカウントのAuth password grantは本物、既存利用者のパスワード変更なし。
 - 専用EdgeをHTTP410だけ・verify_jwt=trueへ戻した。http拡張は後続試験用に隔離のみ一時存在（最終削除未完）。本番変更、営業ランプ/8時制御変更、追加課金なし。
 - **未着手/未検証**: 残り業務RPC実更新、競合時の権限解除と会計再送、全草案の適用順/復旧整合、Android画面移植、fixture完全後処理、正式候補/復旧ZIP。シェルunavailableは継続中だがGitHub/Supabaseコネクターから実行を継続できた。
+
+
+## 2026-11-30 Work 工程C/D — 業務移植の実更新・競合
+- **実行済み・検証済み（範囲限定）**: SQLを12モジュールへ細分化し実行成功。verification/PORT1130_BUSINESS_INSTALL_MODULES_20261130.json (cd973ff25b77383a085c67bf2a2cbb4db10f4bac)、DB public.port1130_work_results run=port1130-work-business-installに各モジュールのcommitマーカー。大きな一括要求では実行結果が消失したため、未適用をSELECT確認してから小トランザクションへ切り替えた。未取得結果を完了扱いにしていない。
+- **検証済み（本物のAuth/実HTTP）**: PORT1130_REAL_AUTH_BUSINESS_RESULTS_20261130.json (b3f593501ff81e4a955ca0f2e66e9721401b3c97)。49番号付きRPC判定は全合格（準備・取得含む）。別途永続不変条件・同時2要求を保存。既済155件/8サイクルを流用・反復していない。
+- 来店の実5pt・重複拒否、再発行済みカードの旧member-only操作BC001拒否、staff範囲外拒否、managerのdefault_store_id以外の明示2店舗に対する一覧からの実来店更新。遭遇1pt・当営業日重複拒否。カード照会・会員照会・v1/v2一覧・メモwrite/read-null制御・履歴範囲を実取得。
+- 会計: 同一受付IDの実並行2要求が200/200で1回適用・1回replayed、DB受付行1・付与50pt1行。10pt利用で支払990円/45pt付与、残高不足の全取消を確認。権限解除後は新規要求42501、完了した同一ID再送と本人の受付結果取得は従来どおり許可。別staff結果はunconfirmed、同じIDで金額変更は拒否。
+- **検証済み（実競合）**: 専用staff profile共有ロック待ちの状態をpg_stat_activityで観測。holder=1/revoke=1/business=1、解除先行後の実HTTP応答は200/200/403。新会計の受付行・余分な取引0。ロックprobeはservice_role限定・専用UUID1件・最大3秒、偽JWTなし。
+- 最高管理責任者の従来の無効店舗/発行店舗NULLカードの管理権限を保持する方針で統一（下位は有効担当店舗のみ）。無効カード発行店舗での改名、NULL発行店舗のv1/v2閲覧・メモ保存、下位拒否、最高管理責任者のみ専用会員の完全削除が実成功。既存データの完全削除はしていない。
+- 新旧経路監査: 旧public.process_checkoutはauthenticated/anon EXECUTE=false・service_roleのみ。旧1pt/100円経路を一般staff向けに再公開していない。旧revoke2経路/public name setterは最高管理責任者guardを持ち、今回は変更していない。営業ランプ関数は変更対象外。
+- 草案補完: actor/store/member/cardのロック順統一、個別権限解除との直列化、旧一覧point wrapperの単一店舗guardを共通権限+明示担当範囲へ置換、operation_stores追加、正確な署名/DEFAULTとSQL終端を保持。card-mutation-locks ea30a787f5e06e451d535cbf92613874fb6518fc、visit/checkout 2d049ca4a6c7bca32fa820c15a27dcf17a5f2b78、card-manage 525949663383340e8966bc686147c7bd11a4b8b9、memo abaca6784a664d1b746313f1b666c7d8766b9cf5、directory-points 7c34a9726a110e53c2f49791aaf2f405e9b02b0f。
+- 取得保存: PRODUCTION_BUSINESS_RPC_RECOVERY_20261130.json / PRODUCTION_EXTRA_MUTATION_RECOVERY_20261130.json / PRODUCTION_READ_MEMO_RECOVERY_20261130.json。追加service-only probe SQLと実行runnerも秘密なしで保存。Edgeは再度410/verify_jwt=trueへ無効化済み。
+- **未着手/未確認**: Android用の移植画面・transport応答契約（特に管理店舗一覧の旧UI形）、本番スタッフ画面との最終結合、草案全体適用順と復旧の最終統合、最終schema/ACL snapshot、専用Auth5件/3店舗/Storage3objects等の後処理、正本ZIPと内容検証。シェルunavailable、本番変更・8時仕様変更・追加課金なし。
