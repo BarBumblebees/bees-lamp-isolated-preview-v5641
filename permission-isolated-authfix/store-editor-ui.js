@@ -93,7 +93,7 @@ function mountStoreEditorUI(root,rpc,onBusy=()=>{}){
    const result=activeOnly?await rpc('bees_p10_trial_set_store_editor_active_v1',{p_store_id:id,p_enabled:!expected.active,p_expected_active:expected.active}):await rpc('bees_p10_trial_save_store_editor_v1',{p_store_id:id,p_patch:data,p_expected:expected});
    if(result!==true)throw Error('Unconfirmed save');saved=true;
    await fetchAll(id);message(snapshot?'保存・再取得完了':'保存済み。対象店舗を再確認してください。');
-  }catch(error){clear();message(saved?'保存済み・再取得失敗。再送せず再読込してください。':error.code==='40001'?'他の操作で更新されています。再読込して確認してください。':'保存結果未確認。再送せず再読込してください。');}
+  }catch(error){clear();message(saved?'保存済み・再取得失敗。再送せず再読込してください。':['PT409','40001'].includes(error.code)?'他の操作で更新されています。再読込して確認してください。':'保存結果未確認。再送せず再読込してください。');}
   finally{lock(false);}
  }
  $('store-form').addEventListener('submit',event=>{event.preventDefault();save(false);});

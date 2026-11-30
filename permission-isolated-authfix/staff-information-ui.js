@@ -51,7 +51,7 @@ function mountStaffInformationUI(root,rpc,onBusy=()=>{}){
    await fetchRows(id);status(snapshot?'保存・再取得完了':'保存済み。対象スタッフを再確認してください。');
   }catch(error){
    clear();
-   status(saved?'保存済み・再取得失敗。再送せず再読込してください。':error.code==='40001'?'他の操作で更新されています。再読込して確認してください。':'保存結果未確認。再送せず再読込してください。');
+   status(saved?'保存済み・再取得失敗。再送せず再読込してください。':['PT409','40001'].includes(error.code)?'他の操作で更新されています。再読込して確認してください。':'保存結果未確認。再送せず再読込してください。');
   }finally{lock(false);}
  });
  clear();return {load,clear,isBusy:()=>busy};

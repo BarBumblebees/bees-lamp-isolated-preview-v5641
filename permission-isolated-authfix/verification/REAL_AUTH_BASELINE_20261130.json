@@ -1,0 +1,78 @@
+{
+  "project_id": "sjwitcwhjtznextxswbm",
+  "description": "Existing table fingerprints before dedicated real-auth fixtures. No passwords, tokens, or user rows.",
+  "tables": {
+    "public.stores": {
+      "count": 3,
+      "fingerprint": "a8bb8d6b11c4a327af7afe9c3ac669ad"
+    },
+    "public.staff_profiles": {
+      "count": 3,
+      "fingerprint": "2b6f06c4499a5bb226b6ead756a7c9ef"
+    },
+    "bees_p10_business_trial.stores": {
+      "count": 1,
+      "fingerprint": "e02f8ca64bfc4685515093460e3be0f0"
+    },
+    "bees_p10_business_trial.members": {
+      "count": 1,
+      "fingerprint": "405a2870ab70d17b3c23033a0c6b4ecf"
+    },
+    "bees_p10_business_trial.store_links": {
+      "count": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "bees_p10_business_trial.staff_profiles": {
+      "count": 2,
+      "fingerprint": "0390577c105bbc44d07e1636d13a5d2a"
+    },
+    "bees_p10_business_trial.store_profiles": {
+      "count": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "bees_p10_business_trial.storage_objects": {
+      "count": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "private.bees_staff_permission_overrides": {
+      "count": 11,
+      "fingerprint": "4d3356c7c80f361ebccee34c23442ce1"
+    },
+    "bees_p10_business_trial.checkout_requests": {
+      "count": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "bees_p10_business_trial.point_transactions": {
+      "count": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "bees_p10_business_trial.member_customer_notes": {
+      "count": 1,
+      "fingerprint": "432c778998a64b30768fd938aea5f752"
+    },
+    "bees_p10_business_trial.store_upcoming_events": {
+      "count": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "bees_p10_business_trial.card_activation_grants": {
+      "count": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "bees_p10_business_trial.directory_point_grants": {
+      "count": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "bees_p10_business_trial.member_card_credentials": {
+      "count": 1,
+      "fingerprint": "f70a11ba608d5c651279633be47b2a44"
+    },
+    "bees_p10_business_trial.store_management_grants": {
+      "count": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "bees_p10_business_trial.card_activation_admin_denials": {
+      "count": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  }
+}

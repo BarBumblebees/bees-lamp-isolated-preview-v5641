@@ -7,7 +7,9 @@
     "test:store-editor": "node p10-store-editor.cjs && node p10-store-editor-auth.cjs",
     "test:profile-sync": "node p10-profile-security-sync.cjs",
     "test:profile-sync-rollback": "node p10-profile-sync-rollback.cjs",
-    "test:staff-access": "node p10-staff-access-editor.cjs && node p10-staff-access-auth.cjs"
+    "test:staff-access": "node p10-staff-access-editor.cjs && node p10-staff-access-auth.cjs",
+    "test:nonretryable-conflicts": "node p10-nonretryable-conflict-ui.cjs",
+    "test:staff-labels": "node p10-staff-display-labels.cjs"
   },
   "devDependencies": {
     "jsdom": "26.1.0",

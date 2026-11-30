@@ -43,7 +43,7 @@ function mountStaffAccessUI(root,rpc,onBusy=()=>{}){
    const result=await rpc('bees_p10_trial_save_staff_access_editor_v1',{p_staff_id:id,p_role:state.role,p_store_id:state.store_id,p_active:state.active,p_expected:expected});
    if(result!==true)throw Error('Unconfirmed save');saved=true;
    await fetchAll(id);message(snapshot?'保存・再取得完了':'保存済み。対象スタッフを再確認してください。');
-  }catch(error){clear();message(saved?'保存済み・再取得失敗。再送せず再読込してください。':error.code==='40001'?'他の操作で更新されています。再読込して確認してください。':'保存結果未確認。再送せず再読込してください。');}
+  }catch(error){clear();message(saved?'保存済み・再取得失敗。再送せず再読込してください。':['PT409','40001'].includes(error.code)?'他の操作で更新されています。再読込して確認してください。':'保存結果未確認。再送せず再読込してください。');}
   finally{lock(false);}
  });
  clear();return {load,clear,isBusy:()=>busy};

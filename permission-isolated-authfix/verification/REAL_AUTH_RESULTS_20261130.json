@@ -1,0 +1,1424 @@
+{
+  "run": "p10work202611308a20b53bb7",
+  "project_id": "sjwitcwhjtznextxswbm",
+  "results": [
+    {
+      "case": "admin genuine session",
+      "actor": "admin",
+      "rpc": "bees_permission_self_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 7.585
+    },
+    {
+      "case": "read scope manager",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_store_management_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 7.152
+    },
+    {
+      "case": "scope manager a True",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_set_store_management_grant_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.5
+    },
+    {
+      "case": "scope manager b True",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_set_store_management_grant_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 6.207
+    },
+    {
+      "case": "read scope manager",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_store_management_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 8.589
+    },
+    {
+      "case": "scope manager b False",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_set_store_management_grant_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.729
+    },
+    {
+      "case": "read scope manager",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_store_management_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.868
+    },
+    {
+      "case": "scope manager b True",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_set_store_management_grant_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 7.145
+    },
+    {
+      "case": "non-super scope list denied manager",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_store_management_list_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 5.694
+    },
+    {
+      "case": "non-super direct scope grant denied manager",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_set_store_management_grant_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 5.611
+    },
+    {
+      "case": "non-super scope list denied staff_a",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_store_management_list_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 6.151
+    },
+    {
+      "case": "non-super direct scope grant denied staff_a",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_set_store_management_grant_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 5.486
+    },
+    {
+      "case": "scope wrong target staff denied",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_set_store_management_grant_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 5.262
+    },
+    {
+      "case": "fixture permission manager store.manage True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 6.079
+    },
+    {
+      "case": "fixture permission manager staff.manage True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.428
+    },
+    {
+      "case": "fixture permission manager staff.permission.grant True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.495
+    },
+    {
+      "case": "fixture permission manager card.read True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.569
+    },
+    {
+      "case": "fixture permission staff_a store.manage True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.442
+    },
+    {
+      "case": "fixture permission staff_a staff.manage True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.297
+    },
+    {
+      "case": "fixture permission staff_a staff.permission.grant True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.719
+    },
+    {
+      "case": "manager multiple-store staff list",
+      "actor": "manager",
+      "rpc": "bees_permission_trial_staff_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 25.153
+    },
+    {
+      "case": "manager delegate staff_a",
+      "actor": "manager",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 7.636
+    },
+    {
+      "case": "manager read granted staff_a",
+      "actor": "manager",
+      "rpc": "bees_permission_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 7.091
+    },
+    {
+      "case": "manager delegate staff_b",
+      "actor": "manager",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.846
+    },
+    {
+      "case": "manager read granted staff_b",
+      "actor": "manager",
+      "rpc": "bees_permission_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 6.246
+    },
+    {
+      "case": "manager revoke subordinate",
+      "actor": "manager",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.688
+    },
+    {
+      "case": "manager read revoked subordinate",
+      "actor": "manager",
+      "rpc": "bees_permission_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.507
+    },
+    {
+      "case": "manager forbidden delegation staff_c",
+      "actor": "manager",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 7.245
+    },
+    {
+      "case": "manager forbidden delegation manager",
+      "actor": "manager",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 5.247
+    },
+    {
+      "case": "manager forbidden delegation admin",
+      "actor": "manager",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 5.331
+    },
+    {
+      "case": "manager cannot delegate unowned permission",
+      "actor": "manager",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 6.941
+    },
+    {
+      "case": "staff cannot delegate despite grant flag",
+      "actor": "staff_a",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 5.441
+    },
+    {
+      "case": "staff cannot change own permissions",
+      "actor": "staff_a",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 7.014
+    },
+    {
+      "case": "manager store list reflects assigned stores",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_store_editor_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.511
+    },
+    {
+      "case": "staff store list reflects home only",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_store_editor_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.815
+    },
+    {
+      "case": "store snapshot manager b",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_store_editor_snapshot_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 6.741
+    },
+    {
+      "case": "manager all eight store categories actual save",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_save_store_editor_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.294
+    },
+    {
+      "case": "manager persisted all store fields",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_store_editor_snapshot_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.271
+    },
+    {
+      "case": "store snapshot manager b",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_store_editor_snapshot_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 6.765
+    },
+    {
+      "case": "stale store save rejected",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_save_store_editor_v1",
+      "http_status": 409,
+      "sqlstate": "PT409",
+      "passed": true,
+      "seconds": 6.397
+    },
+    {
+      "case": "store snapshot manager b",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_store_editor_snapshot_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 6.796
+    },
+    {
+      "case": "late event validation rolls back earlier fields",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_save_store_editor_v1",
+      "http_status": 400,
+      "sqlstate": "22023",
+      "passed": true,
+      "seconds": 6.797
+    },
+    {
+      "case": "rollback preserved whole store snapshot",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_store_editor_snapshot_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 7.167
+    },
+    {
+      "case": "out-of-scope store read denied manager",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_store_editor_snapshot_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 5.921
+    },
+    {
+      "case": "out-of-scope store mutation denied manager",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_save_store_editor_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 6.35
+    },
+    {
+      "case": "out-of-scope store read denied staff_a",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_store_editor_snapshot_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 6.502
+    },
+    {
+      "case": "out-of-scope store mutation denied staff_a",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_save_store_editor_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 9.097
+    },
+    {
+      "case": "non-super active toggle denied manager",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_set_store_editor_active_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 6.769
+    },
+    {
+      "case": "non-super active toggle denied staff_a",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_set_store_editor_active_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 5.66
+    },
+    {
+      "case": "staff information scope",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_staff_information_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.36
+    },
+    {
+      "case": "manager information scope",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_staff_information_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.705
+    },
+    {
+      "case": "manager staff information actual save",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_update_staff_information_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 6.0
+    },
+    {
+      "case": "manager staff information persisted",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_staff_information_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.446
+    },
+    {
+      "case": "staff information stale save rejected",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_update_staff_information_v1",
+      "http_status": 409,
+      "sqlstate": "PT409",
+      "passed": true,
+      "seconds": 5.613
+    },
+    {
+      "case": "staff own information refresh",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_staff_information_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.334
+    },
+    {
+      "case": "staff authorized information actual save",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_update_staff_information_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 6.766
+    },
+    {
+      "case": "staff indirect privilege field rejected role",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_update_staff_information_v1",
+      "http_status": 400,
+      "sqlstate": "22023",
+      "passed": true,
+      "seconds": 9.449
+    },
+    {
+      "case": "staff indirect privilege field rejected default_store_id",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_update_staff_information_v1",
+      "http_status": 400,
+      "sqlstate": "22023",
+      "passed": true,
+      "seconds": 0.237
+    },
+    {
+      "case": "staff indirect privilege field rejected active",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_update_staff_information_v1",
+      "http_status": 400,
+      "sqlstate": "22023",
+      "passed": true,
+      "seconds": 0.225
+    },
+    {
+      "case": "staff indirect privilege field rejected retired_at",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_update_staff_information_v1",
+      "http_status": 400,
+      "sqlstate": "22023",
+      "passed": true,
+      "seconds": 0.245
+    },
+    {
+      "case": "staff indirect privilege field rejected permissions",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_update_staff_information_v1",
+      "http_status": 400,
+      "sqlstate": "22023",
+      "passed": true,
+      "seconds": 0.283
+    },
+    {
+      "case": "staff outside-store information mutation denied",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_update_staff_information_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 0.256
+    },
+    {
+      "case": "manager outside-store information mutation denied",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_update_staff_information_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 6.238
+    },
+    {
+      "case": "non-super account list denied manager",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_staff_access_editor_list_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 0.248
+    },
+    {
+      "case": "non-super account mutation denied manager",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_save_staff_access_editor_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 0.223
+    },
+    {
+      "case": "non-super account list denied staff_a",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_staff_access_editor_list_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 5.236
+    },
+    {
+      "case": "non-super account mutation denied staff_a",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_save_staff_access_editor_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 0.223
+    },
+    {
+      "case": "legacy direct schema account mutation rejected manager",
+      "actor": "manager",
+      "rpc": "admin_update_staff_access",
+      "http_status": 406,
+      "sqlstate": "PGRST106",
+      "passed": true,
+      "seconds": 6.08
+    },
+    {
+      "case": "legacy direct schema account mutation rejected staff_a",
+      "actor": "staff_a",
+      "rpc": "admin_update_staff_access",
+      "http_status": 406,
+      "sqlstate": "PGRST106",
+      "passed": true,
+      "seconds": 6.867
+    },
+    {
+      "case": "fixture permission manager card.issue True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.834
+    },
+    {
+      "case": "fixture permission staff_a card.issue True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.244
+    },
+    {
+      "case": "manager card issuance scope uses both explicit stores",
+      "actor": "manager",
+      "rpc": "bees_p10_fixture_scope_d0ad1f0f32",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.495
+    },
+    {
+      "case": "staff card issuance and management home only",
+      "actor": "staff_a",
+      "rpc": "bees_p10_fixture_scope_d0ad1f0f32",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.401
+    },
+    {
+      "case": "scope manager b False",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_set_store_management_grant_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.931
+    },
+    {
+      "case": "grant removal applies immediately to existing manager session",
+      "actor": "manager",
+      "rpc": "bees_p10_fixture_scope_d0ad1f0f32",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.268
+    },
+    {
+      "case": "removed store saved target denied",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_store_editor_snapshot_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 0.161
+    },
+    {
+      "case": "scope manager b True",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_set_store_management_grant_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.393
+    },
+    {
+      "case": "admin disables dedicated store",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_set_store_editor_active_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.241
+    },
+    {
+      "case": "inactive store rejected with still-present manager grant",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_store_editor_snapshot_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 5.812
+    },
+    {
+      "case": "inactive store removed from card issuance scope",
+      "actor": "manager",
+      "rpc": "bees_p10_fixture_scope_d0ad1f0f32",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.147
+    },
+    {
+      "case": "admin active-state conflict returns nonretryable 409",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_set_store_editor_active_v1",
+      "http_status": 409,
+      "sqlstate": "PT409",
+      "passed": true,
+      "seconds": 5.279
+    },
+    {
+      "case": "admin reactivates dedicated store",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_set_store_editor_active_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.248
+    },
+    {
+      "case": "explicit manager store grants survive store reactivation",
+      "actor": "manager",
+      "rpc": "bees_p10_fixture_scope_d0ad1f0f32",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.395
+    },
+    {
+      "case": "access list admin",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_staff_access_editor_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.517
+    },
+    {
+      "case": "admin role promotion synchronizes both profiles",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_save_staff_access_editor_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.249
+    },
+    {
+      "case": "promoted user role visible on original real session",
+      "actor": "staff_c",
+      "rpc": "bees_permission_self_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.72
+    },
+    {
+      "case": "manager cannot delegate to distinct peer manager",
+      "actor": "manager",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 5.336
+    },
+    {
+      "case": "access list admin",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_staff_access_editor_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.436
+    },
+    {
+      "case": "admin demotion atomically invalidates manager permissions",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_save_staff_access_editor_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.354
+    },
+    {
+      "case": "demoted old session loses both store scopes and card scope",
+      "actor": "manager",
+      "rpc": "bees_p10_fixture_scope_d0ad1f0f32",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.335
+    },
+    {
+      "case": "demoted manager no store editing permission",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_store_editor_list_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 0.159
+    },
+    {
+      "case": "access list admin",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_staff_access_editor_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 6.851
+    },
+    {
+      "case": "admin re-promotion keeps old grants revoked",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_save_staff_access_editor_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.245
+    },
+    {
+      "case": "re-promoted same session has no resurrected feature permissions",
+      "actor": "manager",
+      "rpc": "bees_permission_self_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 7.193
+    },
+    {
+      "case": "read scope manager",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_store_management_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.791
+    },
+    {
+      "case": "fixture permission manager store.manage True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.243
+    },
+    {
+      "case": "fixture permission manager staff.manage True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.246
+    },
+    {
+      "case": "fixture permission manager staff.permission.grant True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.247
+    },
+    {
+      "case": "fixture permission manager card.read True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.238
+    },
+    {
+      "case": "fixture permission manager card.issue True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.229
+    },
+    {
+      "case": "scope manager a True",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_set_store_management_grant_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.227
+    },
+    {
+      "case": "scope manager b True",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_set_store_management_grant_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.248
+    },
+    {
+      "case": "access list admin",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_staff_access_editor_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.234
+    },
+    {
+      "case": "admin deactivation synchronizes both profiles",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_save_staff_access_editor_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.24
+    },
+    {
+      "case": "disabled staff existing session immediately denied",
+      "actor": "staff_a",
+      "rpc": "bees_p10_fixture_scope_d0ad1f0f32",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 5.761
+    },
+    {
+      "case": "access list admin",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_staff_access_editor_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.379
+    },
+    {
+      "case": "admin reactivation keeps old rights revoked",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_save_staff_access_editor_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.251
+    },
+    {
+      "case": "reactivated staff has no stale card or management permissions",
+      "actor": "staff_a",
+      "rpc": "bees_p10_fixture_scope_d0ad1f0f32",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.797
+    },
+    {
+      "case": "reactivated staff does not regain staff-info permission",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_staff_information_list_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 0.238
+    },
+    {
+      "case": "access list admin",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_staff_access_editor_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.667
+    },
+    {
+      "case": "admin home-store transfer synchronizes both profiles",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_save_staff_access_editor_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.24
+    },
+    {
+      "case": "manager cached staff target denied after transfer outside scope",
+      "actor": "manager",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 5.216
+    },
+    {
+      "case": "access list admin",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_staff_access_editor_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.387
+    },
+    {
+      "case": "admin returns fixture to home A for bounded staff-info test",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_save_staff_access_editor_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.238
+    },
+    {
+      "case": "fixture permission staff_a staff.manage True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.237
+    },
+    {
+      "case": "staff-info permission works without delegation permission",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_staff_information_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.261
+    },
+    {
+      "case": "staff can edit peer information within home store without delegation",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_update_staff_information_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.162
+    },
+    {
+      "case": "staff peer information saved and retrieved",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_staff_information_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.163
+    },
+    {
+      "case": "legacy privileged access denied manager",
+      "actor": "manager",
+      "rpc": "bees_p10_fixture_legacy_d0ad1f0f32",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 6.198
+    },
+    {
+      "case": "legacy privileged access_v2 denied manager",
+      "actor": "manager",
+      "rpc": "bees_p10_fixture_legacy_d0ad1f0f32",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 0.238
+    },
+    {
+      "case": "legacy privileged retire denied manager",
+      "actor": "manager",
+      "rpc": "bees_p10_fixture_legacy_d0ad1f0f32",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 0.233
+    },
+    {
+      "case": "legacy privileged access denied staff_a",
+      "actor": "staff_a",
+      "rpc": "bees_p10_fixture_legacy_d0ad1f0f32",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 10.68
+    },
+    {
+      "case": "legacy privileged access_v2 denied staff_a",
+      "actor": "staff_a",
+      "rpc": "bees_p10_fixture_legacy_d0ad1f0f32",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 0.152
+    },
+    {
+      "case": "legacy privileged retire denied staff_a",
+      "actor": "staff_a",
+      "rpc": "bees_p10_fixture_legacy_d0ad1f0f32",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 0.153
+    },
+    {
+      "case": "access list admin",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_staff_access_editor_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 7.213
+    },
+    {
+      "case": "legacy v2 late rejection rolls back earlier role and home changes",
+      "actor": "admin",
+      "rpc": "bees_p10_fixture_legacy_d0ad1f0f32",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 0.235
+    },
+    {
+      "case": "access list admin",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_staff_access_editor_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.235
+    },
+    {
+      "case": "scope staff_c c True",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_set_store_management_grant_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.242
+    },
+    {
+      "case": "fixture permission staff_c store.manage True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.247
+    },
+    {
+      "case": "fixture permission staff_c staff.manage True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.237
+    },
+    {
+      "case": "fixture permission staff_c card.issue True",
+      "actor": "admin",
+      "rpc": "bees_permission_trial_set_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.262
+    },
+    {
+      "case": "legacy v2 explicit directory grant in assigned store succeeds",
+      "actor": "admin",
+      "rpc": "bees_p10_fixture_legacy_d0ad1f0f32",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.24
+    },
+    {
+      "case": "peer manager has only its explicit store",
+      "actor": "staff_c",
+      "rpc": "bees_p10_fixture_scope_d0ad1f0f32",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.496
+    },
+    {
+      "case": "store snapshot admin a",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_store_editor_snapshot_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 9.64
+    },
+    {
+      "case": "concurrent store admin result",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_save_store_editor_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.263
+    },
+    {
+      "case": "concurrent store manager result",
+      "actor": "manager",
+      "rpc": "bees_p10_trial_save_store_editor_v1",
+      "http_status": 409,
+      "sqlstate": "PT409",
+      "passed": true,
+      "seconds": 6.949
+    },
+    {
+      "case": "concurrent store final state matches exactly one writer",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_store_editor_snapshot_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 6.253
+    },
+    {
+      "case": "peer data before concurrent staff update",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_staff_information_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.257
+    },
+    {
+      "case": "concurrent staff-info admin result",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_update_staff_information_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.24
+    },
+    {
+      "case": "concurrent staff-info staff result",
+      "actor": "staff_a",
+      "rpc": "bees_p10_trial_update_staff_information_v1",
+      "http_status": 409,
+      "sqlstate": "PT409",
+      "passed": true,
+      "seconds": 5.381
+    },
+    {
+      "case": "concurrent staff final state matches exactly one writer",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_staff_information_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 5.737
+    },
+    {
+      "case": "account editor stale snapshot returns nonretryable 409",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_save_staff_access_editor_v1",
+      "http_status": 409,
+      "sqlstate": "PT409",
+      "passed": true,
+      "seconds": 0.24
+    },
+    {
+      "case": "access list admin",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_staff_access_editor_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.243
+    },
+    {
+      "case": "account editor cannot grant super-admin role",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_save_staff_access_editor_v1",
+      "http_status": 400,
+      "sqlstate": "22023",
+      "passed": true,
+      "seconds": 0.228
+    },
+    {
+      "case": "account editor cannot mutate own admin account",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_save_staff_access_editor_v1",
+      "http_status": 400,
+      "sqlstate": "22023",
+      "passed": true,
+      "seconds": 0.226
+    },
+    {
+      "case": "admin retirement synchronizes both profiles and invalidates rights",
+      "actor": "admin",
+      "rpc": "bees_p10_fixture_legacy_d0ad1f0f32",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.238
+    },
+    {
+      "case": "retired manager old real session immediately denied",
+      "actor": "staff_c",
+      "rpc": "bees_p10_fixture_scope_d0ad1f0f32",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 5.934
+    },
+    {
+      "case": "retired manager cannot be reactivated through old API",
+      "actor": "admin",
+      "rpc": "bees_p10_fixture_legacy_d0ad1f0f32",
+      "http_status": 403,
+      "sqlstate": "42501",
+      "passed": true,
+      "seconds": 9.272
+    },
+    {
+      "case": "retired manager excluded from editable staff list",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_staff_access_editor_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.257
+    },
+    {
+      "case": "access list admin",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_staff_access_editor_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.225
+    },
+    {
+      "case": "prepare powerless Android visibility-only fixture",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_save_staff_access_editor_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.243
+    },
+    {
+      "case": "display fixture name baseline",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_staff_information_list_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.256
+    },
+    {
+      "case": "label Android visibility-only fixture",
+      "actor": "admin",
+      "rpc": "bees_p10_trial_update_staff_information_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.238
+    },
+    {
+      "case": "Android fixture has no effective feature permissions",
+      "actor": "manager",
+      "rpc": "bees_permission_self_v1",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 15.665
+    },
+    {
+      "case": "Android fixture has zero store or card grants",
+      "actor": "manager",
+      "rpc": "bees_p10_fixture_scope_d0ad1f0f32",
+      "http_status": 200,
+      "sqlstate": null,
+      "passed": true,
+      "seconds": 0.2
+    }
+  ],
+  "auth_method": "Supabase Admin API fixture creation followed by real password grant; no fabricated JWT/session",
+  "all_http_assertions_passed": true,
+  "http_assertion_count": 155,
+  "counts_include_fixture_permission_setup_and_fresh_reads": true,
+  "browser_authenticated_acceptance": "pending Android user check",
+  "historical_incident": {
+    "application_error_code": "40001",
+    "symptom": "Expected-value conflict request timed out at 30 seconds",
+    "fix": "PT409, HTTP 409, no transaction retry",
+    "regression_evidence": "Store information, staff information, store active state, and staff access expected-value conflicts returned HTTP 409/PT409",
+    "reference": "https://supabase.com/kb/troubleshooting/high-cpu-and-infinite-transaction-retries-when-using-custom-error-codes-in-rpc-functions-77326b"
+  },
+  "remaining_fixture": {
+    "id": "a36cdded-d256-42cc-9b02-d2976cc714f8",
+    "display_name": "P10 Android表示確認用（店舗管理者）",
+    "role": "store_admin",
+    "default_store_id": null,
+    "feature_permissions": 0,
+    "store_grants": 0,
+    "login_banned": true,
+    "auth_sessions": 0,
+    "purpose": "Android UI visibility acceptance only; delete after confirmation"
+  }
+}
