@@ -1,0 +1,130 @@
+[
+  {
+    "nspname": "private",
+    "proname": "activate_card_with_qr_v1",
+    "identity": "p_card_token text, p_display_name text, p_store_id uuid",
+    "definition": "CREATE OR REPLACE FUNCTION private.activate_card_with_qr_v1(p_card_token text, p_display_name text, p_store_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nDECLARE\n  v_activation jsonb;\nBEGIN\n  v_activation := public.activate_prepared_card_v3(p_card_token, p_display_name, p_store_id);\n  IF v_activation->>'status' = 'active' THEN\n    PERFORM private.store_card_qr_token_v1((v_activation->>'card_id')::uuid, p_card_token);\n  END IF;\n  RETURN v_activation;\nEND;\n$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "nspname": "private",
+    "proname": "allowed_card_activation_stores",
+    "identity": "",
+    "definition": "CREATE OR REPLACE FUNCTION private.allowed_card_activation_stores()\n RETURNS SETOF stores\n LANGUAGE sql\n STABLE\n SET search_path TO ''\nAS $function$\n  SELECT s.* FROM public.stores s\n  JOIN public.staff_profiles sp ON sp.id = auth.uid()\n  WHERE s.active IS TRUE AND sp.active IS TRUE AND sp.retired_at IS NULL\n    AND public.is_shop_staff() IS TRUE\n    AND (sp.role = 'super_admin' OR s.id = sp.default_store_id)\n    AND private.card_activation_is_allowed(sp.id, sp.role, s.id);\n$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres}"
+  },
+  {
+    "nspname": "private",
+    "proname": "card_activation_is_allowed",
+    "identity": "p_staff_id uuid, p_role text, p_store_id uuid",
+    "definition": "CREATE OR REPLACE FUNCTION private.card_activation_is_allowed(p_staff_id uuid, p_role text, p_store_id uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE\n SET search_path TO ''\nAS $function$\n  SELECT CASE\n    WHEN p_role IN ('super_admin', 'store_admin') THEN NOT EXISTS (\n      SELECT 1 FROM private.card_activation_admin_denials d WHERE d.staff_id = p_staff_id\n    )\n    WHEN p_role = 'staff' THEN EXISTS (\n      SELECT 1 FROM private.card_activation_grants g\n      WHERE g.staff_id = p_staff_id AND g.store_id = p_store_id\n    )\n    ELSE false\n  END;\n$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres}"
+  },
+  {
+    "nspname": "private",
+    "proname": "registered_card_store_scope",
+    "identity": "",
+    "definition": "CREATE OR REPLACE FUNCTION private.registered_card_store_scope()\n RETURNS uuid\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nDECLARE\n  v_role text;\n  v_store uuid;\nBEGIN\n  IF public.is_shop_staff() IS DISTINCT FROM true THEN\n    RAISE EXCEPTION '管理者として当営業日にログインしてください' USING ERRCODE = '42501';\n  END IF;\n  SELECT sp.role, sp.default_store_id INTO v_role, v_store\n  FROM public.staff_profiles sp WHERE sp.id = auth.uid() AND sp.active IS TRUE;\n  IF v_role = 'super_admin' THEN RETURN NULL; END IF;\n  IF v_role = 'store_admin' AND EXISTS (\n    SELECT 1 FROM public.stores s WHERE s.id = v_store AND s.active IS TRUE\n  ) THEN RETURN v_store; END IF;\n  RAISE EXCEPTION '登録済みカード一覧を閲覧する権限がありません' USING ERRCODE = '42501';\nEND;\n$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres}"
+  },
+  {
+    "nspname": "private",
+    "proname": "reissue_card_with_qr_v1",
+    "identity": "p_card_id uuid, p_card_token text",
+    "definition": "CREATE OR REPLACE FUNCTION private.reissue_card_with_qr_v1(p_card_id uuid, p_card_token text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nDECLARE\n  v_reissue jsonb;\n  v_replacement uuid;\nBEGIN\n  v_reissue := private.manage_registered_card_v1(p_card_id, 'reissue', p_card_token);\n  IF v_reissue->>'status' = 'reissued' THEN\n    SELECT c.replaced_by INTO v_replacement FROM private.member_card_credentials c WHERE c.id = p_card_id;\n    PERFORM private.store_card_qr_token_v1(v_replacement, p_card_token);\n    DELETE FROM private.card_qr_tokens_v1 WHERE card_id = p_card_id;\n  END IF;\n  RETURN v_reissue;\nEND;\n$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "nspname": "private",
+    "proname": "store_card_qr_token_v1",
+    "identity": "p_card_id uuid, p_card_token text",
+    "definition": "CREATE OR REPLACE FUNCTION private.store_card_qr_token_v1(p_card_id uuid, p_card_token text)\n RETURNS void\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\nBEGIN\n  IF p_card_token IS NULL OR p_card_token !~ '^[A-Za-z0-9_-]{43}$' OR NOT EXISTS (\n    SELECT FROM private.member_card_credentials c\n    WHERE c.id = p_card_id AND c.member_id IS NOT NULL AND c.revoked_at IS NULL\n      AND c.replaced_by IS NULL AND c.token_hash = extensions.digest(p_card_token, 'sha256')\n  ) THEN\n    RAISE EXCEPTION 'このカードに一致する専用URLを確認できません' USING ERRCODE = '22023';\n  END IF;\n  INSERT INTO private.card_qr_tokens_v1(card_id, ciphertext)\n  VALUES (p_card_id, extensions.pgp_sym_encrypt(p_card_token, private.card_qr_key_v1(), 'cipher-algo=aes256,compress-algo=0'))\n  ON CONFLICT (card_id) DO NOTHING;\nEND;\n$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres}"
+  },
+  {
+    "nspname": "public",
+    "proname": "activate_card_with_qr_v1",
+    "identity": "p_card_token text, p_display_name text, p_store_id uuid",
+    "definition": "CREATE OR REPLACE FUNCTION public.activate_card_with_qr_v1(p_card_token text, p_display_name text, p_store_id uuid)\n RETURNS jsonb\n LANGUAGE sql\n SET search_path TO ''\nBEGIN ATOMIC\n SELECT private.activate_card_with_qr_v1(p_card_token, p_display_name, p_store_id) AS activate_card_with_qr_v1;\nEND\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "nspname": "public",
+    "proname": "activate_prepared_card",
+    "identity": "p_card_token text, p_display_name text",
+    "definition": "CREATE OR REPLACE FUNCTION public.activate_prepared_card(p_card_token text, p_display_name text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\nBEGIN\n  RAISE EXCEPTION 'v5.6.9のスタッフ画面で発行店舗を指定してください' USING ERRCODE = '42501';\nEND;\n$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "nspname": "public",
+    "proname": "activate_prepared_card_v3",
+    "identity": "p_card_token text, p_display_name text, p_store_id uuid",
+    "definition": "CREATE OR REPLACE FUNCTION public.activate_prepared_card_v3(p_card_token text, p_display_name text, p_store_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nDECLARE\n  v_card_id uuid;\n  v_number integer;\n  v_member_id uuid;\n  v_name text := btrim(p_display_name);\n  v_store_name text;\nBEGIN\n  SELECT s.name INTO v_store_name FROM private.allowed_card_activation_stores() s WHERE s.id = p_store_id;\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'この店舗でカードを有効化する権限がありません' USING ERRCODE = '42501';\n  END IF;\n  IF v_name IS NULL OR char_length(v_name) NOT BETWEEN 1 AND 8 OR v_name ~ '^[[:space:]　]+$' THEN\n    RAISE EXCEPTION 'ニックネームは1〜8文字で入力してください';\n  END IF;\n  IF p_card_token IS NULL OR p_card_token !~ '^[a-zA-Z0-9_-]{43}$' THEN\n    RAISE EXCEPTION '正しいNFCカードを読み取ってください';\n  END IF;\n\n  SELECT c.id, c.card_number INTO v_card_id, v_number\n  FROM private.member_card_credentials c\n  WHERE c.token_hash = extensions.digest(p_card_token, 'sha256')\n    AND c.card_number IS NOT NULL AND c.member_id IS NULL AND c.revoked_at IS NULL\n  FOR UPDATE;\n  IF NOT FOUND THEN\n    RAISE EXCEPTION '未登録の準備済みカードを読み取ってください。登録済みの場合は照会し直してください';\n  END IF;\n  -- Recheck access after waiting for a competing operation on this card.\n  IF NOT EXISTS (SELECT 1 FROM private.allowed_card_activation_stores() s WHERE s.id = p_store_id) THEN\n    RAISE EXCEPTION 'この店舗でカードを有効化する権限がありません' USING ERRCODE = '42501';\n  END IF;\n\n  INSERT INTO public.members(display_name) VALUES (v_name) RETURNING id INTO v_member_id;\n  UPDATE private.member_card_credentials\n  SET member_id = v_member_id, activated_at = now(),\n      issued_store_id = p_store_id, issued_by = auth.uid(), issued_at = now()\n  WHERE id = v_card_id;\n  RETURN jsonb_build_object(\n    'status', 'active', 'card_id', v_card_id, 'member_id', v_member_id,\n    'display_name', v_name, 'balance', 0, 'card_number', lpad(v_number::text, 6, '0'),\n    'issued_store_name', v_store_name, 'issued_at', now()\n  );\nEND;\n$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "nspname": "public",
+    "proname": "issue_member_card",
+    "identity": "p_member_id uuid",
+    "definition": "CREATE OR REPLACE FUNCTION public.issue_member_card(p_member_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\nBEGIN\n  RAISE EXCEPTION '従来の直接発行は終了しました。事前準備済みカードの登録画面を使用してください' USING ERRCODE = '42501';\nEND;\n$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "nspname": "public",
+    "proname": "prepare_member_cards",
+    "identity": "p_count integer, p_store_id uuid",
+    "definition": "CREATE OR REPLACE FUNCTION public.prepare_member_cards(p_count integer, p_store_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\nBEGIN\n  RAISE EXCEPTION 'v5.6.9のスタッフ画面でカードを事前準備してください' USING ERRCODE = '42501';\nEND;\n$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "nspname": "public",
+    "proname": "prepare_member_cards_v3",
+    "identity": "p_count integer, p_reserved_number integer",
+    "definition": "CREATE OR REPLACE FUNCTION public.prepare_member_cards_v3(p_count integer, p_reserved_number integer DEFAULT NULL::integer)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nDECLARE\n  v_token text;\n  v_id uuid;\n  v_number integer;\n  v_cards jsonb := '[]'::jsonb;\nBEGIN\n  IF NOT public.is_shop_staff() OR NOT EXISTS (\n    SELECT 1 FROM public.staff_profiles WHERE id = auth.uid() AND active AND role = 'super_admin'\n  ) THEN\n    RAISE EXCEPTION '最高管理責任者のみカードを事前準備できます' USING ERRCODE = '42501';\n  END IF;\n  IF p_count IS NULL OR p_count NOT BETWEEN 1 AND 30 THEN\n    RAISE EXCEPTION '準備枚数は1〜30枚です';\n  END IF;\n  IF p_reserved_number IS NOT NULL AND (p_count <> 1 OR p_reserved_number NOT BETWEEN 1 AND 100) THEN\n    RAISE EXCEPTION '関係者用は1〜100の番号を1枚ずつ指定してください';\n  END IF;\n\n  FOR i IN 1..p_count LOOP\n    v_number := coalesce(p_reserved_number, nextval('private.member_card_number_seq')::integer);\n    v_token := translate(rtrim(encode(extensions.gen_random_bytes(32), 'base64'), '='), '+/', '-_');\n    INSERT INTO private.member_card_credentials (member_id, token_hash, created_by, card_number)\n    VALUES (NULL, extensions.digest(v_token, 'sha256'), auth.uid(), v_number)\n    ON CONFLICT (card_number) DO NOTHING\n    RETURNING id INTO v_id;\n    IF NOT FOUND THEN\n      RAISE EXCEPTION 'カード番号 No.% は使用済みです', lpad(v_number::text, 6, '0');\n    END IF;\n    v_cards := v_cards || jsonb_build_array(jsonb_build_object(\n      'card_id', v_id, 'card_token', v_token, 'card_number', lpad(v_number::text, 6, '0')\n    ));\n  END LOOP;\n  RETURN jsonb_build_object('count', p_count, 'cards', v_cards);\nEND;\n$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "nspname": "public",
+    "proname": "reissue_card_with_qr_v1",
+    "identity": "p_card_id uuid, p_card_token text",
+    "definition": "CREATE OR REPLACE FUNCTION public.reissue_card_with_qr_v1(p_card_id uuid, p_card_token text)\n RETURNS jsonb\n LANGUAGE sql\n SET search_path TO ''\nBEGIN ATOMIC\n SELECT private.reissue_card_with_qr_v1(p_card_id, p_card_token) AS reissue_card_with_qr_v1;\nEND\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "nspname": "public",
+    "proname": "staff_authorized_activation_stores",
+    "identity": "",
+    "definition": "CREATE OR REPLACE FUNCTION public.staff_authorized_activation_stores()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nBEGIN\n  IF NOT public.is_shop_staff() THEN\n    RAISE EXCEPTION 'スタッフとして当営業日にログインしてください' USING ERRCODE = '42501';\n  END IF;\n  RETURN (\n    SELECT coalesce(jsonb_agg(jsonb_build_object('id', s.id, 'name', s.name) ORDER BY s.name, s.id), '[]'::jsonb)\n    FROM private.allowed_card_activation_stores() s\n  );\nEND;\n$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "nspname": "public",
+    "proname": "staff_card_stock_stores",
+    "identity": "",
+    "definition": "CREATE OR REPLACE FUNCTION public.staff_card_stock_stores()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nDECLARE\n  v_stores jsonb;\nBEGIN\n  IF auth.uid() IS NULL\n    OR NOT public.is_shop_staff()\n    OR NOT private.is_staff_business_session_current() THEN\n    RAISE EXCEPTION 'スタッフとして当営業日に再ログインしてください';\n  END IF;\n\n  SELECT COALESCE(\n    pg_catalog.jsonb_agg(\n      pg_catalog.jsonb_build_object('id',s.id,'name',s.name)\n      ORDER BY s.name\n    ), '[]'::jsonb\n  )\n  INTO v_stores\n  FROM public.stores AS s\n  WHERE s.active IS TRUE;\n\n  RETURN v_stores;\nEND;\n$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "nspname": "public",
+    "proname": "staff_prepared_card_status",
+    "identity": "p_card_token text",
+    "definition": "CREATE OR REPLACE FUNCTION public.staff_prepared_card_status(p_card_token text)\n RETURNS text\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nDECLARE\n  v_status text;\nBEGIN\n  IF auth.uid() IS NULL\n    OR NOT public.is_shop_staff()\n    OR NOT private.is_staff_business_session_current() THEN\n    RAISE EXCEPTION 'スタッフとして当営業日に再ログインしてください';\n  END IF;\n\n  IF p_card_token IS NULL OR p_card_token !~ '^[a-zA-Z0-9_-]{43}$' THEN\n    RETURN 'unknown';\n  END IF;\n\n  SELECT CASE\n    WHEN c.revoked_at IS NOT NULL THEN 'revoked'\n    WHEN c.member_id IS NULL THEN 'prepared'\n    ELSE 'active'\n  END\n  INTO v_status\n  FROM private.member_card_credentials c\n  WHERE c.token_hash = extensions.digest(p_card_token, 'sha256');\n\n  RETURN COALESCE(v_status, 'unknown');\nEND;\n$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+  }
+]
