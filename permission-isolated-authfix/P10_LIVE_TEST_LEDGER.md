@@ -337,3 +337,8 @@
 - 専用schema can_manage_store(uuid) 作成、外部実行権限なし。最高管理者または有効店舗への明示grantを持つ店舗管理者を対象とする。実営業日guard維持。
 - 検証済み：未認証=false、NULL店舗=false（実SQL）。実JWT正例は未検証。
 - 阻害中：Auth管理専用connectorなし、HTTP拡張なし、有料ブラウザー経路不採用。追加課金なし。本番変更なし。
+
+
+## PORT1130 個別権限テーブル
+- 専用schema staff_permission_overrides 作成。staff_id/permission複合PK、staff FK cascade、許可名CHECK、enabled必須。RLS=true、ACL postgresのみ実確認。
+- 権限名は試験用暫定5種 store_info/staff_info/delegate/card_registration/encounter_points。既存実装との名称照合・移植RPC・実JWT試験は未完了。本番変更なし。
