@@ -15,8 +15,10 @@ RETURNS SETOF public.stores LANGUAGE sql STABLE SET search_path='' AS $function$
 $function$;;
 CREATE OR REPLACE FUNCTION private.card_activation_is_allowed(p_staff_id uuid,p_role text,p_store_id uuid)
 RETURNS boolean LANGUAGE sql STABLE SET search_path='' AS $function$
- SELECT p_staff_id=auth.uid() AND EXISTS(SELECT 1 FROM public.staff_profiles WHERE id=p_staff_id AND role=p_role AND active AND retired_at IS NULL)
- AND private.bees_can_execute_store_permission(p_store_id,'card.issue');
+ SELECT EXISTS(SELECT 1 FROM public.staff_profiles t JOIN public.stores s ON s.id=p_store_id AND s.active
+ WHERE t.id=p_staff_id AND t.role=p_role AND t.active AND t.retired_at IS NULL
+ AND (t.role='super_admin' OR (EXISTS(SELECT 1 FROM private.bees_staff_permission_overrides o WHERE o.staff_id=t.id AND o.permission='card.issue' AND o.enabled)
+ AND ((t.role='staff' AND t.default_store_id=s.id) OR (t.role='store_admin' AND EXISTS(SELECT 1 FROM private.bees_store_management_grants g WHERE g.staff_id=t.id AND g.store_id=s.id))))));
 $function$;;
 CREATE OR REPLACE FUNCTION public.activate_prepared_card_v3(p_card_token text, p_display_name text, p_store_id uuid)
  RETURNS jsonb
