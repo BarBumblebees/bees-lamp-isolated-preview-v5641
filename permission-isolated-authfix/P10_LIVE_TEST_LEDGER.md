@@ -273,3 +273,8 @@
 - 実行済み・未検証：sql/production-port-poster-upload-DRAFT.sql 保存（52fa36ce8bd11dd825fa157750ed63c3a8fcc056）。単一profile・営業日認証・明示grant・有効店舗を条件とするINSERT認可案。一般スタッフ拒否。UPDATE/DELETE追加なし。
 - 実行済み・未検証：sql/production-port-poster-upload-rollback-DRAFT.sql 保存（13e827e6218b9f1f2b3962905aac064a8666eb9a）。元のINSERT policy条件を復元し新helperを削除する断片。完全復旧ZIPではない。
 - 未着手：本番形状の隔離構造とprivate.bees_store_management_grantsの準備、実Storage試験、復旧試験。両SQLとも未適用。本番変更なし。
+
+
+## 2026-11-30 本番形状の列照合・grant構造初稿
+- 本番列メタデータ36列取得済み（5テーブル）。staff_profiles: id, display_name, default_store_id, role, encounter_points_enabled, encounter_public_name, active, retired_at。stores: id,name,instagram_url,active,visit_points。前回JSON抽出失敗のため、この要点を台帳保存。完全JSON未保存。
+- 実行済み・未検証：sql/production-port-management-grants-DRAFT.sql（9225704473b27df03c06c48388584e284b5e58e3）。private grant table、複合PK、FK、RLS、直接クライアント権限拒否。付与解除RPC・ライフサイクル失効処理は未実装。未適用。本番変更なし。
