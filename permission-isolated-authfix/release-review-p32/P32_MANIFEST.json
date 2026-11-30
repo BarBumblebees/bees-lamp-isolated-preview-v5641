@@ -1,0 +1,186 @@
+{
+  "source_commit": "39f068c03bb49b723b84fde793f2d687be6811d1",
+  "modules": [
+    {
+      "name": "production-port-management-grants-DRAFT.sql",
+      "sha": "ed557938b46812257362cf083e9be8c45ced7c9d"
+    },
+    {
+      "name": "production-port-store-management-guard-DRAFT.sql",
+      "sha": "4a0694e6d2666d978288b3b2cf9c7dadb4707168"
+    },
+    {
+      "name": "production-port-initial-managed-stores-DRAFT.sql",
+      "sha": "cb037ccaefd5d2e244c49c188971bc6582380f1e"
+    },
+    {
+      "name": "production-port-operation-guards-DRAFT.sql",
+      "sha": "6f9c6e47399ce85cd60b7974fc7a04a002165eef"
+    },
+    {
+      "name": "production-port-individual-permission-rpc-DRAFT.sql",
+      "sha": "383ad49f0f18026fdd63853faba64d2fcada0d8d"
+    },
+    {
+      "name": "production-port-managed-store-rpc-DRAFT.sql",
+      "sha": "1d7de677f0308ba72b0c0422498e3ded12053d0a"
+    },
+    {
+      "name": "production-port-staff-editors-DRAFT.sql",
+      "sha": "12855632c77a19c6d2197efec923d25963b74599"
+    },
+    {
+      "name": "production-port-card-mutation-locks-DRAFT.sql",
+      "sha": "ddab58d7883f53661af26bd7112e628fe4173f37"
+    },
+    {
+      "name": "production-port-card-management-DRAFT.sql",
+      "sha": "b1ac232662c4724709a1f00975df9a72d96bc4c3"
+    },
+    {
+      "name": "production-port-card-issuance-DRAFT.sql",
+      "sha": "ce1f0a068fd806faee96f2c54e521f09773d86c5"
+    },
+    {
+      "name": "production-port-visit-checkout-DRAFT.sql",
+      "sha": "79f0a621efbc9445a0ecce4db1ce51d4a58e10dd"
+    },
+    {
+      "name": "production-port-encounter-DRAFT.sql",
+      "sha": "a84eb3f8a8e93dd363e0cb1bd9d206c6bb42e518"
+    },
+    {
+      "name": "production-port-card-read-DRAFT.sql",
+      "sha": "a593af558d84d7292497a2841ec9bcf103da885d"
+    },
+    {
+      "name": "production-port-card-list-v1-DRAFT.sql",
+      "sha": "a5490ee9d913cb6ecde30d1f952b1968671ca30b"
+    },
+    {
+      "name": "production-port-card-list-memo-read-DRAFT.sql",
+      "sha": "0da98f186be9b506af5e77c4fb863beafbee740d"
+    },
+    {
+      "name": "production-port-card-activity-v1-DRAFT.sql",
+      "sha": "63d0c9e091ac3cedfe319574d29719a36d4b1c4e"
+    },
+    {
+      "name": "production-port-card-activity-DRAFT.sql",
+      "sha": "830016631f7f9a0031adbf1e46a682e8f54c239b"
+    },
+    {
+      "name": "production-port-card-memo-write-DRAFT.sql",
+      "sha": "e146f31b6627bbfa4e0e7a500c4f433e2bc4ca74"
+    },
+    {
+      "name": "production-port-card-qr-read-DRAFT.sql",
+      "sha": "ff8a0a80522f1b2f7ceddf4a456ebaef3c245679"
+    },
+    {
+      "name": "production-port-directory-points-DRAFT.sql",
+      "sha": "b4c0424a28ef86dd3f0cacc95ad057b4296d86f7"
+    },
+    {
+      "name": "production-port-legacy-work-permission-DRAFT.sql",
+      "sha": "d215c7c0cdfa42dc4dcdc30694ad894390760740"
+    },
+    {
+      "name": "production-port-legacy-card-activation-DRAFT.sql",
+      "sha": "d3f93c66839af82b90091144602c1e95c2940105"
+    },
+    {
+      "name": "production-port-legacy-encounter-permission-DRAFT.sql",
+      "sha": "7269161d4c19e955457b026e06f8fc40a4aacbca"
+    },
+    {
+      "name": "production-port-legacy-permission-lists-DRAFT.sql",
+      "sha": "8101857dbc04ca85c3de1a956469c0c844b188f3"
+    },
+    {
+      "name": "production-port-staff-access-legacy-guard-DRAFT.sql",
+      "sha": "7baec6e40c8f894725fdfb3fe92a55a69b15cb10"
+    },
+    {
+      "name": "production-port-store-rpcs-DRAFT.sql",
+      "sha": "b49edfed839f2351e17eb9b02d137f31c42870b1"
+    },
+    {
+      "name": "production-port-store-editor-DRAFT.sql",
+      "sha": "092687a8a5f3daee17024424e8b99e09bdaa7262"
+    },
+    {
+      "name": "production-port-poster-upload-DRAFT.sql",
+      "sha": "61a4f7eda792b4bd2c7eaa005bb3bc97835aae6d"
+    },
+    {
+      "name": "production-port-poster-editor-DRAFT.sql",
+      "sha": "061958d23164be12a9fd855f87b6c5c6e2247901"
+    },
+    {
+      "name": "production-port-initial-individual-permissions-DRAFT.sql",
+      "sha": "5f4f3a7c3c757eb72678884b60b8be21002705cc"
+    },
+    {
+      "name": "production-port-grant-lifecycle-DRAFT.sql",
+      "sha": "b060b463ed6a04807d87701c19585c2704589623"
+    },
+    {
+      "name": "production-port-individual-lifecycle-DRAFT.sql",
+      "sha": "1d1c97d5fec48c8725d56f1830d6a6978451c887"
+    }
+  ],
+  "changed_functions": 71,
+  "replaced_function_names": 32,
+  "new_function_names": [
+    "private.bees_can_delegate",
+    "private.bees_can_execute_store_permission",
+    "private.bees_can_manage_staff_information",
+    "private.bees_can_manage_store",
+    "private.bees_can_operate_store",
+    "private.bees_can_upload_store_poster",
+    "private.bees_can_view_staff_permissions",
+    "private.bees_has_permission",
+    "private.bees_lock_card_permission",
+    "private.bees_lock_store_permission",
+    "private.bees_require_card_management",
+    "private.bees_require_permission",
+    "private.bees_require_store_management",
+    "private.bees_require_store_permission",
+    "private.bees_reset_encounter_on_access_change",
+    "private.bees_reset_individual_permissions",
+    "private.bees_revoke_managed_stores_on_staff_change",
+    "private.bees_revoke_managed_stores_on_store_disable",
+    "private.bees_set_legacy_permission",
+    "private.bees_staff_security_snapshot_v1",
+    "private.bees_store_editor_patch_valid_v1",
+    "private.bees_super_admin_current",
+    "public.bees_managed_store_list",
+    "public.bees_permission_effective_v1",
+    "public.bees_permission_list_v1",
+    "public.bees_permission_self_v1",
+    "public.bees_permission_staff_list_v1",
+    "public.bees_poster_store_list_v1",
+    "public.bees_save_staff_access_editor_v1",
+    "public.bees_save_store_editor_v1",
+    "public.bees_set_managed_store",
+    "public.bees_set_permission",
+    "public.bees_set_store_editor_active_v1",
+    "public.bees_set_store_poster_v1",
+    "public.bees_staff_access_editor_list_v1",
+    "public.bees_staff_information_list_v1",
+    "public.bees_store_editor_list_v1",
+    "public.bees_store_editor_snapshot_v1",
+    "public.bees_update_staff_information_v1"
+  ],
+  "retained_configuration_tables": [
+    "private.bees_store_management_grants",
+    "private.bees_staff_permission_overrides",
+    "private.bees_permission_migration_markers"
+  ],
+  "limits": [
+    "Unapplied to production",
+    "Operational rollback retains new permission data owner-only",
+    "Empty shadow-schema integration; no business/Auth/HTTP/UI retests"
+  ]
+}
