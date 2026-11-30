@@ -231,3 +231,11 @@
 - JSDOMの計算済みスタイルでwidth=100%、min-width=0、max-width=100%、box-sizing=border-box、display=blockを確認。公開URLはHTTP 200、保存HTMLとバイト一致。SHA-256：13c21da6e38c01c696ae186187ba18cd23f630c6ebf20000b2455390ab3c0297。
 - **実行済み・未検証（Android修正後の見た目）**：CSS修正版の公開は確認したが、Android再読込後の幅は未確認。実機修正完了とは扱わない。
 - 本工程でDB更新は実施していない。表示専用店舗管理者は一覧確認まで保持し、確認後に既存の限定削除SQLで後処理する。実認証155アサーションなどの完了済み試験は再実施していない。
+
+
+## 2026-11-30 Android店舗一覧確認・表示fixture後処理
+- **検証済み**：画像1000010858.pngで「管理対象店舗」欄にP10 isolated test storeが表示され、チェックなし（未付与）の初期状態を確認。Androidの一覧取得と初期表示が合格。付与・解除の実HTTP試験155判定は既済のため繰り返していない。上部選択欄が写っていないためCSS幅修正後の実機判定は未確認のまま。
+- **検証済み**：保存済みverification/P10_REMAINING_DISPLAY_FIXTURE_CLEANUP.sqlを隔離sjwitcwhjtznextxswbmだけで実行。UUID・メール・専用metadataの一致ガードを通過し、表示専用managerの関連許可・両profile・Authユーザーを削除。実行エラーなし。後続SELECTで当該Authユーザー0、public profile0、trial profile0、session0を取得。
+- **検証済み（件数照合）**：後処理後に18テーブル全件数を取得し、REAL_AUTH_BASELINE_20261130.jsonの件数と全件一致（public.staff_profiles=3、trial.staff_profiles=2、private override=11等）。この工程では全行fingerprintの再計算は実施しておらず、件数一致を内容一致と混同しない。削除対象は新設した正確な専用UUIDのみ。既存試験データは削除しない。
+- **阻害中（成果物作成環境）**：実行環境status=unavailable。exec_commandのpwdも「No usable execution environment is available」で失敗。本番候補/復旧ZIPの生成・内容照合は未実施。GitHub/Supabaseコネクターは利用可能で、上記保存・後処理は実行済み。起動中環境ではないためwait_for_environmentは呼ばない。
+- 次工程：利用可能な実行環境で本番接続/RPC差分を読取照合し、未検証差分を明記した反映候補・復旧ファイルを準備、ZIP内容/整合性を確認する。未完のため本番承認はまだ求めない。本番変更・追加課金なし。追加のスマートフォン操作は現時点不要。
