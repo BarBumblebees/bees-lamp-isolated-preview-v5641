@@ -516,3 +516,7 @@
 
 ## PORT1130 既存リンク検証互換
 - 保存済み本番private.replace_store_links_v540は内部認可なし、入力検証と置換のみ。専用schemaへ同定義移植、owner限定。正常HTTPS登録、不正URL拒否、旧リンク保持のrollback実SQL PASS。専用save_store_linksへ接続、定義確認true。実JWT未検証。以前の26関数snapshot/rebuildはこの追加前の版、更新必要。本番変更なし。
+
+
+## 本番初期担当店舗移行草案
+- 隔離で合格済みの初回移行方式を本番public.staff_profiles/public.stores/private grantへ移植。sql/production-port-initial-managed-stores-DRAFT.sql 保存 (461ab71abeecfb19392ee3d68684a7dc77b23f0a)。有効非退職store_adminと有効所属店舗のみ、markerで取消後復活防止。DDL初回限定、未適用・本番形状実行未検証。個別権限初期移行は別工程。
