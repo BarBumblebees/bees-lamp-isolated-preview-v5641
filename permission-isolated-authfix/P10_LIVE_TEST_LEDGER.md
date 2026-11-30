@@ -326,3 +326,8 @@
 ## 実JWT試験用一時RPC
 - 実行済み・未検証：隔離public.bees_port_1130_test_grant(uuid,uuid,boolean), bees_port_1130_test_poster(text) 作成。ACL postgres/authenticatedのみ確認。専用schemaのprofileと実営業日セッションに限定。
 - 試験終了時に両RPCを削除する。実JWT取得・HTTP試験未完了。本番変更なし。
+
+
+## PORT1130 実JWT用店舗fixture
+- 専用schemaのstaff/stores/grants各0件確認後、合成店舗2件を作成しRETURNING確認。UUID 11300000-0000-4000-8000-000000000001 / 11300000-0000-4000-8000-000000000002。終了時にこの2件のみ削除。
+- Authアカウント準備・実HTTP試験は未完了。本番変更なし。
