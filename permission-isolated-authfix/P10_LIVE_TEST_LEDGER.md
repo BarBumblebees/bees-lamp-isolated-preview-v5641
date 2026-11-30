@@ -504,3 +504,7 @@
 
 ## 本番店舗RPC限定rollback草案
 - 保存済み本番定義から profile/event/details 3関数のCREATE OR REPLACE復旧SQL生成。sql/production-port-store-rpcs-rollback-DRAFT.sql (fedcf47f852a3d0ed74401822a5e2b88ec0343b7)。3関数ともpostgres owner/authenticated execute。既存ACL維持前提、依存・データ・新規権限構造の復旧は別工程。未適用未実行検証。
+
+
+## 本番店舗RPC移植草案
+- profile/event/details 3既存RPCの旧super専用guardをprivate.bees_require_store_management(uuid)呼出へ置換した草案 sql/production-port-store-rpcs-DRAFT.sql 保存 (75a30dc51dcc65e5f5b9c4361e2cbf564bb2c539)。保存本体・既存制約維持。新guard未作成、ロック順・再認可・replace_store_links内部guard確認未完了。未適用・未検証。
