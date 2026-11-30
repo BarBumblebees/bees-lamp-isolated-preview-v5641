@@ -628,3 +628,7 @@
 
 ## 一覧・履歴の最高管理責任者scope整合
 - v1/v2一覧草案を修正し、active/nonretired super_adminは無効店舗・発行店舗NULLも閲覧可能（既存仕様維持）。他roleは有効担当店舗のみ。v1 a8c7e0878838f5a6d10fc374e7eacfd82e646f41、v2 8daad9141e7943d301decf839402b2ec13e356ff。書込操作は別guardのまま、無効/NULL店舗編集可否は未確定。隔離実行未検証。本番変更なし。
+
+
+## 旧履歴v1移植草案
+- public.registered_card_activity_v1にcard.readと複数店舗scope、super全履歴、遭遇super限定、旧有効カード条件維持。sql/production-port-card-activity-v1-DRAFT.sql / rollback-DRAFT.sql: 2102d0aa939a34c06ac9cea9c2391918a68ff513, e0442e0bf10d07094b41491d32bbd7125a31abc9。未適用未検証。カード発行・QR再発行経路を別途確認。本番変更なし。
