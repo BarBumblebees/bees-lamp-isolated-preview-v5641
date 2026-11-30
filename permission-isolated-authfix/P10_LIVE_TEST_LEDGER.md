@@ -347,3 +347,9 @@
 ## PORT1130 正式権限名照合
 - 既存隔離 bees_permission_set_v1 / effective_v1 定義取得。正式11キー card.read, point.visit.award, point.encounter.award, checkout.execute, card.memo.read, card.memo.write, card.issue, card.manage, store.manage, staff.manage, staff.permission.grant。
 - 専用staff_permission_overridesの暫定CHECKを正式11キーへ変更しカタログ確認済み。実JWT・委譲RPCは未完了。本番変更なし。
+
+
+## PORT1130 個別権限委譲判定
+- 既存p10_can_delegate_v1、p10_delegation_policy_v1、bees_permission_has_v1定義照合。専用単一profile can_delegate(uuid,text) 実装。明示店舗grant・有効店舗・委譲権・保有権限・役職上下・自己禁止を判定。
+- 一般staffへのstaff.permission.grant付与を明示禁止（旧純粋判定より厳格、一般staff委譲禁止仕様に合わせた変更）。外部直接実行禁止。
+- 実SQL未認証=false、NULL入力=falseの2件合格。実JWT正例・setter・旧権限同期未完了。本番変更なし。
